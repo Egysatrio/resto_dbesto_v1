@@ -1,0 +1,426 @@
+/* =====================================================
+   EDIT PESANAN - RESTO D'BESTO
+===================================================== */
+
+.edit-pesanan-page {
+  padding: 20px 24px 30px;
+  color: #263445;
+}
+
+/* HEADER */
+
+.edit-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.edit-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.edit-breadcrumb a {
+  color: #64748b;
+  text-decoration: none;
+}
+
+.edit-breadcrumb a:hover {
+  color: #dc3545;
+}
+
+.edit-page-header h2 {
+  margin: 0 0 5px;
+  color: #263445;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.edit-page-header p {
+  margin: 0;
+  color: #89939f;
+  font-size: 13px;
+}
+
+.edit-order-code {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid #edf0f3;
+  border-radius: 9px;
+}
+
+.edit-order-code span {
+  color: #89939f;
+  font-size: 11px;
+}
+
+.edit-order-code strong {
+  color: #263445;
+  font-size: 13px;
+}
+
+/* ALERT */
+
+.edit-info-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.edit-info-alert i {
+  font-size: 16px;
+}
+
+/* LAYOUT */
+
+.edit-pos-layout {
+  align-items: flex-start;
+}
+
+/* FORM SECTION */
+
+.edit-form-section {
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 1px solid #edf0f3;
+  border-radius: 11px;
+}
+
+.edit-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.edit-section-title > i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #dc3545;
+  background: #fff1f2;
+  border-radius: 9px;
+  font-size: 19px;
+}
+
+.edit-section-title h3 {
+  margin: 0 0 4px;
+  color: #263445;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.edit-section-title p {
+  margin: 0;
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.edit-form-section .form-group {
+  margin-bottom: 15px;
+}
+
+.edit-form-section .form-group:last-child {
+  margin-bottom: 0;
+}
+
+.edit-form-section label {
+  display: block;
+  margin-bottom: 8px;
+  color: #475467;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.edit-form-section input,
+.edit-form-section select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  color: #344054;
+  background: #ffffff;
+  border: 1px solid #e4e9ef;
+  border-radius: 7px;
+  outline: none;
+  font-size: 12px;
+}
+
+.edit-form-section input:focus,
+.edit-form-section select:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.08);
+}
+
+/* MENU */
+
+.edit-pesanan-page .menu-item {
+  position: relative;
+}
+
+.edit-pesanan-page .menu-item.menu-disabled {
+  opacity: 0.65;
+}
+
+.edit-pesanan-page .menu-item .btn-plus:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.edit-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #cbd5e1;
+  background: #f8fafc;
+  font-size: 32px;
+}
+
+.edit-menu-unavailable {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 7px;
+  color: #b42318;
+  background: #fef2f2;
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+/* ORDER SUMMARY */
+
+.edit-order-summary {
+  position: sticky;
+  top: 20px;
+}
+
+.edit-order-type {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 18px;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.edit-order-type > span:first-child {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.edit-type-dinein {
+  padding: 5px 8px;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 5px;
+  font-weight: 650;
+}
+
+.edit-type-takeaway {
+  padding: 5px 8px;
+  color: #7c3aed;
+  background: #f5f3ff;
+  border-radius: 5px;
+  font-weight: 650;
+}
+
+/* ORDER LIST HEADING */
+
+.edit-order-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.edit-order-list-heading h3 {
+  margin: 0;
+}
+
+#item-count {
+  color: #98a2b3;
+  font-size: 10px;
+}
+
+/* ORDER ITEM */
+
+.edit-pesanan-page #order-items {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.edit-pesanan-page .order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.edit-pesanan-page .order-item:last-child {
+  border-bottom: none;
+}
+
+.edit-pesanan-page .order-item-info {
+  min-width: 0;
+}
+
+.edit-pesanan-page .order-item-name {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.edit-pesanan-page .order-item-detail {
+  margin-top: 4px;
+  color: #98a2b3;
+  font-size: 10px;
+}
+
+.edit-pesanan-page .order-item-subtotal {
+  flex-shrink: 0;
+  color: #344054;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* TOTAL */
+
+.edit-pesanan-page .total-box {
+  padding-top: 15px;
+  border-top: 1px solid #edf0f3;
+}
+
+.edit-pesanan-page .total-box .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.edit-pesanan-page .total-box .row.total {
+  margin-top: 13px;
+  padding-top: 13px;
+  color: #263445;
+  border-top: 1px dashed #e4e9ef;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+/* ACTION */
+
+.edit-pesanan-page .edit-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.edit-pesanan-page .edit-actions .btn-confirm,
+.edit-pesanan-page .edit-actions .edit-cancel-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-pesanan-page .edit-actions .btn-confirm {
+  color: #ffffff;
+  background: #dc3545;
+}
+
+.edit-pesanan-page .edit-actions .btn-confirm:hover {
+  background: #c92e3d;
+}
+
+.edit-pesanan-page .edit-actions .btn-confirm:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.edit-pesanan-page .edit-actions .edit-cancel-link {
+  color: #64748b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.edit-pesanan-page .edit-actions .edit-cancel-link:hover {
+  color: #334155;
+  background: #e8edf3;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991.98px) {
+  .edit-pesanan-page {
+    padding: 16px;
+  }
+
+  .edit-order-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .edit-pesanan-page {
+    padding: 12px;
+  }
+
+  .edit-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .edit-page-header h2 {
+    font-size: 21px;
+  }
+
+  .edit-order-code {
+    width: 100%;
+  }
+
+  .edit-info-alert {
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+
+  .edit-form-section {
+    padding: 15px;
+  }
+}

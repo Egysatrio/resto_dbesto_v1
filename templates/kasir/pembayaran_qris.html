@@ -1,0 +1,257 @@
+
+{% extends "kasir/base_kasir.html" %}
+{% load static %}
+
+{% block title %}
+Pembayaran QRIS
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'kasir/css/pembayaran_qris.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid pembayaran-qris-page">
+
+    <!-- HEADER -->
+    <div class="page-header mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Pembayaran QRIS</h2>
+            <p class="text-muted mb-0">
+                Proses pembayaran pesanan menggunakan QRIS Midtrans.
+            </p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-9 col-xl-8">
+
+            <!-- INFORMASI PESANAN -->
+            <div class="card qris-card mb-4">
+                <div class="card-header">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-receipt me-2"></i>
+                        Informasi Pesanan
+                    </h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            <small class="text-muted">Kode Pesanan</small>
+                            <h6 class="fw-bold">
+                                {{ pesanan.kode_pesanan }}
+                            </h6>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <small class="text-muted">Nama Pelanggan</small>
+                            <h6 class="fw-bold">
+                                {{ pesanan.nama_pelanggan }}
+                            </h6>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <small class="text-muted">Jenis Layanan</small>
+                            <h6 class="fw-bold">
+                                {% if pesanan.jenis_layanan == "DINE_IN" %}
+                                    Dine In
+                                {% else %}
+                                    Take Away
+                                {% endif %}
+                            </h6>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <small class="text-muted">Nomor Meja</small>
+                            <h6 class="fw-bold">
+                                {% if pesanan.meja %}
+                                    Meja {{ pesanan.meja.nomor }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </h6>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted fw-semibold">
+                            Total Tagihan
+                        </span>
+
+                        <h3 class="fw-bold text-danger mb-0">
+                            Rp {{ pesanan.total_harga|floatformat:0 }}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PEMBAYARAN QRIS -->
+            <div class="card qris-card">
+                <div
+                    class="card-body text-center p-4"
+                    {% if pembayaran and qr_code_url %}
+                        id="qris-status-container"
+                        data-status-url="{% url 'cek_status_pembayaran' pesanan.id %}"
+                    {% endif %}
+                >
+
+                    {% if pembayaran and qr_code_url %}
+
+                        <!-- MENUNGGU PEMBAYARAN -->
+                        <div id="qris-menunggu">
+
+                            <div class="qris-icon mb-3">
+                                <i class="bi bi-qr-code"></i>
+                            </div>
+
+                            <h4 class="fw-bold">
+                                Silakan Scan QRIS
+                            </h4>
+
+                            <p class="text-muted">
+                                Gunakan aplikasi pembayaran yang mendukung QRIS.
+                            </p>
+
+                            <div class="qris-image-container my-4">
+                                <img
+                                    src="{{ qr_code_url }}"
+                                    alt="QR Code Pembayaran Midtrans"
+                                    class="qris-image"
+                                >
+                            </div>
+
+                            <div class="qris-amount mb-3">
+                                <small class="text-muted">
+                                    Total Pembayaran
+                                </small>
+
+                                <h2 class="fw-bold text-danger">
+                                    Rp {{ pembayaran.jumlah_bayar|floatformat:0 }}
+                                </h2>
+                            </div>
+
+                            <div class="qris-status">
+                                <span class="status-dot"></span>
+                                <span id="status-text">
+                                    Menunggu Pembayaran
+                                </span>
+                            </div>
+
+                            <p class="text-muted small mt-3" id="status-keterangan">
+                                Sistem sedang menunggu konfirmasi pembayaran dari Midtrans.
+                            </p>
+
+                        </div>
+
+                        <!-- PEMBAYARAN BERHASIL -->
+                        <div id="qris-berhasil" class="d-none">
+
+                            <div class="mb-3">
+                                <i
+                                    class="bi bi-check-circle-fill text-success"
+                                    style="font-size: 75px;"
+                                ></i>
+                            </div>
+
+                            <h3 class="fw-bold text-success">
+                                Pembayaran Berhasil!
+                            </h3>
+
+                            <p class="text-muted">
+                                Pembayaran QRIS telah diterima dan diverifikasi.
+                            </p>
+
+                            <h2 class="fw-bold text-success">
+                                Rp {{ pembayaran.jumlah_bayar|floatformat:0 }}
+                            </h2>
+
+                            <div class="alert alert-success mt-4">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Pesanan {{ pesanan.kode_pesanan }}
+                                telah berhasil dibayar.
+                            </div>
+
+                        </div>
+
+                        <!-- PEMBAYARAN GAGAL -->
+                        <div id="qris-gagal" class="d-none">
+
+                            <div class="mb-3">
+                                <i
+                                    class="bi bi-x-circle-fill text-danger"
+                                    style="font-size: 75px;"
+                                ></i>
+                            </div>
+
+                            <h3 class="fw-bold text-danger">
+                                Pembayaran Tidak Berhasil
+                            </h3>
+
+                            <p class="text-muted">
+                                Transaksi QRIS tidak berhasil diselesaikan.
+                            </p>
+
+                        </div>
+
+                        <hr>
+
+                        <a
+                            href="{% url 'daftar_pembayaran' %}"
+                            class="btn btn-outline-secondary"
+                        >
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Kembali ke Data Pembayaran
+                        </a>
+
+                    {% else %}
+
+                        <!-- QR BELUM DIBUAT -->
+                        <div class="qris-icon mb-3">
+                            <i class="bi bi-qr-code"></i>
+                        </div>
+
+                        <h4 class="fw-bold">
+                            Buat Pembayaran QRIS
+                        </h4>
+
+                        <p class="text-muted">
+                            Sistem akan membuat kode QR pembayaran melalui
+                            Midtrans Sandbox.
+                        </p>
+
+                        <form method="post">
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-lg mt-3"
+                            >
+                                <i class="bi bi-qr-code me-2"></i>
+                                Generate QRIS
+                            </button>
+                        </form>
+
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+<script
+    src="{% static 'kasir/js/pembayaran_qris.js' %}"
+    defer
+></script>
+{% endblock %}

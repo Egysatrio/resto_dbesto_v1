@@ -1,0 +1,316 @@
+/* ==========================================
+   DATA PEMBAYARAN - D'BESTO
+========================================== */
+
+.data-pembayaran-page {
+  padding-bottom: 30px;
+}
+
+/* HEADER */
+
+.data-pembayaran-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.data-pembayaran-page .page-header h2 {
+  color: #252525;
+  font-size: 26px;
+}
+
+.data-pembayaran-page .page-header p {
+  font-size: 14px;
+}
+
+/* STATISTIK */
+
+.data-pembayaran-page .stat-card {
+  height: 100%;
+  padding: 22px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.data-pembayaran-page .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.data-pembayaran-page .stat-card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.data-pembayaran-page .stat-label {
+  color: #777777;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.data-pembayaran-page .stat-card h3 {
+  font-size: 27px;
+  font-weight: 700;
+  color: #252525;
+  margin-bottom: 0;
+}
+
+.data-pembayaran-page .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+}
+
+.data-pembayaran-page .stat-menunggu .stat-icon {
+  background: #fff3cd;
+  color: #d69e00;
+}
+
+.data-pembayaran-page .stat-selesai .stat-icon {
+  background: #d1e7dd;
+  color: #198754;
+}
+
+/* CARD */
+
+.data-pembayaran-page .table-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+}
+
+.data-pembayaran-page .table-card .card-header {
+  background: #ffffff;
+  padding: 20px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.data-pembayaran-page .table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.data-pembayaran-page .table-heading h5 {
+  color: #252525;
+  font-size: 16px;
+}
+
+.data-pembayaran-page .table-heading small {
+  font-size: 12px;
+}
+
+.data-pembayaran-page .data-count {
+  background: #f1f1f1;
+  color: #555555;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* FORM PENCARIAN */
+
+.data-pembayaran-page .input-group-text {
+  background: #ffffff;
+  color: #777777;
+  border-color: #dee2e6;
+}
+
+.data-pembayaran-page .form-control {
+  min-height: 40px;
+  font-size: 13px;
+}
+
+.data-pembayaran-page .form-control:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.12);
+}
+
+.data-pembayaran-page .btn {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* TABEL */
+
+.data-pembayaran-page .table {
+  font-size: 13px;
+}
+
+.data-pembayaran-page .table thead th {
+  background: #f8f9fa;
+  color: #555555;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 15px 14px;
+  white-space: nowrap;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.data-pembayaran-page .table tbody td {
+  padding: 15px 14px;
+  vertical-align: middle;
+  color: #444444;
+}
+
+.data-pembayaran-page .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-pembayaran-page .table-hover tbody tr:hover {
+  background: #fffafa;
+}
+
+/* IDENTITAS PESANAN */
+
+.data-pembayaran-page .kode-pesanan {
+  color: #dc3545;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.data-pembayaran-page .nama-pelanggan {
+  font-weight: 600;
+  color: #333333;
+}
+
+.data-pembayaran-page .total-harga {
+  font-weight: 700;
+  color: #252525;
+  white-space: nowrap;
+}
+
+.data-pembayaran-page .meja-label {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.data-pembayaran-page .waktu-tanggal {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-pembayaran-page .waktu-jam {
+  color: #888888;
+  font-size: 11px;
+}
+
+/* BADGE LAYANAN */
+
+.data-pembayaran-page .badge {
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-pembayaran-page .layanan-dinein {
+  background: #e7f1ff;
+  color: #0d6efd;
+}
+
+.data-pembayaran-page .layanan-takeaway {
+  background: #fff0df;
+  color: #c56a00;
+}
+
+/* BADGE STATUS PESANAN */
+
+.data-pembayaran-page .status-dikonfirmasi {
+  background: #e7f1ff;
+  color: #0d6efd;
+}
+
+.data-pembayaran-page .status-diproses {
+  background: #fff3cd;
+  color: #997404;
+}
+
+.data-pembayaran-page .status-selesai {
+  background: #d1e7dd;
+  color: #146c43;
+}
+
+/* METODE PEMBAYARAN */
+
+.data-pembayaran-page .metode-tunai {
+  background: #d1e7dd;
+  color: #146c43;
+}
+
+.data-pembayaran-page .metode-qris {
+  background: #e7e3ff;
+  color: #5941a9;
+}
+
+/* TOMBOL AKSI */
+
+.data-pembayaran-page .action-buttons {
+  min-width: 90px;
+}
+
+.data-pembayaran-page .action-buttons .btn {
+  white-space: nowrap;
+}
+
+/* DATA KOSONG */
+
+.data-pembayaran-page .empty-state {
+  text-align: center;
+  padding: 45px 15px !important;
+  color: #777777;
+}
+
+.data-pembayaran-page .empty-icon {
+  font-size: 38px;
+  color: #cccccc;
+}
+
+.data-pembayaran-page .empty-state p {
+  color: #444444;
+  font-size: 14px;
+}
+
+.data-pembayaran-page .empty-state small {
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .data-pembayaran-page .page-header h2 {
+    font-size: 22px;
+  }
+
+  .data-pembayaran-page .stat-card {
+    padding: 17px;
+  }
+
+  .data-pembayaran-page .stat-card h3 {
+    font-size: 23px;
+  }
+
+  .data-pembayaran-page .table-card .card-header {
+    padding: 16px;
+  }
+
+  .data-pembayaran-page .table-heading {
+    align-items: flex-start;
+  }
+}

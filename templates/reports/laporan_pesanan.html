@@ -1,0 +1,121 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+
+{% block title %}
+Laporan Pesanan - D'Besto
+{% endblock %}
+
+
+{% block page_title %}
+Laporan Pesanan
+{% endblock %}
+
+
+{% block content %}
+
+<div class="header">
+
+    <h1>Laporan Pesanan</h1>
+
+    <p>
+        Daftar seluruh pesanan Resto D'Besto
+    </p>
+
+</div>
+
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Kode Pesanan</th>
+
+                    <th>Nama Pelanggan</th>
+
+                    <th>Layanan</th>
+
+                    <th>Meja</th>
+
+                    <th>Status</th>
+
+                    <th>Total</th>
+
+                    <th>Waktu Pesanan</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for data in pesanan %}
+
+                <tr>
+
+                    <td>
+                        {{ data.kode_pesanan }}
+                    </td>
+
+                    <td>
+                        {{ data.nama_pelanggan }}
+                    </td>
+
+                    <td>
+                        {{ data.get_jenis_layanan_display }}
+                    </td>
+
+                    <td>
+
+                        {% if data.meja %}
+                            {{ data.meja.nomor }}
+                        {% else %}
+                            -
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ data.get_status_pesanan_display }}
+                    </td>
+
+                    <td>
+                        Rp {{ data.total_harga }}
+                    </td>
+
+                    <td>
+                        {{ data.waktu_pesanan|date:"d-m-Y H:i" }}
+                    </td>
+
+                </tr>
+
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7" class="empty">
+
+                        Belum ada data pesanan.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

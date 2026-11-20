@@ -1,0 +1,150 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+{{ judul }} - D'Besto
+{% endblock %}
+
+{% block page_title %}
+{{ judul }}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'user/css/form_user.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="form-user-header">
+
+    <div>
+        <h1>{{ judul }}</h1>
+        <p>Kelola informasi akun pengguna Resto D'Besto.</p>
+    </div>
+
+    <a href="{% url 'daftar_user' %}" class="btn-kembali-user">
+        Kembali
+    </a>
+
+</div>
+
+
+<div class="form-user-container">
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+
+        <div class="form-user-section">
+
+            <h3>Informasi Akun</h3>
+
+            <div class="form-user-grid">
+
+                <div class="form-user-group">
+                    <label for="{{ form.username.id_for_label }}">
+                        Username
+                    </label>
+
+                    {{ form.username }}
+
+                    {% for error in form.username.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <div class="form-user-group">
+                    <label for="{{ form.email.id_for_label }}">
+                        Email
+                    </label>
+
+                    {{ form.email }}
+
+                    {% for error in form.email.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="form-user-group">
+                    <label for="{{ form.password.id_for_label }}">
+                        Password
+                    </label>
+
+                    {{ form.password }}
+
+                    {% if form.password.help_text %}
+                        <small class="field-help">
+                            {{ form.password.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in form.password.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+
+                <div class="form-user-group">
+                    <label for="{{ form.role.id_for_label }}">
+                        Hak Akses / Role
+                    </label>
+
+                    {{ form.role }}
+
+                    {% for error in form.role.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-user-status">
+
+            <div>
+                <strong>Status Akun</strong>
+                <p>Centang untuk mengaktifkan akun pengguna.</p>
+            </div>
+
+            <div>
+                {{ form.is_active }}
+                <label for="{{ form.is_active.id_for_label }}">
+                    Aktif
+                </label>
+            </div>
+
+            {% for error in form.is_active.errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+
+        </div>
+
+
+        <div class="form-user-actions">
+
+            <a href="{% url 'daftar_user' %}" class="btn-batal-user">
+                Batal
+            </a>
+
+            <button type="submit" class="btn-simpan-user">
+                Simpan Data
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

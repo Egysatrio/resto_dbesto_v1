@@ -1,0 +1,292 @@
+
+{% extends "kasir/base_kasir.html" %}
+{% load static %}
+
+{% block title %}
+Dashboard Kasir - D'Besto
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'kasir/css/dashboard.css' %}">
+{% endblock %}
+
+{% block page_title %}
+Dashboard Kasir
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid dashboard-kasir">
+
+    <!-- JUDUL DASHBOARD -->
+    <div class="dashboard-heading">
+
+        <h4>
+            Dashboard Kasir
+        </h4>
+
+        <p class="mb-0">
+            Ringkasan aktivitas pesanan dan penjualan selama shift berlangsung.
+        </p>
+
+    </div>
+
+
+    <!-- INFORMASI SHIFT AKTIF -->
+    {% if shift_aktif %}
+
+    <div class="card dashboard-shift-card mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-clock-history text-danger me-2"></i>
+                        Informasi Shift Aktif
+                    </h5>
+
+                    <p class="mb-1">
+                        Nama Kasir:
+                        <strong>{{ shift_aktif.karyawan.nama }}</strong>
+                    </p>
+
+                    <p class="mb-1">
+                        Shift:
+                        <strong>{{ shift_aktif.get_shift_display }}</strong>
+                    </p>
+
+                    <p class="mb-0">
+                        Tanggal:
+                        <strong>
+                            {{ shift_aktif.jadwal_shift.tanggal|date:"d F Y" }}
+                        </strong>
+                    </p>
+
+                </div>
+
+                <div class="dashboard-shift-time">
+
+                    <span class="badge bg-success mb-2">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Sedang Berlangsung
+                    </span>
+
+                    <p class="mb-0 fw-semibold">
+                        {{ shift_aktif.jadwal_shift.jam_mulai|time:"H:i" }}
+                        -
+                        {{ shift_aktif.jadwal_shift.jam_selesai|time:"H:i" }}
+                    </p>
+
+                    <small class="text-muted">
+                        Jam Operasional Shift
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-warning dashboard-no-shift mb-4">
+
+        <i class="bi bi-exclamation-triangle me-2"></i>
+
+        Tidak ada shift aktif. Silakan mulai shift terlebih dahulu.
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- RINGKASAN AKTIVITAS -->
+    <div class="row g-4">
+
+        <!-- PESANAN -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card dashboard-stat-card">
+
+                <div class="card-body">
+
+                    <div class="dashboard-card-content">
+
+                        <div>
+
+                            <p class="mb-1">
+                                Pesanan Shift Ini
+                            </p>
+
+                            <h3 class="fw-bold mb-0">
+                                {{ pesanan_hari_ini }}
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-icon dashboard-icon-danger">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENUNGGU KONFIRMASI -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card dashboard-stat-card">
+
+                <div class="card-body">
+
+                    <div class="dashboard-card-content">
+
+                        <div>
+
+                            <p class="mb-1">
+                                Menunggu Konfirmasi
+                            </p>
+
+                            <h3 class="fw-bold mb-0">
+                                {{ pesanan_menunggu }}
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-icon dashboard-icon-warning">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PESANAN DIKONFIRMASI -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card dashboard-stat-card">
+
+                <div class="card-body">
+
+                    <div class="dashboard-card-content">
+
+                        <div>
+
+                            <p class="mb-1">
+                                Pesanan Dikonfirmasi
+                            </p>
+
+                            <h3 class="fw-bold mb-0">
+                                {{ pesanan_dikonfirmasi }}
+                            </h3>
+
+                        </div>
+
+                        <div class="dashboard-icon dashboard-icon-success">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL PENJUALAN -->
+        <div class="col-md-6 col-xl-3">
+
+            <div class="card dashboard-stat-card">
+
+                <div class="card-body">
+
+                    <div class="dashboard-card-content">
+
+                        <div>
+
+                            <p class="mb-1">
+                                Total Penjualan Shift
+                            </p>
+
+                            <h5 class="fw-bold mb-0">
+                                Rp {{ total_penjualan|floatformat:0 }}
+                            </h5>
+
+                        </div>
+
+                        <div class="dashboard-icon dashboard-icon-primary">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- AKSES CEPAT -->
+    <div class="row g-4 mt-1">
+
+        <div class="col-12">
+
+            <div class="card dashboard-quick-access">
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold mb-3">
+                        Akses Cepat
+                    </h5>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                        <a
+                            href="{% url 'pilih_layanan' %}"
+                            class="btn btn-danger"
+                        >
+                            <i class="bi bi-cart3 me-1"></i>
+                            Buat Pesanan
+                        </a>
+
+                        <a
+                            href="{% url 'daftar_pesanan' %}"
+                            class="btn btn-outline-danger"
+                        >
+                            <i class="bi bi-receipt me-1"></i>
+                            Lihat Pesanan
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

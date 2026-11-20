@@ -1,0 +1,161 @@
+{% extends "inventory/base_inventory.html" %}
+
+{% block title %}
+Tambah Barang Masuk - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Tambah Barang Masuk
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-page-header">
+
+    <div>
+
+        <h1>
+            Tambah Barang Masuk
+        </h1>
+
+        <p>
+            Catat barang yang masuk ke inventory
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="inventory-form-card">
+
+    <form method="post">
+
+        {% csrf_token %}
+
+
+        <div class="mb-3">
+
+            <label
+                for="barang"
+                class="form-label"
+            >
+                Barang
+            </label>
+
+            <select
+                name="barang"
+                id="barang"
+                class="form-select"
+                required
+            >
+
+                <option value="">
+                    -- Pilih Barang --
+                </option>
+
+                {% for data in barang %}
+
+                <option value="{{ data.id }}">
+                    {{ data.nama }} - {{ data.satuan }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label
+                for="jumlah"
+                class="form-label"
+            >
+                Jumlah Barang Masuk
+            </label>
+
+            <input
+                type="number"
+                name="jumlah"
+                id="jumlah"
+                class="form-control"
+                min="0.01"
+                step="0.01"
+                placeholder="Contoh: 10"
+                required
+            >
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label
+                for="harga_beli"
+                class="form-label"
+            >
+                Harga Beli
+            </label>
+
+            <input
+                type="number"
+                name="harga_beli"
+                id="harga_beli"
+                class="form-control"
+                min="0"
+                step="0.01"
+                placeholder="Contoh: 150000"
+            >
+
+            <div class="form-text">
+                Kosongkan jika barang merupakan persediaan dari perusahaan.
+            </div>
+
+        </div>
+
+
+        <div class="mb-4">
+
+            <label
+                for="keterangan"
+                class="form-label"
+            >
+                Keterangan
+            </label>
+
+            <textarea
+                name="keterangan"
+                id="keterangan"
+                class="form-control"
+                rows="4"
+                placeholder="Contoh: Pembelian dari supplier atau persediaan dari perusahaan"
+            ></textarea>
+
+        </div>
+
+
+        <div class="d-flex gap-2">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Simpan Barang Masuk
+            </button>
+
+            <a
+                href="{% url 'daftar_barang_masuk' %}"
+                class="btn btn-secondary"
+            >
+                Batal
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

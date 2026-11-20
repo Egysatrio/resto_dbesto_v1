@@ -1,0 +1,142 @@
+{% extends "inventory/base_inventory.html" %}
+
+{% block title %}
+Tambah Barang Keluar - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Tambah Barang Keluar
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-page-header">
+
+    <div>
+
+        <h1>
+            Tambah Barang Keluar
+        </h1>
+
+        <p>
+            Catat barang yang keluar dari inventory
+        </p>
+
+    </div>
+
+</div>
+
+<div class="inventory-form-card">
+
+    {% if error %}
+
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+
+    {% endif %}
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+
+            <label
+                for="barang"
+                class="form-label"
+            >
+                Barang
+            </label>
+
+            <select
+                name="barang"
+                id="barang"
+                class="form-select"
+                required
+            >
+
+                <option value="">
+                    -- Pilih Barang --
+                </option>
+
+                {% for data in barang %}
+
+                <option value="{{ data.id }}">
+                    {{ data.nama }} - {{ data.satuan }} 
+                    (Stok: {{ data.stok }})
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label
+                for="jumlah"
+                class="form-label"
+            >
+                Jumlah Barang Keluar
+            </label>
+
+            <input
+                type="number"
+                name="jumlah"
+                id="jumlah"
+                class="form-control"
+                min="0.01"
+                step="0.01"
+                placeholder="Contoh: 5"
+                required
+            >
+
+            <div class="form-text">
+                Jumlah barang tidak boleh melebihi stok yang tersedia.
+            </div>
+
+        </div>
+
+        <div class="mb-4">
+
+            <label
+                for="keterangan"
+                class="form-label"
+            >
+                Keterangan
+            </label>
+
+            <textarea
+                name="keterangan"
+                id="keterangan"
+                class="form-control"
+                rows="4"
+                placeholder="Contoh: Digunakan untuk kebutuhan dapur"
+            ></textarea>
+
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Simpan Barang Keluar
+            </button>
+
+            <a
+                href="{% url 'daftar_barang_keluar' %}"
+                class="btn btn-secondary"
+            >
+                Batal
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

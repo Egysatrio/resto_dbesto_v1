@@ -1,0 +1,295 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Data Karyawan - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Data Karyawan
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'karyawan/css/karyawan.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="karyawan-page">
+
+    <!-- HEADER -->
+    <div class="karyawan-header">
+        <div>
+            <h2>Data Karyawan</h2>
+            <p>Kelola informasi dan data karyawan Resto D'Besto.</p>
+        </div>
+
+        <a href="{% url 'tambah_karyawan' %}" class="btn-tambah-karyawan">
+            + Tambah Karyawan
+        </a>
+    </div>
+
+    <!-- NOTIFIKASI -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="karyawan-alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- RINGKASAN -->
+    <div class="karyawan-summary">
+
+        <div class="karyawan-summary-card">
+            <div class="summary-icon">👥</div>
+            <div>
+                <span>Total Karyawan</span>
+                <h3>{{ jumlah_karyawan }}</h3>
+            </div>
+        </div>
+
+        <div class="karyawan-summary-card">
+            <div class="summary-icon">🟢</div>
+            <div>
+                <span>Karyawan Aktif</span>
+                <h3>{{ jumlah_aktif }}</h3>
+            </div>
+        </div>
+
+        <div class="karyawan-summary-card">
+            <div class="summary-icon">⚪</div>
+            <div>
+                <span>Karyawan Nonaktif</span>
+                <h3>{{ jumlah_nonaktif }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FILTER DAN PENCARIAN -->
+    <div class="karyawan-panel">
+
+        <div class="karyawan-panel-header">
+            <h3>Filter Data Karyawan</h3>
+        </div>
+
+        <div class="karyawan-panel-body">
+
+            <form method="get" class="karyawan-filter">
+
+                <div class="filter-group">
+                    <label for="cari">Cari Nama Karyawan</label>
+                    <input
+                        type="text"
+                        name="cari"
+                        id="cari"
+                        placeholder="Masukkan nama karyawan..."
+                        value="{{ pencarian }}"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="jabatan">Jabatan</label>
+                    <input
+                        type="text"
+                        name="jabatan"
+                        id="jabatan"
+                        placeholder="Contoh: Kasir"
+                        value="{{ jabatan_filter }}"
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="status">Status</label>
+                    <select name="status" id="status">
+                        <option value="">Semua Status</option>
+
+                        <option value="aktif"
+                            {% if status_filter == "aktif" %}selected{% endif %}>
+                            Aktif
+                        </option>
+
+                        <option value="nonaktif"
+                            {% if status_filter == "nonaktif" %}selected{% endif %}>
+                            Nonaktif
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn-filter-karyawan">
+                        Cari
+                    </button>
+
+                    <a href="{% url 'daftar_karyawan' %}" class="btn-reset-karyawan">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- TABEL KARYAWAN -->
+    <div class="karyawan-panel">
+
+        <div class="karyawan-panel-header">
+            <h3>Daftar Karyawan</h3>
+            <p>Informasi seluruh karyawan Resto D'Besto.</p>
+        </div>
+
+        <div class="karyawan-table-wrapper">
+
+            <table class="karyawan-table">
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Foto</th>
+                        <th>Nama Karyawan</th>
+                        <th>Jabatan</th>
+                        <th>Nomor Telepon</th>
+                        <th>Akun Pengguna</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in karyawan %}
+
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            {% if item.foto %}
+                                <img
+                                    src="{{ item.foto.url }}"
+                                    alt="Foto {{ item.nama }}"
+                                    class="foto-karyawan"
+                                >
+                            {% else %}
+                                <div class="foto-karyawan-default">
+                                    {{ item.nama|first|upper }}
+                                </div>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <strong>{{ item.nama }}</strong>
+                        </td>
+
+                        <td>{{ item.jabatan }}</td>
+
+                        <td>
+                            {{ item.nomor_telepon|default:"-" }}
+                        </td>
+
+                        <td>
+                            {% if item.user %}
+                                {{ item.user.username }}
+                            {% else %}
+                                <span class="akun-kosong">Belum ada akun</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.status_aktif %}
+                                <span class="status-karyawan aktif">
+                                    Aktif
+                                </span>
+                            {% else %}
+                                <span class="status-karyawan nonaktif">
+                                    Nonaktif
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="karyawan-actions">
+
+                                <a
+                                    href="{% url 'detail_karyawan' item.id %}"
+                                    class="btn-detail-karyawan"
+                                >
+                                    Detail
+                                </a>
+
+                                <a
+                                    href="{% url 'edit_karyawan' item.id %}"
+                                    class="btn-edit-karyawan"
+                                >
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="post"
+                                    action="{% url 'ubah_status_karyawan' item.id %}"
+                                    class="form-status-karyawan"
+                                >
+                                    {% csrf_token %}
+
+                                    {% if item.status_aktif %}
+                                        <button
+                                            type="submit"
+                                            class="btn-nonaktif-karyawan"
+                                        >
+                                            Nonaktifkan
+                                        </button>
+                                    {% else %}
+                                        <button
+                                            type="submit"
+                                            class="btn-aktif-karyawan"
+                                        >
+                                            Aktifkan
+                                        </button>
+                                    {% endif %}
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8">
+                            <div class="karyawan-empty">
+                                <div class="empty-icon">👥</div>
+                                <h4>Data Karyawan Tidak Ditemukan</h4>
+                                <p>
+                                    Belum ada data karyawan atau tidak ada
+                                    data yang sesuai dengan pencarian.
+                                </p>
+
+                                <a
+                                    href="{% url 'tambah_karyawan' %}"
+                                    class="btn-tambah-karyawan"
+                                >
+                                    + Tambah Karyawan
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'karyawan/js/karyawan.js' %}"></script>
+{% endblock %}

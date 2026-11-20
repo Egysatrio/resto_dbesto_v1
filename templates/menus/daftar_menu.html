@@ -1,0 +1,136 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}Daftar Menu - D'Besto{% endblock %}
+
+{% block page_title %}Daftar Menu{% endblock %}
+
+{% block content %}
+
+<div class="menu-page">
+
+    <!-- HEADER HALAMAN -->
+    <div class="menu-page-header">
+        <div>
+            <h2>Data Menu</h2>
+            <p>Kelola daftar menu makanan dan minuman Resto D'Besto.</p>
+        </div>
+
+        <a href="{% url 'tambah_menu' %}" class="btn-tambah">
+            + Tambah Menu
+        </a>
+    </div>
+
+    <!-- TABEL DATA MENU -->
+    <div class="dashboard-card">
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Foto</th>
+                        <th>Nama Menu</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for data in menu %}
+
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            {% if data.foto %}
+                                <img
+                                    src="{{ data.foto.url }}"
+                                    alt="{{ data.nama }}"
+                                    class="menu-thumbnail"
+                                >
+                            {% else %}
+                                <span class="no-photo">Tidak ada foto</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <strong>{{ data.nama }}</strong>
+                        </td>
+
+                        <td>{{ data.kategori.nama }}</td>
+
+                        <td>
+                            Rp {{ data.harga|floatformat:0 }}
+                        </td>
+
+                        <td>
+                            {% if data.status_tersedia %}
+                                <span class="status-menu tersedia">
+                                    Tersedia
+                                </span>
+                            {% else %}
+                                <span class="status-menu tidak-tersedia">
+                                    Tidak Tersedia
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="menu-actions">
+
+                            <!-- TOMBOL EDIT -->
+                            <a
+                                href="{% url 'edit_menu' data.id %}"
+                                class="btn-edit"
+                            >
+                                Edit
+                            </a>
+
+                            <!-- TOMBOL AKTIFKAN / NONAKTIFKAN -->
+                            {% if data.status_tersedia %}
+
+                                <a
+                                    href="{% url 'ubah_status_menu' data.id %}"
+                                    class="btn-nonaktif"
+                                >
+                                    Nonaktifkan
+                                </a>
+
+                            {% else %}
+
+                                <a
+                                    href="{% url 'ubah_status_menu' data.id %}"
+                                    class="btn-aktif"
+                                >
+                                    Aktifkan
+                                </a>
+
+                            {% endif %}
+
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Belum ada data menu.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

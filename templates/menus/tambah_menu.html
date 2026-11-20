@@ -1,0 +1,175 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% load static %}
+
+{% block title %}
+Tambah Menu - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Tambah Menu
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+
+    <h1>Tambah Menu</h1>
+
+    <p>
+        Tambahkan menu baru ke Resto D'Besto
+    </p>
+
+</div>
+
+
+<div class="dashboard-card menu-form-card">
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="menu-form-group">
+
+            <label for="nama">
+                Nama Menu
+            </label>
+
+            <input
+                type="text"
+                id="nama"
+                name="nama"
+                class="form-control"
+                required
+            >
+
+        </div>
+
+
+        <div class="menu-form-group">
+
+            <label for="kategori">
+                Kategori
+            </label>
+
+            <select
+                id="kategori"
+                name="kategori"
+                class="form-select"
+                required
+            >
+
+                <option value="">
+                    -- Pilih Kategori --
+                </option>
+
+                {% for data in kategori %}
+
+                <option value="{{ data.id }}">
+                    {{ data.nama }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div class="menu-form-group">
+
+            <label for="deskripsi">
+                Deskripsi
+            </label>
+
+            <textarea
+                id="deskripsi"
+                name="deskripsi"
+                class="form-control"
+                rows="4"
+            ></textarea>
+
+        </div>
+
+
+        <div class="menu-form-group">
+
+            <label for="harga">
+                Harga
+            </label>
+
+            <input
+                type="number"
+                id="harga"
+                name="harga"
+                class="form-control"
+                min="0"
+                step="0.01"
+                required
+            >
+
+        </div>
+
+
+        <div class="menu-form-group">
+
+            <label for="foto">
+                Foto Menu
+            </label>
+
+            <input
+                type="file"
+                id="foto"
+                name="foto"
+                class="form-control"
+                accept="image/*"
+            >
+
+        </div>
+
+
+        <div class="menu-form-checkbox">
+
+            <input
+                type="checkbox"
+                id="status_tersedia"
+                name="status_tersedia"
+                class="form-check-input"
+                checked
+            >
+
+            <label
+                for="status_tersedia"
+                class="form-check-label"
+            >
+                Menu tersedia
+            </label>
+
+        </div>
+
+
+        <div class="menu-form-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Simpan Menu
+            </button>
+
+            <a
+                href="{% url 'daftar_menu' %}"
+                class="btn btn-secondary"
+            >
+                Batal
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+

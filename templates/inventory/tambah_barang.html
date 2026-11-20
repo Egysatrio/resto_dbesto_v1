@@ -1,0 +1,166 @@
+{% extends "inventory/base_inventory.html" %}
+
+{% block title %}
+Tambah Barang - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Tambah Barang
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-page-header">
+
+    <div>
+
+        <h1>
+            Tambah Barang
+        </h1>
+
+        <p>
+            Tambahkan data barang baru ke inventory
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="inventory-form-card">
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+
+            <label
+                for="nama"
+                class="form-label"
+            >
+                Nama Barang
+            </label>
+
+            <input
+                type="text"
+                name="nama"
+                id="nama"
+                class="form-control"
+                placeholder="Contoh: Ayam"
+                required
+            >
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label
+                for="satuan"
+                class="form-label"
+            >
+                Satuan
+            </label>
+
+            <input
+                type="text"
+                name="satuan"
+                id="satuan"
+                class="form-control"
+                placeholder="Contoh: Kg, Liter, Pcs"
+                required
+            >
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label
+                for="stok"
+                class="form-label"
+            >
+                Stok Awal
+            </label>
+
+            <input
+                type="number"
+                name="stok"
+                id="stok"
+                class="form-control"
+                min="0"
+                step="0.01"
+                placeholder="Contoh: 50"
+                required
+            >
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label
+                for="stok_minimum"
+                class="form-label"
+            >
+                Stok Minimum
+            </label>
+
+            <input
+                type="number"
+                name="stok_minimum"
+                id="stok_minimum"
+                class="form-control"
+                min="0"
+                step="0.01"
+                placeholder="Contoh: 10"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-check mb-4">
+
+            <input
+                type="checkbox"
+                name="status_aktif"
+                id="status_aktif"
+                class="form-check-input"
+                checked
+            >
+
+            <label
+                for="status_aktif"
+                class="form-check-label"
+            >
+                Barang Aktif
+            </label>
+
+        </div>
+
+
+        <div class="d-flex gap-2">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Simpan Barang
+            </button>
+
+            <a
+                href="{% url 'daftar_stok' %}"
+                class="btn btn-secondary"
+            >
+                Batal
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

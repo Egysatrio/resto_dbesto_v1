@@ -1,0 +1,220 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Daftar Meja - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Daftar Meja
+{% endblock %}
+
+{% block extra_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'orders/css/daftar_meja.css' %}"
+>
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================
+     HEADER HALAMAN
+===================================== -->
+
+<div class="header">
+
+    <h1>Daftar Meja</h1>
+
+    <p>
+        Kelola meja dan QR Code untuk layanan Dine In Resto D'Besto.
+    </p>
+
+</div>
+
+
+<!-- =====================================
+     TOMBOL TAMBAH MEJA
+===================================== -->
+
+<div class="menu-page-actions">
+
+    <a
+        href="{% url 'tambah_meja' %}"
+        class="btn btn-primary"
+    >
+        <i class="bi bi-plus-lg"></i>
+        Tambah Meja
+    </a>
+
+</div>
+
+
+<!-- =====================================
+     TABEL DATA MEJA
+===================================== -->
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nomor Meja</th>
+                    <th>Status</th>
+                    <th>QR Code</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for data in meja %}
+
+                <tr>
+
+                    <!-- NOMOR URUT -->
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
+
+
+                    <!-- NOMOR MEJA -->
+                    <td>
+                        <strong>
+                            Meja {{ data.nomor }}
+                        </strong>
+                    </td>
+
+
+                    <!-- STATUS MEJA -->
+                    <td>
+
+                        {% if data.status_aktif %}
+
+                            <span class="badge bg-success">
+                                Aktif
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                Tidak Aktif
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- QR CODE -->
+                    <td>
+
+                        <div class="meja-action-group">
+
+                            <a
+                                href="{% url 'lihat_qr_meja' data.id %}"
+                                target="_blank"
+                                class="btn btn-sm btn-info"
+                            >
+                                <i class="bi bi-qr-code"></i>
+                                Lihat QR
+                            </a>
+
+                            <a
+                                href="{% url 'download_qr_meja' data.id %}"
+                                class="btn btn-sm btn-success"
+                            >
+                                <i class="bi bi-download"></i>
+                                Download
+                            </a>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- AKSI -->
+                    <td>
+
+                        <div class="meja-action-group">
+
+                            <!-- EDIT MEJA -->
+                            <a
+                                href="{% url 'edit_meja' data.id %}"
+                                class="btn btn-sm btn-primary"
+                            >
+                                <i class="bi bi-pencil-square"></i>
+                                Edit
+                            </a>
+
+
+                            <!-- UBAH STATUS MEJA -->
+                            <form
+                                method="post"
+                                action="{% url 'ubah_status_meja' data.id %}"
+                                class="meja-status-form"
+                            >
+
+                                {% csrf_token %}
+
+                                {% if data.status_aktif %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-warning"
+                                    >
+                                        <i class="bi bi-toggle-on"></i>
+                                        Nonaktifkan
+                                    </button>
+
+                                {% else %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-success"
+                                    >
+                                        <i class="bi bi-toggle-off"></i>
+                                        Aktifkan
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <!-- JIKA BELUM ADA DATA MEJA -->
+                <tr>
+
+                    <td colspan="5" class="empty">
+
+                        <i class="bi bi-table"></i>
+
+                        Belum ada data meja.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

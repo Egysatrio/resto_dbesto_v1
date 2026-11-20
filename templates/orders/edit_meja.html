@@ -1,0 +1,93 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Edit Meja - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Edit Meja
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+
+    <h1>Edit Meja</h1>
+
+    <p>
+        Perbarui informasi meja Resto D'Besto
+    </p>
+
+</div>
+
+
+<div class="dashboard-card meja-form-card">
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div class="meja-form-group">
+
+            <label for="nomor">
+                Nomor Meja
+            </label>
+
+            <input
+                type="number"
+                id="nomor"
+                name="nomor"
+                class="form-control"
+                value="{{ meja.nomor }}"
+                min="1"
+                required
+            >
+
+        </div>
+
+
+        <div class="meja-form-checkbox">
+
+            <input
+                type="checkbox"
+                id="status_aktif"
+                name="status_aktif"
+                class="form-check-input"
+                {% if meja.status_aktif %}
+                    checked
+                {% endif %}
+            >
+
+            <label
+                for="status_aktif"
+                class="form-check-label"
+            >
+                Meja aktif
+            </label>
+
+        </div>
+
+
+        <div class="meja-form-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Simpan Perubahan
+            </button>
+
+            <a
+                href="{% url 'daftar_meja' %}"
+                class="btn btn-secondary"
+            >
+                Batal
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

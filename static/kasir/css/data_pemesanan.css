@@ -1,0 +1,631 @@
+/* =========================================================
+   DATA PEMESANAN - RESTO D'BESTO
+   Clean, Modern & Responsive Design
+========================================================= */
+
+/* =========================================================
+   1. GLOBAL
+========================================================= */
+
+.data-pemesanan-page {
+  padding: 24px;
+  color: #263238;
+  font-family: inherit;
+}
+
+.data-pemesanan-page * {
+  box-sizing: border-box;
+}
+
+.data-pemesanan-page .text-muted {
+  color: #89939f !important;
+}
+
+/* =========================================================
+   2. PAGE HEADER
+========================================================= */
+
+.data-pemesanan-page .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.data-pemesanan-page .page-header h2 {
+  color: #202b38;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.data-pemesanan-page .page-header p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   3. STATISTIC CARDS
+========================================================= */
+
+.data-pemesanan-page .stat-card {
+  position: relative;
+  height: 100%;
+  min-height: 118px;
+  padding: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #edf0f3;
+  border-radius: 12px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.data-pemesanan-page .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(30, 41, 59, 0.07);
+}
+
+.data-pemesanan-page .stat-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.data-pemesanan-page .stat-label {
+  margin-bottom: 10px;
+  color: #84909d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.data-pemesanan-page .stat-card h3 {
+  margin: 0;
+  color: #263445;
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.data-pemesanan-page .stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  font-size: 21px;
+}
+
+/* Total */
+.data-pemesanan-page .stat-total .stat-icon {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+/* Menunggu */
+.data-pemesanan-page .stat-menunggu .stat-icon {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+/* Diproses */
+.data-pemesanan-page .stat-proses .stat-icon {
+  color: #7c3aed;
+  background: #f5f3ff;
+}
+
+/* Selesai */
+.data-pemesanan-page .stat-selesai .stat-icon {
+  color: #059669;
+  background: #ecfdf5;
+}
+
+/* =========================================================
+   4. FILTER CARD
+========================================================= */
+
+.data-pemesanan-page .filter-card {
+  background: #ffffff;
+  border: 1px solid #edf0f3;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.data-pemesanan-page .filter-card .card-body {
+  padding: 22px;
+}
+
+.data-pemesanan-page .section-heading h5 {
+  color: #263445;
+  font-size: 15px;
+}
+
+.data-pemesanan-page .section-heading small {
+  font-size: 12px;
+}
+
+/* =========================================================
+   5. FORM FILTER
+========================================================= */
+
+.data-pemesanan-page .form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #485565;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.data-pemesanan-page .form-control,
+.data-pemesanan-page .form-select,
+.data-pemesanan-page .input-group-text {
+  min-height: 42px;
+  border-color: #e4e9ef;
+  font-size: 12px;
+}
+
+.data-pemesanan-page .form-control,
+.data-pemesanan-page .form-select {
+  color: #344054;
+  border-radius: 7px;
+  background-color: #ffffff;
+  box-shadow: none;
+}
+
+.data-pemesanan-page .input-group-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  color: #89939f;
+  background: #f8fafc;
+  border-radius: 7px 0 0 7px;
+}
+
+.data-pemesanan-page .input-group .form-control {
+  border-radius: 0 7px 7px 0;
+}
+
+.data-pemesanan-page .form-control:focus,
+.data-pemesanan-page .form-select:focus {
+  border-color: #e5484d;
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.09);
+}
+
+.data-pemesanan-page .form-control::placeholder {
+  color: #a8b0bb;
+}
+
+/* =========================================================
+   6. FILTER BUTTONS
+========================================================= */
+
+.data-pemesanan-page .filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-pemesanan-page .filter-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.data-pemesanan-page .filter-actions .btn-danger {
+  flex: 1;
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+.data-pemesanan-page .filter-actions .btn-danger:hover {
+  background: #c92e3d;
+  border-color: #c92e3d;
+}
+
+.data-pemesanan-page .filter-actions .btn-outline-secondary {
+  width: 42px;
+  padding: 0;
+  color: #64748b;
+  border-color: #dce2e9;
+  background: #ffffff;
+}
+
+.data-pemesanan-page .filter-actions .btn-outline-secondary:hover {
+  color: #334155;
+  background: #f1f5f9;
+}
+
+/* =========================================================
+   7. TABLE CARD
+========================================================= */
+
+.data-pemesanan-page .table-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #edf0f3;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.data-pemesanan-page .table-card .card-header {
+  padding: 19px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.data-pemesanan-page .table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.data-pemesanan-page .table-heading h5 {
+  color: #263445;
+  font-size: 15px;
+}
+
+.data-pemesanan-page .data-count {
+  padding: 6px 10px;
+  color: #64748b;
+  background: #f1f5f9;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   8. TABLE
+========================================================= */
+
+.data-pemesanan-page .table-responsive {
+  width: 100%;
+}
+
+.data-pemesanan-page #tabel-pesanan {
+  width: 100%;
+  min-width: 1050px;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-pemesanan-page #tabel-pesanan thead th {
+  padding: 15px 16px;
+  color: #64748b;
+  background: #f8fafc;
+  border-bottom: 1px solid #e9edf2;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.data-pemesanan-page #tabel-pesanan tbody td {
+  padding: 15px 16px;
+  color: #475467;
+  border-bottom: 1px solid #f0f2f5;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.data-pemesanan-page #tabel-pesanan tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan {
+  transition: background 0.2s ease;
+}
+
+.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover {
+  background: #fafbfc;
+}
+
+/* =========================================================
+   9. TABLE CONTENT
+========================================================= */
+
+.data-pemesanan-page .kode-pesanan {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.data-pemesanan-page .nama-pelanggan {
+  color: #344054;
+  font-weight: 600;
+}
+
+.data-pemesanan-page .meja-label {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.data-pemesanan-page .total-harga {
+  color: #263445;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.data-pemesanan-page .waktu-tanggal {
+  color: #475467;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.data-pemesanan-page .waktu-jam {
+  display: inline-block;
+  margin-top: 4px;
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+/* =========================================================
+   10. SERVICE BADGES
+========================================================= */
+
+.data-pemesanan-page .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.data-pemesanan-page .layanan-dinein {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.data-pemesanan-page .layanan-takeaway {
+  color: #7c3aed;
+  background: #f5f3ff;
+}
+
+/* =========================================================
+   11. ORDER STATUS BADGES
+========================================================= */
+
+.data-pemesanan-page .status-menunggu {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.data-pemesanan-page .status-dikonfirmasi {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.data-pemesanan-page .status-diproses {
+  color: #7c3aed;
+  background: #f5f3ff;
+}
+
+.data-pemesanan-page .status-selesai {
+  color: #047857;
+  background: #ecfdf5;
+}
+
+.data-pemesanan-page .status-dibatalkan {
+  color: #b42318;
+  background: #fef2f2;
+}
+
+.data-pemesanan-page .status-lainnya {
+  color: #475467;
+  background: #f1f5f9;
+}
+
+/* =========================================================
+   12. ACTION BUTTONS
+========================================================= */
+
+.data-pemesanan-page .action-buttons {
+  min-width: 180px;
+  align-items: center;
+}
+
+.data-pemesanan-page .action-buttons form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.data-pemesanan-page .action-buttons .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 31px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.data-pemesanan-page .action-buttons .btn i {
+  font-size: 11px;
+}
+
+.data-pemesanan-page .action-buttons .btn-success {
+  background: #059669;
+  border-color: #059669;
+}
+
+.data-pemesanan-page .action-buttons .btn-success:hover {
+  background: #047857;
+  border-color: #047857;
+}
+
+.data-pemesanan-page .action-buttons .btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.data-pemesanan-page .action-buttons .btn-primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.data-pemesanan-page .action-buttons .btn-danger {
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+.data-pemesanan-page .action-buttons .btn-danger:hover {
+  background: #c92e3d;
+  border-color: #c92e3d;
+}
+
+.data-pemesanan-page .action-buttons .btn-outline-secondary {
+  color: #475467;
+  background: #ffffff;
+  border-color: #dce2e9;
+}
+
+.data-pemesanan-page .action-buttons .btn-outline-secondary:hover {
+  color: #344054;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+/* =========================================================
+   13. EMPTY STATE
+========================================================= */
+
+.data-pemesanan-page .empty-state {
+  padding: 55px 20px !important;
+  color: #94a3b8 !important;
+  text-align: center;
+}
+
+.data-pemesanan-page .empty-icon {
+  display: block;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  font-size: 38px;
+}
+
+.data-pemesanan-page .empty-state p {
+  color: #475467;
+  font-size: 13px;
+}
+
+.data-pemesanan-page .empty-state small {
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+/* =========================================================
+   14. FILTER EMPTY ROW
+========================================================= */
+
+.data-pemesanan-page #filter-empty-row.d-none {
+  display: none !important;
+}
+
+/* =========================================================
+   15. RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 991.98px) {
+  .data-pemesanan-page {
+    padding: 18px;
+  }
+
+  .data-pemesanan-page .stat-card {
+    min-height: 108px;
+    padding: 18px;
+  }
+
+  .data-pemesanan-page .filter-card .card-body {
+    padding: 18px;
+  }
+
+  .data-pemesanan-page .table-card .card-header {
+    padding: 16px 18px;
+  }
+}
+
+/* =========================================================
+   16. RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 575.98px) {
+  .data-pemesanan-page {
+    padding: 12px;
+  }
+
+  .data-pemesanan-page .page-header {
+    align-items: flex-start;
+  }
+
+  .data-pemesanan-page .page-header h2 {
+    font-size: 21px;
+  }
+
+  .data-pemesanan-page .page-header p {
+    font-size: 11px;
+  }
+
+  .data-pemesanan-page .stat-card {
+    min-height: 95px;
+    padding: 15px;
+  }
+
+  .data-pemesanan-page .stat-label {
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  .data-pemesanan-page .stat-card h3 {
+    font-size: 23px;
+  }
+
+  .data-pemesanan-page .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .data-pemesanan-page .filter-card .card-body {
+    padding: 15px;
+  }
+
+  .data-pemesanan-page .table-card .card-header {
+    padding: 15px;
+  }
+
+  .data-pemesanan-page .table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .data-pemesanan-page .filter-actions {
+    width: 100%;
+  }
+
+  .data-pemesanan-page .filter-actions .btn-danger {
+    flex: 1;
+  }
+
+  .data-pemesanan-page .action-buttons {
+    min-width: 180px;
+  }
+}

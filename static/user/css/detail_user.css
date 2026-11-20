@@ -1,0 +1,140 @@
+.detail-user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.detail-user-header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: #222;
+}
+
+.detail-user-header p {
+  margin: 0;
+  color: #777;
+}
+
+.detail-user-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-kembali-user,
+.btn-edit-user {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: white;
+}
+
+.btn-kembali-user {
+  background: #555;
+}
+
+.btn-kembali-user:hover {
+  background: #333;
+  color: white;
+}
+
+.btn-edit-user {
+  background: #a80000;
+}
+
+.btn-edit-user:hover {
+  background: #850000;
+  color: white;
+}
+
+.detail-user-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.detail-user-section {
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.detail-user-section h3 {
+  margin: 0 0 22px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #eee;
+  color: #a80000;
+  font-size: 19px;
+}
+
+.detail-user-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.detail-user-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.detail-user-item span {
+  color: #777;
+  font-size: 13px;
+}
+
+.detail-user-item strong {
+  color: #333;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.status-user {
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px !important;
+}
+
+.status-aktif {
+  background: #d4edda;
+  color: #155724 !important;
+}
+
+.status-nonaktif {
+  background: #f8d7da;
+  color: #721c24 !important;
+}
+
+.user-belum-terhubung {
+  padding: 15px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 6px;
+  color: #795500;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .detail-user-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detail-user-header-actions {
+    width: 100%;
+  }
+
+  .detail-user-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-user-section {
+    padding: 18px;
+  }
+}

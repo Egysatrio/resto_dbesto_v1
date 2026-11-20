@@ -1,0 +1,170 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+{{ judul }} - D'Besto
+{% endblock %}
+
+{% block page_title %}
+{{ judul }}
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- HEADER -->
+
+    <div class="mb-4">
+
+        <h2>{{ judul }}</h2>
+
+        <p>
+            {% if shift %}
+                Perbarui informasi shift operasional Resto D'Besto.
+            {% else %}
+                Tambahkan shift operasional baru Resto D'Besto.
+            {% endif %}
+        </p>
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <!-- PESAN ERROR -->
+
+                {% if form.non_field_errors %}
+
+                    <div class="alert alert-danger">
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                {% endif %}
+
+                <!-- TANGGAL -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tanggal Shift
+                    </label>
+
+                    {{ form.tanggal }}
+
+                    {% for error in form.tanggal.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- NAMA SHIFT -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nama Shift
+                    </label>
+
+                    {{ form.shift }}
+
+                    {% for error in form.shift.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- JAM MULAI -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Jam Mulai
+                    </label>
+
+                    {{ form.jam_mulai }}
+
+                    {% for error in form.jam_mulai.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- JAM SELESAI -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Jam Selesai
+                    </label>
+
+                    {{ form.jam_selesai }}
+
+                    {% for error in form.jam_selesai.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                    <small class="text-muted">
+                        Jika shift melewati tengah malam, masukkan jam selesai pada hari berikutnya.
+                    </small>
+
+                </div>
+
+                <!-- STATUS -->
+
+                <div class="form-check mb-4">
+
+                    {{ form.status_aktif }}
+
+                    <label class="form-check-label">
+                        Aktifkan shift
+                    </label>
+
+                </div>
+
+                <!-- TOMBOL -->
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                    >
+                        Simpan
+                    </button>
+
+                    <a
+                        href="{% url 'daftar_shift' %}"
+                        class="btn btn-secondary"
+                    >
+                        Kembali
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

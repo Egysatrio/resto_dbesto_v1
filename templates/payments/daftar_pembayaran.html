@@ -1,0 +1,116 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Daftar Pembayaran - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Daftar Pembayaran
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+
+    <h1>Daftar Pembayaran</h1>
+
+    <p>
+        Kelola pembayaran pesanan Resto D'Besto
+    </p>
+
+</div>
+
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+                    <th>Kode Pesanan</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Metode</th>
+                    <th>Jumlah Bayar</th>
+                    <th>Status</th>
+                    <th>Waktu Pembayaran</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for data in pembayaran %}
+
+                <tr>
+
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
+
+                    <td>
+                        {{ data.pesanan.kode_pesanan }}
+                    </td>
+
+                    <td>
+                        {{ data.pesanan.nama_pelanggan }}
+                    </td>
+
+                    <td>
+                        {{ data.get_metode_pembayaran_display }}
+                    </td>
+
+                    <td>
+                        Rp {{ data.jumlah_bayar }}
+                    </td>
+
+                    <td class="payment-status">
+    {{ data.get_status_pembayaran_display }}
+</td>
+
+                    <td>
+
+                        {% if data.waktu_pembayaran %}
+
+                            {{ data.waktu_pembayaran|date:"d-m-Y H:i" }}
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty"
+                    >
+                        Belum ada data pembayaran.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

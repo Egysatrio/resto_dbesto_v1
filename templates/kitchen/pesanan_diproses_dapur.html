@@ -1,0 +1,151 @@
+
+{% extends "kitchen/base_kitchen.html" %}
+{% load static %}
+
+{% block title %}
+Pesanan Diproses - D'Besto
+{% endblock %}
+
+{% block page_heading %}
+Pesanan Diproses
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'kitchen/css/pesanan_diproses_dapur.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="kitchen-orders-page">
+
+    <div class="orders-page-header">
+        <div>
+            <h3>Daftar Pesanan Diproses</h3>
+            <p>Pesanan yang sedang dikerjakan oleh bagian dapur.</p>
+        </div>
+
+        <div class="orders-total">
+            <span>Total Pesanan</span>
+            <strong>{{ proses_dapur|length }}</strong>
+        </div>
+    </div>
+
+    <div class="orders-list">
+
+        {% for data in proses_dapur %}
+
+        <div class="kitchen-order-card">
+
+            <div class="order-card-header">
+                <div>
+                    <span class="order-code-label">Kode Pesanan</span>
+                    <h4>{{ data.pesanan.kode_pesanan }}</h4>
+                </div>
+
+                <span class="order-status processing">
+                    Diproses
+                </span>
+            </div>
+
+            <div class="order-customer-info">
+
+                <div>
+                    <span>Nama Pelanggan</span>
+                    <strong>{{ data.pesanan.nama_pelanggan }}</strong>
+                </div>
+
+                <div>
+                    <span>Jenis Layanan</span>
+                    <strong>{{ data.pesanan.get_jenis_layanan_display }}</strong>
+                </div>
+
+                {% if data.pesanan.jenis_layanan == "DINE_IN" and data.pesanan.meja %}
+                <div>
+                    <span>Nomor Meja</span>
+                    <strong>Meja {{ data.pesanan.meja.nomor }}</strong>
+                </div>
+                {% endif %}
+
+                <div>
+                    <span>Waktu Pesanan</span>
+                    <strong>{{ data.pesanan.waktu_pesanan|date:"d-m-Y H:i" }}</strong>
+                </div>
+
+                <div>
+                    <span>Mulai Diproses</span>
+                    <strong>{{ data.waktu_mulai|date:"d-m-Y H:i" }}</strong>
+                </div>
+
+            </div>
+
+            <div class="order-menu-section">
+
+                <h5>Detail Menu</h5>
+
+                <div class="order-menu-list">
+
+                    {% for detail in data.pesanan.detail_pesanan.all %}
+
+                    <div class="order-menu-item">
+                        <span>{{ detail.menu.nama }}</span>
+                        <strong>{{ detail.jumlah }}x</strong>
+                    </div>
+
+                    {% empty %}
+
+                    <p class="empty-menu">Tidak ada detail menu.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="order-card-footer">
+
+                <span class="processing-info">
+                    Pesanan sedang dikerjakan
+                </span>
+
+                <form
+                    method="post"
+                    action="{% url 'ubah_status_dapur' data.id %}"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="status"
+                        value="SELESAI"
+                    >
+
+                    <button type="submit" class="btn-complete-process">
+                        Selesaikan Pesanan
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-orders-state">
+            <div class="empty-orders-icon">✓</div>
+
+            <h4>Belum Ada Pesanan Diproses</h4>
+
+            <p>
+                Pesanan yang mulai dikerjakan oleh dapur akan muncul di halaman ini.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

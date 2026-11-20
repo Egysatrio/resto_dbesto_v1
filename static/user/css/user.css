@@ -1,0 +1,272 @@
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.user-header h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: #222;
+}
+
+.user-header p {
+  margin: 0;
+  color: #777;
+}
+
+.btn-tambah-user {
+  display: inline-block;
+  padding: 11px 18px;
+  background: #a80000;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-tambah-user:hover {
+  background: #850000;
+  color: white;
+}
+
+.user-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  background: white;
+  padding: 20px;
+  border-radius: 9px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid #a80000;
+}
+
+.summary-card span {
+  color: #777;
+  font-size: 14px;
+}
+
+.summary-card h2 {
+  margin: 10px 0 0;
+  font-size: 27px;
+  color: #222;
+}
+
+.user-filter {
+  background: white;
+  padding: 20px;
+  border-radius: 9px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-group input,
+.filter-group select {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  border-color: #a80000;
+}
+
+.btn-filter,
+.btn-reset {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-filter {
+  background: #a80000;
+  color: white;
+}
+
+.btn-filter:hover {
+  background: #850000;
+}
+
+.btn-reset {
+  background: #555;
+  color: white;
+}
+
+.btn-reset:hover {
+  background: #333;
+  color: white;
+}
+
+.user-table-container {
+  background: white;
+  border-radius: 9px;
+  padding: 20px;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
+}
+
+.table-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.table-title h3 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.table-title span {
+  color: #777;
+  font-size: 13px;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.user-table th,
+.user-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.user-table th {
+  background: #f7f7f7;
+  color: #333;
+  font-weight: 600;
+}
+
+.user-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #fff0c2;
+  color: #765400;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.aktif {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-badge.nonaktif {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.user-actions a,
+.user-actions button {
+  display: inline-block;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-detail {
+  background: #555;
+}
+
+.btn-edit {
+  background: #d69e00;
+}
+
+.btn-nonaktif {
+  background: #a80000;
+}
+
+.btn-aktif {
+  background: #198754;
+}
+
+.btn-detail:hover,
+.btn-edit:hover,
+.btn-nonaktif:hover,
+.btn-aktif:hover {
+  opacity: 0.85;
+  color: white;
+}
+
+.form-status-user {
+  margin: 0;
+}
+
+.empty-data {
+  text-align: center !important;
+  padding: 30px !important;
+  color: #888;
+}
+
+@media (max-width: 768px) {
+  .user-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .user-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-group {
+    flex-direction: column;
+  }
+
+  .filter-group input,
+  .filter-group select {
+    width: 100%;
+  }
+
+  .table-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

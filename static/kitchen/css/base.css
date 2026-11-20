@@ -1,0 +1,442 @@
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f6fa;
+  color: #252a34;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.kitchen-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.kitchen-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+
+  background: #202936;
+  color: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  transition: transform 0.3s ease;
+  z-index: 1050;
+}
+
+/* BRAND */
+
+.kitchen-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.kitchen-brand-icon {
+  width: 43px;
+  height: 43px;
+  background: #e63946;
+  color: #ffffff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.kitchen-brand-text h4 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.kitchen-brand-text span {
+  display: block;
+  font-size: 11px;
+  color: #aeb7c4;
+  margin-top: 3px;
+}
+
+/* NAVIGATION */
+
+.kitchen-navigation {
+  padding: 22px 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.kitchen-nav-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #8995a5;
+  padding: 0 12px;
+  margin-bottom: 12px;
+}
+
+.kitchen-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  color: #c4ccd6;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.kitchen-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.kitchen-nav-link.active {
+  background: #e63946;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.kitchen-nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.kitchen-nav-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 22px 8px;
+}
+
+/* SIDEBAR FOOTER */
+
+.kitchen-sidebar-footer {
+  padding: 17px 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.kitchen-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 4px 16px;
+}
+
+.kitchen-role-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #344357;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.kitchen-role-info strong {
+  display: block;
+  font-size: 12px;
+}
+
+.kitchen-role-info span {
+  display: block;
+  font-size: 10px;
+  color: #aeb7c4;
+  margin-top: 3px;
+}
+
+.kitchen-logout-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #ff9a9f;
+  font-size: 13px;
+  border-radius: 7px;
+  transition: 0.2s;
+}
+
+.kitchen-logout-link:hover {
+  background: rgba(230, 57, 70, 0.15);
+  color: #ffffff;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.kitchen-main {
+  width: calc(100% - 260px);
+  height: 100vh;
+  margin-left: 260px;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}
+
+/* =====================================================
+   TOP NAVBAR
+   DESAIN ASLI DIPERTAHANKAN
+===================================================== */
+
+.kitchen-navbar {
+  min-height: 82px;
+  flex-shrink: 0;
+
+  background: #ffffff;
+  border-bottom: 1px solid #e9edf2;
+
+  padding: 15px 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.kitchen-navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.kitchen-page-heading h2 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+  color: #252a34;
+}
+
+.kitchen-page-heading p {
+  font-size: 12px;
+  color: #929baa;
+  margin: 5px 0 0;
+}
+
+.kitchen-navbar-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.kitchen-user-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.kitchen-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fde8e9;
+  color: #e63946;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.kitchen-user-detail strong {
+  display: block;
+  font-size: 12px;
+  color: #252a34;
+}
+
+.kitchen-user-detail span {
+  display: block;
+  font-size: 11px;
+  color: #929baa;
+  margin-top: 3px;
+}
+
+/* =====================================================
+   CONTENT
+   HANYA BAGIAN INI YANG BISA DI-SCROLL
+===================================================== */
+
+.kitchen-content {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+
+  padding: 28px 30px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+}
+
+.kitchen-content::-webkit-scrollbar {
+  width: 7px;
+}
+
+.kitchen-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kitchen-content::-webkit-scrollbar-thumb {
+  background: #cbd2dc;
+  border-radius: 10px;
+}
+
+.kitchen-content::-webkit-scrollbar-thumb:hover {
+  background: #929baa;
+}
+
+.kitchen-messages {
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+   MENU TOGGLE
+===================================================== */
+
+.kitchen-menu-toggle {
+  display: none;
+  border: none;
+  background: #f1f3f6;
+  color: #252a34;
+  border-radius: 7px;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   MOBILE OVERLAY
+===================================================== */
+
+.kitchen-sidebar-overlay {
+  display: none;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+  .kitchen-sidebar {
+    width: 260px;
+    min-width: 260px;
+
+    transform: translateX(-100%);
+  }
+
+  .kitchen-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .kitchen-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .kitchen-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .kitchen-sidebar-overlay.show {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1040;
+  }
+
+  .kitchen-navbar {
+    padding: 15px 20px;
+  }
+
+  .kitchen-content {
+    padding: 22px 20px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 576px) {
+  .kitchen-navbar {
+    min-height: 70px;
+    padding: 12px 15px;
+  }
+
+  .kitchen-page-heading h2 {
+    font-size: 16px;
+  }
+
+  .kitchen-page-heading p {
+    font-size: 10px;
+  }
+
+  .kitchen-user-detail {
+    display: none;
+  }
+
+  .kitchen-content {
+    padding: 18px 14px;
+  }
+}

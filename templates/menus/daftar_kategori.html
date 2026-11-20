@@ -1,0 +1,127 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}Kategori Menu - D'Besto{% endblock %}
+
+{% block page_title %}Kategori Menu{% endblock %}
+
+{% block content %}
+
+<div class="menu-page">
+
+    <!-- HEADER HALAMAN -->
+    <div class="menu-page-header">
+
+        <div>
+            <h2>Data Kategori Menu</h2>
+
+            <p>
+                Kelola kategori makanan dan minuman Resto D'Besto.
+            </p>
+        </div>
+
+        <a href="{% url 'tambah_kategori' %}" class="btn-tambah">
+            + Tambah Kategori
+        </a>
+
+    </div>
+
+    <!-- TABEL KATEGORI -->
+    <div class="dashboard-card">
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Kategori</th>
+                        <th>Deskripsi</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for data in kategori %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            <strong>{{ data.nama }}</strong>
+                        </td>
+
+                        <td>
+                            {{ data.deskripsi|default:"-" }}
+                        </td>
+
+                        <td>
+                            {% if data.status_aktif %}
+                                <span class="status-menu tersedia">
+                                    Aktif
+                                </span>
+                            {% else %}
+                                <span class="status-menu tidak-tersedia">
+                                    Tidak Aktif
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="menu-actions">
+
+                            <a
+                                href="{% url 'edit_kategori' data.id %}"
+                                class="btn-edit"
+                            >
+                                Edit
+                            </a>
+
+                            {% if data.status_aktif %}
+
+                                <a
+                                    href="{% url 'ubah_status_kategori' data.id %}"
+                                    class="btn-nonaktif"
+                                >
+                                    Nonaktifkan
+                                </a>
+
+                            {% else %}
+
+                                <a
+                                    href="{% url 'ubah_status_kategori' data.id %}"
+                                    class="btn-aktif"
+                                >
+                                    Aktifkan
+                                </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+                            Belum ada kategori menu.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

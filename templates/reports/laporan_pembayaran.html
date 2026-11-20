@@ -1,0 +1,72 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Laporan Pembayaran - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Laporan Pembayaran
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    <h1>Laporan Pembayaran</h1>
+    <p>Daftar seluruh pembayaran Resto D'Besto</p>
+</div>
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Pesanan</th>
+                    <th>Metode</th>
+                    <th>Jumlah Bayar</th>
+                    <th>Status</th>
+                    <th>Referensi</th>
+                    <th>Waktu</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for data in pembayaran %}
+
+                <tr>
+                    <td>{{ data.pesanan.kode_pesanan }}</td>
+                    <td>{{ data.get_metode_pembayaran_display }}</td>
+                    <td>Rp {{ data.jumlah_bayar }}</td>
+                    <td>{{ data.get_status_pembayaran_display }}</td>
+                    <td>{{ data.referensi_transaksi|default:"-" }}</td>
+                    <td>
+                        {% if data.waktu_pembayaran %}
+                            {{ data.waktu_pembayaran|date:"d-m-Y H:i" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        Belum ada data pembayaran.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

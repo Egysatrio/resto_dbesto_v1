@@ -1,0 +1,158 @@
+{% extends "inventory/base_inventory.html" %}
+
+{% block title %}
+Stok Barang - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Stok Barang
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-page-header">
+
+    <div>
+
+        <h1>
+            Stok Barang
+        </h1>
+
+        <p>
+            Monitoring stok barang Resto D'Besto
+        </p>
+
+    </div>
+
+    <div>
+
+        <a
+            href="{% url 'tambah_barang' %}"
+            class="btn btn-primary"
+        >
+            + Tambah Barang
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+                    <th>Nama Barang</th>
+                    <th>Satuan</th>
+                    <th>Stok</th>
+                    <th>Stok Minimum</th>
+                    <th>Status Stok</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for data in barang %}
+
+                <tr>
+
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
+
+                    <td>
+                        {{ data.nama }}
+                    </td>
+
+                    <td>
+                        {{ data.satuan }}
+                    </td>
+
+                    <td>
+                        {{ data.stok }}
+                    </td>
+
+                    <td>
+                        {{ data.stok_minimum }}
+                    </td>
+
+                    <td>
+
+                        {% if data.stok_menipis %}
+
+                            <span class="stock-low">
+                                Stok Menipis
+                            </span>
+
+                        {% else %}
+
+                            <span class="stock-safe">
+                                Stok Aman
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if data.status_aktif %}
+
+                            Aktif
+
+                        {% else %}
+
+                            Tidak Aktif
+
+                        {% endif %}
+
+                    </td>
+                    <td>
+
+    <a
+        href="{% url 'edit_barang' data.id %}"
+        class="btn btn-sm btn-primary"
+    >
+        Edit
+    </a>
+
+</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty"
+                    >
+                        Belum ada data barang.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

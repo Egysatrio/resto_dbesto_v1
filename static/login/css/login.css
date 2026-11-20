@@ -1,0 +1,225 @@
+/* =========================================
+   LOGIN D'BESTO - CLEAN ENTERPRISE UI
+   ========================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --dbesto-red: #c81e1e;
+  --dbesto-red-hover: #a61717;
+  --dbesto-red-soft: rgba(200, 30, 30, 0.08);
+  --dbesto-yellow: #f5a623;
+  --dbesto-dark: #111827;
+
+  --surface-bg: #ffffff;
+  --input-bg: #f9fafb;
+  --input-border: #e5e7eb;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+}
+
+/* RESET (Perbaikan selector dari '-' menjadi '*') */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* HALAMAN UTAMA LOGIN */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  color: var(--text-primary);
+
+  /* Overlay gelap hangat agar foto gerai d'BestO tetap terlihat elegan tanpa mengganggu form */
+  background-image:
+    linear-gradient(
+      135deg,
+      rgba(17, 24, 39, 0.17) 0%,
+      rgba(24, 26, 31, 0.148) 100%
+    ),
+    url("/static/login_img/image.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* LOGIN CARD */
+.login-container {
+  width: 100%;
+  max-width: 410px;
+  padding: 44px 38px;
+  background: var(--surface-bg);
+  border-radius: 20px;
+
+  /* Border sangat tipis sebagai pengganti border merah tebal */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  /* Layered shadow realistis dan lembut */
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.45),
+    0 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+/* =========================================
+   TIPOGRAFI & HEADER FORM
+   ========================================= */
+
+.login-container h1 {
+  margin-bottom: 8px;
+  text-align: left; /* Rata kiri jauh lebih modern & manusiawi daripada rata tengah */
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+
+.login-container h1 span {
+  color: var(--dbesto-red);
+}
+
+/* Opsional: Jika ada <p class="login-subtitle"> di bawah h1 */
+.login-subtitle {
+  margin-bottom: 30px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Jika tidak memakai subtitle, beri jarak langsung dari h1 ke form */
+.login-container h1 + form,
+.login-container h1 + .error-message {
+  margin-top: 28px;
+}
+
+/* =========================================
+   INPUT & FORM CONTROLS
+   ========================================= */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.form-group input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 10px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input:hover {
+  border-color: #d1d5db;
+}
+
+.form-group input:focus {
+  background: #ffffff;
+  border-color: var(--dbesto-red);
+  box-shadow: 0 0 0 3.5px var(--dbesto-red-soft);
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* =========================================
+   ERROR MESSAGE
+   ========================================= */
+
+.error-message {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+}
+
+/* =========================================
+   TOMBOL SUBMIT (CTA)
+   ========================================= */
+
+.login-container button {
+  width: 100%;
+  height: 48px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+
+  /* Merah pekat dengan teks putih bersih jauh lebih elegan & mudah dibaca */
+  background: var(--dbesto-red);
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+
+  box-shadow: 0 2px 6px rgba(200, 30, 30, 0.25);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.1s ease;
+}
+
+.login-container button:hover {
+  background: var(--dbesto-red-hover);
+  box-shadow: 0 6px 14px rgba(200, 30, 30, 0.32);
+}
+
+.login-container button:active {
+  transform: scale(0.99);
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-container {
+    padding: 34px 24px;
+    border-radius: 16px;
+  }
+
+  .login-container h1 {
+    font-size: 23px;
+  }
+}

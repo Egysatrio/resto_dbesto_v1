@@ -1,0 +1,172 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Detail User - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Detail User
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'user/css/detail_user.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="detail-user-header">
+
+    <div>
+        <h1>Detail User</h1>
+        <p>Informasi lengkap akun pengguna Resto D'Besto.</p>
+    </div>
+
+    <div class="detail-user-header-actions">
+        <a href="{% url 'daftar_user' %}" class="btn-kembali-user">
+            Kembali
+        </a>
+
+        <a href="{% url 'edit_user' user_detail.id %}" class="btn-edit-user">
+            Edit User
+        </a>
+    </div>
+
+</div>
+
+
+<div class="detail-user-container">
+
+    <!-- INFORMASI AKUN -->
+
+    <div class="detail-user-section">
+
+        <h3>Informasi Akun</h3>
+
+        <div class="detail-user-grid">
+
+            <div class="detail-user-item">
+                <span>Username</span>
+                <strong>{{ user_detail.username }}</strong>
+            </div>
+
+            <div class="detail-user-item">
+                <span>Email</span>
+                <strong>
+                    {% if user_detail.email %}
+                        {{ user_detail.email }}
+                    {% else %}
+                        -
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="detail-user-item">
+                <span>Hak Akses / Role</span>
+                <strong>{{ user_detail.get_role_display }}</strong>
+            </div>
+
+            <div class="detail-user-item">
+                <span>Status Akun</span>
+
+                {% if user_detail.is_active %}
+                    <strong class="status-user status-aktif">
+                        Aktif
+                    </strong>
+                {% else %}
+                    <strong class="status-user status-nonaktif">
+                        Nonaktif
+                    </strong>
+                {% endif %}
+            </div>
+
+            <div class="detail-user-item">
+                <span>Tanggal Bergabung</span>
+                <strong>
+                    {{ user_detail.date_joined|date:"d F Y, H:i" }}
+                </strong>
+            </div>
+
+            <div class="detail-user-item">
+                <span>Terakhir Login</span>
+                <strong>
+                    {% if user_detail.last_login %}
+                        {{ user_detail.last_login|date:"d F Y, H:i" }}
+                    {% else %}
+                        Belum pernah login
+                    {% endif %}
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMASI KARYAWAN -->
+
+    <div class="detail-user-section">
+
+        <h3>Informasi Karyawan</h3>
+
+        {% if user_detail.karyawan %}
+
+            <div class="detail-user-grid">
+
+                <div class="detail-user-item">
+                    <span>Nama Karyawan</span>
+                    <strong>{{ user_detail.karyawan.nama }}</strong>
+                </div>
+
+                <div class="detail-user-item">
+                    <span>Jabatan</span>
+                    <strong>{{ user_detail.karyawan.jabatan }}</strong>
+                </div>
+
+                <div class="detail-user-item">
+                    <span>Nomor Telepon</span>
+                    <strong>
+                        {% if user_detail.karyawan.nomor_telepon %}
+                            {{ user_detail.karyawan.nomor_telepon }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="detail-user-item">
+                    <span>Status Karyawan</span>
+
+                    {% if user_detail.karyawan.status_aktif %}
+                        <strong class="status-user status-aktif">
+                            Aktif
+                        </strong>
+                    {% else %}
+                        <strong class="status-user status-nonaktif">
+                            Nonaktif
+                        </strong>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="user-belum-terhubung">
+                Akun ini belum terhubung dengan data karyawan.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+
+
+
+   
+
+</div>
+
+{% endblock %}

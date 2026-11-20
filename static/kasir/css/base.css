@@ -1,0 +1,486 @@
+/* =====================================================
+   1. GLOBAL
+===================================================== */
+
+:root {
+  --kasir-primary: #c62828;
+  --kasir-primary-dark: #a91f1f;
+  --kasir-yellow: #ffc107;
+  --kasir-dark: #222222;
+  --kasir-text: #444444;
+  --kasir-muted: #777777;
+  --kasir-background: #f5f6fa;
+  --kasir-white: #ffffff;
+  --kasir-border: #eeeeee;
+
+  --sidebar-width: 255px;
+  --header-height: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--kasir-background);
+  color: var(--kasir-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =====================================================
+   2. MAIN LAYOUT
+===================================================== */
+
+.kasir-layout {
+  min-height: 100vh;
+}
+
+.kasir-main {
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+}
+
+.kasir-content {
+  flex: 1;
+  width: 100%;
+  padding: 25px;
+}
+
+/* =====================================================
+   3. SIDEBAR
+===================================================== */
+
+.kasir-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: var(--sidebar-width);
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--kasir-white);
+  border-right: 1px solid var(--kasir-border);
+
+  z-index: 1040;
+  overflow-y: auto;
+
+  transition: transform 0.3s ease;
+}
+
+/* =====================================================
+   4. BRAND / LOGO
+===================================================== */
+
+.kasir-brand {
+  min-height: 85px;
+  padding: 17px 20px;
+
+  display: flex;
+  align-items: center;
+
+  border-bottom: 1px solid var(--kasir-border);
+}
+
+.kasir-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--kasir-dark);
+}
+
+.kasir-brand-logo {
+  width: 45px;
+  height: 45px;
+
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.kasir-brand-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.kasir-brand-name strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--kasir-primary);
+}
+
+.kasir-brand-name span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--kasir-muted);
+}
+
+/* =====================================================
+   5. SIDEBAR NAVIGATION
+===================================================== */
+
+.kasir-navigation {
+  flex: 1;
+  padding: 22px 13px;
+}
+
+.kasir-nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kasir-nav-list li {
+  margin-bottom: 7px;
+}
+
+.kasir-nav-link {
+  min-height: 47px;
+  padding: 0 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border-radius: 8px;
+
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.kasir-nav-link i {
+  width: 21px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.kasir-nav-link:hover {
+  background: #fff0ed;
+  color: var(--kasir-primary);
+}
+
+.kasir-nav-link.active {
+  background: var(--kasir-primary);
+  color: var(--kasir-white);
+}
+
+.kasir-nav-link small {
+  margin-left: auto;
+  padding: 3px 6px;
+
+  border-radius: 4px;
+
+  background: #fff2d2;
+  color: #946200;
+
+  font-size: 9px;
+}
+
+.kasir-nav-link.menu-disabled {
+  color: #999999;
+  cursor: not-allowed;
+}
+
+.kasir-nav-link.menu-disabled:hover {
+  background: transparent;
+  color: #999999;
+}
+
+/* =====================================================
+   6. SIDEBAR FOOTER
+===================================================== */
+
+.sidebar-footer {
+  padding: 15px 13px;
+  border-top: 1px solid var(--kasir-border);
+}
+
+.sidebar-action {
+  min-height: 43px;
+  padding: 0 13px;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  border-radius: 8px;
+
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.sidebar-action i {
+  font-size: 17px;
+}
+
+.sidebar-action:hover {
+  background: #fff0ed;
+  color: var(--kasir-primary);
+}
+
+.sidebar-action.logout-link:hover {
+  background: #fce8e8;
+  color: #b32626;
+}
+
+/* =====================================================
+   7. HEADER
+===================================================== */
+
+.kasir-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+
+  min-height: var(--header-height);
+  padding: 12px 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--kasir-white);
+  border-bottom: 1px solid var(--kasir-border);
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-left {
+  gap: 14px;
+}
+
+.header-title {
+  margin: 0;
+  color: var(--kasir-dark);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.header-subtitle {
+  display: block;
+  margin-top: 3px;
+
+  color: var(--kasir-muted);
+  font-size: 11px;
+}
+
+.header-right {
+  gap: 10px;
+}
+
+.header-user-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #fff0ed;
+  color: var(--kasir-primary);
+
+  font-size: 19px;
+}
+
+.header-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.header-user-info strong {
+  color: var(--kasir-dark);
+  font-size: 12px;
+}
+
+.header-user-info small {
+  color: var(--kasir-muted);
+  font-size: 11px;
+}
+
+/* =====================================================
+   8. MOBILE TOGGLE
+===================================================== */
+
+.sidebar-toggle {
+  width: 38px;
+  height: 38px;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #fff0ed;
+  color: var(--kasir-primary);
+
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+  background: var(--kasir-primary);
+  color: var(--kasir-white);
+}
+
+/* =====================================================
+   9. OVERLAY
+===================================================== */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =====================================================
+   10. FOOTER
+===================================================== */
+
+.kasir-footer {
+  min-height: 50px;
+  padding: 12px 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  background: var(--kasir-white);
+  border-top: 1px solid var(--kasir-border);
+
+  color: var(--kasir-muted);
+  font-size: 11px;
+}
+
+/* =====================================================
+   11. TABLET
+   Sidebar tetap terlihat.
+   Tidak menggunakan hamburger.
+===================================================== */
+
+@media (max-width: 1199.98px) and (min-width: 768px) {
+  :root {
+    --sidebar-width: 230px;
+  }
+
+  .kasir-content {
+    padding: 20px;
+  }
+
+  .kasir-header {
+    padding: 12px 20px;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+}
+
+/* =====================================================
+   12. MOBILE
+   Hamburger hanya tampil di HP.
+===================================================== */
+
+@media (max-width: 767.98px) {
+  :root {
+    --sidebar-width: 255px;
+  }
+
+  .kasir-sidebar {
+    width: var(--sidebar-width);
+    transform: translateX(-100%);
+    z-index: 1050;
+  }
+
+  .kasir-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .kasir-main {
+    margin-left: 0;
+  }
+
+  .sidebar-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: block;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 1045;
+
+    transition: all 0.3s ease;
+  }
+
+  .sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .kasir-header {
+    min-height: 65px;
+    padding: 10px 14px;
+  }
+
+  .kasir-content {
+    padding: 16px;
+  }
+
+  .header-title {
+    font-size: 15px;
+  }
+
+  .header-subtitle {
+    font-size: 10px;
+  }
+
+  .header-user-info {
+    display: none;
+  }
+
+  .kasir-footer {
+    padding: 12px 15px;
+    font-size: 10px;
+  }
+}

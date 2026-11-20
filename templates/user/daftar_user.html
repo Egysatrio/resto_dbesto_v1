@@ -1,0 +1,247 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Data User - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Data User
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'user/css/user.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="user-header">
+
+    <div>
+        <h1>Data User</h1>
+        <p>Kelola akun pengguna dan hak akses sistem Resto D'Besto.</p>
+    </div>
+
+    <a href="{% url 'tambah_user' %}" class="btn-tambah-user">
+        + Tambah User
+    </a>
+
+</div>
+
+
+<!-- RINGKASAN USER -->
+
+<div class="user-summary">
+
+    <div class="summary-card">
+        <span>Total User</span>
+        <h2>{{ jumlah_user }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <span>User Aktif</span>
+        <h2>{{ jumlah_aktif }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <span>User Nonaktif</span>
+        <h2>{{ jumlah_nonaktif }}</h2>
+    </div>
+
+</div>
+
+
+<!-- FILTER USER -->
+
+<div class="user-filter">
+
+    <form method="get">
+
+        <div class="filter-group">
+
+            <input
+                type="text"
+                name="cari"
+                placeholder="Cari username, nama, atau email..."
+                value="{{ pencarian }}"
+            >
+
+            <select name="role">
+                <option value="">Semua Role</option>
+
+                {% for kode, nama in role_choices %}
+                    <option
+                        value="{{ kode }}"
+                        {% if role_filter == kode %}selected{% endif %}
+                    >
+                        {{ nama }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <select name="status">
+
+                <option value="">Semua Status</option>
+
+                <option
+                    value="aktif"
+                    {% if status_filter == "aktif" %}selected{% endif %}
+                >
+                    Aktif
+                </option>
+
+                <option
+                    value="nonaktif"
+                    {% if status_filter == "nonaktif" %}selected{% endif %}
+                >
+                    Nonaktif
+                </option>
+
+            </select>
+
+            <button type="submit" class="btn-filter">
+                Cari
+            </button>
+
+            <a href="{% url 'daftar_user' %}" class="btn-reset">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- TABEL USER -->
+
+<div class="user-table-container">
+
+    <div class="table-title">
+        <h3>Daftar Akun Pengguna</h3>
+        <span>{{ user|length }} akun ditemukan</span>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="user-table">
+
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for akun in user %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>
+                        <strong>{{ akun.username }}</strong>
+                    </td>
+
+                 
+                    <td>
+                        {{ akun.email|default:"-" }}
+                    </td>
+
+                    <td>
+                        <span class="role-badge">
+                            {{ akun.get_role_display }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        {% if akun.is_active %}
+                            <span class="status-badge aktif">
+                                Aktif
+                            </span>
+                        {% else %}
+                            <span class="status-badge nonaktif">
+                                Nonaktif
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="user-actions">
+
+                            <a
+                                href="{% url 'detail_user' akun.id %}"
+                                class="btn-detail"
+                            >
+                                Detail
+                            </a>
+
+                            <a
+                                href="{% url 'edit_user' akun.id %}"
+                                class="btn-edit"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                method="post"
+                                action="{% url 'ubah_status_user' akun.id %}"
+                                class="form-status-user"
+                            >
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="{% if akun.is_active %}btn-nonaktif{% else %}btn-aktif{% endif %}"
+                                >
+                                    {% if akun.is_active %}
+                                        Nonaktifkan
+                                    {% else %}
+                                        Aktifkan
+                                    {% endif %}
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty-data">
+                        Belum ada data akun pengguna.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'user/js/user.js' %}"></script>
+{% endblock %}

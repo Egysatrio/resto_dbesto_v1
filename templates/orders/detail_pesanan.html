@@ -1,0 +1,168 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Detail Pesanan - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Detail Pesanan
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+
+    <h1>Detail Pesanan</h1>
+
+    <p>
+        Informasi lengkap pesanan Resto D'Besto
+    </p>
+
+</div>
+
+
+<div class="dashboard-card">
+
+    <div class="order-detail-info">
+
+        <div>
+            <strong>Kode Pesanan</strong>
+            <span>{{ pesanan.kode_pesanan }}</span>
+        </div>
+
+        <div>
+            <strong>Nama Pelanggan</strong>
+            <span>{{ pesanan.nama_pelanggan }}</span>
+        </div>
+
+        <div>
+            <strong>Layanan</strong>
+            <span>{{ pesanan.get_jenis_layanan_display }}</span>
+        </div>
+
+        <div>
+            <strong>Meja</strong>
+
+            <span>
+                {% if pesanan.meja %}
+                    Meja {{ pesanan.meja.nomor }}
+                {% else %}
+                    -
+                {% endif %}
+            </span>
+
+        </div>
+
+        <div>
+            <strong>Status</strong>
+            <span>
+                {{ pesanan.get_status_pesanan_display }}
+            </span>
+        </div>
+
+        <div>
+            <strong>Waktu Pesanan</strong>
+            <span>
+                {{ pesanan.waktu_pesanan|date:"d-m-Y H:i" }}
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-card">
+
+    <h2>Detail Menu</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>No</th>
+                    <th>Menu</th>
+                    <th>Jumlah</th>
+                    <th>Harga Satuan</th>
+                    <th>Subtotal</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for data in detail %}
+
+                <tr>
+
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
+
+                    <td>
+                        {{ data.menu.nama }}
+                    </td>
+
+                    <td>
+                        {{ data.jumlah }}
+                    </td>
+
+                    <td>
+                        Rp {{ data.harga_satuan }}
+                    </td>
+
+                    <td>
+                        Rp {{ data.subtotal }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="5"
+                        class="empty"
+                    >
+                        Belum ada detail menu.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="order-detail-total">
+
+        <strong>Total Pesanan</strong>
+
+        <strong>
+            Rp {{ pesanan.total_harga }}
+        </strong>
+
+    </div>
+
+</div>
+
+
+<div class="order-detail-actions">
+
+    <a
+        href="{% url 'daftar_pesanan' %}"
+        class="btn btn-secondary"
+    >
+        Kembali
+    </a>
+
+</div>
+
+{% endblock %}

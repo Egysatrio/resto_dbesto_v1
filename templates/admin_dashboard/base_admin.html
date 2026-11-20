@@ -1,0 +1,260 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Admin D'Besto{% endblock %}
+    </title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Admin CSS -->
+    <link
+        rel="stylesheet"
+        href="{% static 'admin_dashboard/admin.css' %}"
+    >
+
+    <!-- Module CSS -->
+    <link rel="stylesheet" href="{% static 'reports/reports.css' %}">
+    <link rel="stylesheet" href="{% static 'menus/menu.css' %}">
+    <link rel="stylesheet" href="{% static 'orders/orders.css' %}">
+    <link rel="stylesheet" href="{% static 'payments/payments.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- SIDEBAR HEADER -->
+        <div class="sidebar-header">
+            <h2>D'Besto</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <!-- SIDEBAR NAVIGATION -->
+        <nav class="sidebar-menu">
+
+            <!-- DASHBOARD -->
+            <a href="{% url 'dashboard_admin' %}">
+                <span>Dashboard</span>
+            </a>
+
+
+            <!-- DATA MASTER -->
+            <div class="sidebar-section">
+
+                <button
+                    class="sidebar-section-title"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#dataMaster"
+                    aria-expanded="false"
+                    aria-controls="dataMaster"
+                >
+                    <span>Data Master</span>
+                    <span class="dropdown-icon">▼</span>
+                </button>
+
+                <div class="collapse" id="dataMaster">
+                    <a href="{% url 'daftar_menu' %}">Data Menu</a>
+                    <a href="{% url 'daftar_kategori' %}">Data Kategori Menu</a>
+                    <a href="{% url 'daftar_meja' %}">Data Meja</a>
+                    <a href="{% url 'daftar_shift' %}">Data Shift</a>
+                </div>
+
+            </div>
+
+
+            <!-- DATA KARYAWAN / USER -->
+            <div class="sidebar-section">
+
+                <button
+                    class="sidebar-section-title"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#dataPengguna"
+                    aria-expanded="false"
+                    aria-controls="dataPengguna"
+                >
+                    <span>Data Karyawan & User</span>
+                    <span class="dropdown-icon">▼</span>
+                </button>
+
+                <div class="collapse" id="dataPengguna">
+                   <a href="{% url 'daftar_karyawan' %}">Data Karyawan</a>
+                    <a href="{% url 'daftar_user' %}">Data User</a>
+                </div>
+
+            </div>
+
+
+            <!-- TRANSAKSI -->
+            <div class="sidebar-section">
+
+                <button
+                    class="sidebar-section-title"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#transaksi"
+                    aria-expanded="false"
+                    aria-controls="transaksi"
+                >
+                    <span>Transaksi</span>
+                    <span class="dropdown-icon">▼</span>
+                </button>
+
+                <div class="collapse" id="transaksi">
+                    <a href="{% url 'admin_daftar_pesanan' %}">  Data Pesanan</a>
+                    <a href="{% url 'daftar_pembayaran' %}">Data Pembayaran</a>
+                </div>
+
+            </div>
+
+
+            <!-- INVENTORY -->
+            <div class="sidebar-section">
+
+                <button
+                    class="sidebar-section-title"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#inventory"
+                    aria-expanded="false"
+                    aria-controls="inventory"
+                >
+                    <span>Inventory</span>
+                    <span class="dropdown-icon">▼</span>
+                </button>
+
+                <div class="collapse" id="inventory">
+                    <a href="#">Data Barang</a>
+                    <a href="#">Data Barang Masuk</a>
+                    <a href="#">Data Barang Keluar</a>
+                </div>
+
+            </div>
+
+
+            <!-- LAPORAN -->
+            <div class="sidebar-section">
+
+                <button
+                    class="sidebar-section-title"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#laporan"
+                    aria-expanded="false"
+                    aria-controls="laporan"
+                >
+                    <span>Laporan</span>
+                    <span class="dropdown-icon">▼</span>
+                </button>
+
+                <div class="collapse" id="laporan">
+
+                    <a href="{% url 'laporan_pesanan' %}">
+                        Laporan Pesanan
+                    </a>
+
+                    <a href="{% url 'laporan_penjualan' %}">
+                        Laporan Penjualan
+                    </a>
+
+                    <a href="{% url 'laporan_pembayaran' %}">
+                        Laporan Pembayaran
+                    </a>
+
+                    <a href="{% url 'laporan_stok' %}">
+                        Laporan Stok Barang
+                    </a>
+
+                    <a href="{% url 'laporan_barang_masuk' %}">
+                        Laporan Barang Masuk
+                    </a>
+
+                    <a href="{% url 'laporan_barang_keluar' %}">
+                        Laporan Barang Keluar
+                    </a>
+
+                    <a href="{% url 'laporan_menu_terlaris' %}">
+                        Laporan Menu Terlaris
+                    </a>
+
+                    <a href="{% url 'laporan_pemasukan_pengeluaran' %}">
+                        Laporan Pemasukan dan Pengeluaran
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGOUT -->
+            <div class="sidebar-section">
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="logout-link"
+                    onclick="return confirm('Apakah Anda yakin ingin logout?');"
+                >
+                    <span>Logout</span>
+                    <span>↪</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>
+                    {% block page_title %}
+                        Dashboard
+                    {% endblock %}
+                </h1>
+            </div>
+
+            <div class="user-info">
+                <span>{{ request.user.username }}</span>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <section class="content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

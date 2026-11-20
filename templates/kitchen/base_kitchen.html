@@ -1,0 +1,267 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+            Dapur - D'Besto
+        {% endblock %}
+    </title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- CSS Utama Kitchen -->
+    <link
+        rel="stylesheet"
+        href="{% static 'kitchen/css/base.css' %}"
+    >
+
+    <!-- CSS Setiap Halaman -->
+    {% block page_css %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <div class="kitchen-layout">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="kitchen-sidebar" id="kitchen-sidebar">
+
+            <!-- LOGO -->
+            <div class="kitchen-brand">
+
+                <div class="kitchen-brand-icon">
+                    DB
+                </div>
+
+                <div class="kitchen-brand-text">
+                    <h4>D'Besto</h4>
+                    <span>Kitchen Management</span>
+                </div>
+
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="kitchen-navigation">
+
+                <div class="kitchen-nav-label">
+                    MENU UTAMA
+                </div>
+
+                <!-- DASHBOARD -->
+                {% url 'dashboard_dapur' as dashboard_url %}
+
+                <a
+                    href="{{ dashboard_url|default:'#' }}"
+                    class="kitchen-nav-link {% if request.resolver_match.url_name == 'dashboard_dapur' %}active{% endif %}"
+                >
+                    <span class="kitchen-nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <!-- PESANAN MASUK -->
+                <a
+                    href="{% url 'daftar_proses_dapur' %}"
+                    class="kitchen-nav-link {% if request.resolver_match.url_name == 'daftar_proses_dapur' %}active{% endif %}"
+                >
+                    <span class="kitchen-nav-icon">▤</span>
+                    <span>Pesanan Masuk</span>
+                </a>
+
+                <!-- PESANAN DIPROSES -->
+                {% url 'pesanan_diproses_dapur' as diproses_url %}
+
+                <a
+                    href="{{ diproses_url|default:'#' }}"
+                    class="kitchen-nav-link {% if request.resolver_match.url_name == 'pesanan_diproses_dapur' %}active{% endif %}"
+                >
+                    <span class="kitchen-nav-icon">◷</span>
+                    <span>Pesanan Diproses</span>
+                </a>
+
+                <!-- RIWAYAT PESANAN -->
+                {% url 'riwayat_pesanan_dapur' as riwayat_url %}
+
+                <a
+                    href="{{ riwayat_url|default:'#' }}"
+                    class="kitchen-nav-link {% if request.resolver_match.url_name == 'riwayat_pesanan_dapur' %}active{% endif %}"
+                >
+                    <span class="kitchen-nav-icon">✓</span>
+                    <span>Riwayat Pesanan</span>
+                </a>
+
+                <div class="kitchen-nav-divider"></div>
+
+
+                <!-- PROFIL -->
+              
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="kitchen-sidebar-footer">
+
+                <div class="kitchen-role">
+
+                    <div class="kitchen-role-icon">
+                        D
+                    </div>
+
+                    <div class="kitchen-role-info">
+                        <strong>Kepala Dapur</strong>
+                        <span>D'Besto Atambua</span>
+                    </div>
+
+                </div>
+
+                {% url 'logout' as logout_url %}
+
+                <a
+                    href="{{ logout_url|default:'#' }}"
+                    class="kitchen-logout-link"
+                >
+                    <span>↪</span>
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="kitchen-main">
+
+            <!-- TOP NAVBAR -->
+            <header class="kitchen-navbar">
+
+                <div class="kitchen-navbar-left">
+
+                    <button
+                        type="button"
+                        class="kitchen-menu-toggle"
+                        id="kitchen-menu-toggle"
+                        aria-label="Buka navigasi"
+                        aria-expanded="false"
+                    >
+                        ☰
+                    </button>
+
+                    <div class="kitchen-page-heading">
+
+                        <h2>
+                            {% block page_heading %}
+                                Dashboard Dapur
+                            {% endblock %}
+                        </h2>
+
+                        <p>
+                            Sistem Manajemen Dapur D'Besto
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="kitchen-navbar-right">
+
+                    <div class="kitchen-user-info">
+
+                        <div class="kitchen-user-avatar">
+                            D
+                        </div>
+
+                        <div class="kitchen-user-detail">
+
+                            <strong>
+                                {{ request.user.get_full_name|default:request.user.username }}
+                            </strong>
+
+                            <span>Kepala Dapur</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- AREA KONTEN YANG DI-SCROLL -->
+            <section class="kitchen-content">
+
+                <!-- DJANGO MESSAGES -->
+                {% if messages %}
+
+                    <div class="kitchen-messages">
+
+                        {% for message in messages %}
+
+                            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">
+
+                                {{ message }}
+
+                                <button
+                                    type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Tutup"
+                                ></button>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+                <!-- ISI SETIAP HALAMAN -->
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- OVERLAY MOBILE -->
+    <div
+        class="kitchen-sidebar-overlay"
+        id="kitchen-sidebar-overlay"
+    ></div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Kitchen JS -->
+    <script src="{% static 'kitchen/js/base.js' %}"></script>
+
+    {% block page_js %}
+    {% endblock %}
+
+</body>
+
+</html>

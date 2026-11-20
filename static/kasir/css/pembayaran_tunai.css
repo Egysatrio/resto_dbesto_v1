@@ -1,0 +1,246 @@
+/* ==========================================
+   PEMBAYARAN TUNAI
+========================================== */
+
+.pembayaran-tunai-page {
+  padding-bottom: 30px;
+}
+
+.pembayaran-tunai-page .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.pembayaran-tunai-page .page-header h2 {
+  font-size: 26px;
+  color: #252525;
+}
+
+/* CARD */
+
+.pembayaran-tunai-page .payment-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  height: 100%;
+}
+
+.pembayaran-tunai-page .card-header {
+  background: #ffffff;
+  padding: 20px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.pembayaran-tunai-page .card-body {
+  padding: 22px;
+}
+
+/* INFORMASI PESANAN */
+
+.pembayaran-tunai-page .info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 11px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+}
+
+.pembayaran-tunai-page .info-item span {
+  color: #777777;
+}
+
+.pembayaran-tunai-page .info-item strong {
+  color: #333333;
+  text-align: right;
+}
+
+/* TABEL */
+
+.pembayaran-tunai-page .table {
+  font-size: 13px;
+}
+
+.pembayaran-tunai-page .table th {
+  font-size: 12px;
+  color: #777777;
+  background: #f8f9fa;
+  white-space: nowrap;
+}
+
+.pembayaran-tunai-page .table td,
+.pembayaran-tunai-page .table th {
+  padding: 11px;
+}
+
+/* TOTAL TAGIHAN */
+
+.pembayaran-tunai-page .total-tagihan {
+  background: #fff5f5;
+  border: 1px solid #ffe0e0;
+  border-radius: 10px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.pembayaran-tunai-page .total-tagihan span {
+  color: #777777;
+  font-size: 13px;
+}
+
+.pembayaran-tunai-page .total-tagihan h3 {
+  color: #dc3545;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 8px 0 0;
+}
+
+/* NOMINAL */
+
+.pembayaran-tunai-page .nominal-tagihan {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f9fa;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding: 17px;
+  color: #198754;
+}
+
+.pembayaran-tunai-page .nominal-tagihan span {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.pembayaran-tunai-page .nominal-tagihan strong {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* FORM */
+
+.pembayaran-tunai-page .form-label {
+  color: #444444;
+  font-size: 13px;
+}
+
+.pembayaran-tunai-page .form-control {
+  font-size: 15px;
+}
+
+.pembayaran-tunai-page .form-control:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.12);
+}
+
+/* NOMINAL CEPAT */
+
+.pembayaran-tunai-page .quick-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.pembayaran-tunai-page .quick-btn {
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+/* KEMBALIAN */
+
+.pembayaran-tunai-page .kembalian-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eaf7ef;
+  border: 1px solid #ccebd7;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.pembayaran-tunai-page .kembalian-card span {
+  font-size: 13px;
+  color: #537360;
+}
+
+.pembayaran-tunai-page .kembalian-card h3 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #198754;
+  margin: 8px 0 0;
+}
+
+.pembayaran-tunai-page .kembalian-icon {
+  font-size: 30px;
+  color: #198754;
+}
+
+/* VALIDASI */
+
+.pembayaran-tunai-page .validation-message {
+  min-height: 22px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.pembayaran-tunai-page .validation-message.error {
+  color: #dc3545;
+}
+
+.pembayaran-tunai-page .validation-message.success {
+  color: #198754;
+}
+
+/* TOMBOL */
+
+.pembayaran-tunai-page .payment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.pembayaran-tunai-page .payment-actions .btn {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pembayaran-tunai-page .payment-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .pembayaran-tunai-page .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pembayaran-tunai-page .page-header h2 {
+    font-size: 22px;
+  }
+
+  .pembayaran-tunai-page .card-body {
+    padding: 16px;
+  }
+
+  .pembayaran-tunai-page .nominal-tagihan strong {
+    font-size: 23px;
+  }
+
+  .pembayaran-tunai-page .payment-actions {
+    flex-direction: column-reverse;
+  }
+
+  .pembayaran-tunai-page .payment-actions .btn {
+    width: 100%;
+  }
+}

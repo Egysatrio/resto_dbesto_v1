@@ -1,0 +1,135 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Detail Pesanan - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Detail Pesanan
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    <h1>Detail Pesanan</h1>
+    <p>Informasi lengkap pesanan Resto D'Besto.</p>
+</div>
+
+<div class="card p-4 mb-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Informasi Pesanan</h5>
+        <span class="badge bg-secondary">
+            {{ pesanan.get_status_pesanan_display }}
+        </span>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-3">
+            <strong>Kode Pesanan</strong>
+            <p>{{ pesanan.kode_pesanan }}</p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Nama Pelanggan</strong>
+            <p>{{ pesanan.nama_pelanggan }}</p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Jenis Layanan</strong>
+            <p>{{ pesanan.get_jenis_layanan_display }}</p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Nomor Meja</strong>
+            <p>
+                {% if pesanan.meja %}
+                    Meja {{ pesanan.meja.nomor }}
+                {% else %}
+                    -
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Waktu Pesanan</strong>
+            <p>{{ pesanan.waktu_pesanan|date:"d-m-Y H:i" }}</p>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <strong>Status Pesanan</strong>
+            <p>{{ pesanan.get_status_pesanan_display }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card p-4 mb-4">
+
+    <h5 class="mb-3">Rincian Menu Pesanan</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>No</th>
+                    <th>Nama Menu</th>
+                    <th>Harga Satuan</th>
+                    <th>Jumlah</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for detail in detail_pesanan %}
+
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ detail.menu.nama }}</td>
+                    <td>Rp {{ detail.harga_satuan|floatformat:0 }}</td>
+                    <td>{{ detail.jumlah }}</td>
+                    <td>Rp {{ detail.subtotal|floatformat:0 }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="text-center">
+                        Belum ada rincian menu.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="4" class="text-end">
+                        Total Pesanan
+                    </th>
+                    <th>
+                        Rp {{ pesanan.total_harga|floatformat:0 }}
+                    </th>
+                </tr>
+            </tfoot>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div class="mb-4">
+    <a href="{% url 'admin_daftar_pesanan' %}" class="btn btn-secondary">
+        Kembali ke Daftar Pesanan
+    </a>
+</div>
+
+{% endblock %}

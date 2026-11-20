@@ -1,0 +1,130 @@
+{% extends "inventory/base_inventory.html" %}
+
+{% block title %}
+Barang Masuk - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Barang Masuk
+{% endblock %}
+
+{% block content %}
+
+<div class="inventory-page-header">
+
+    <div>
+
+        <h1>
+            Barang Masuk
+        </h1>
+
+        <p>
+            Riwayat barang yang masuk ke inventory
+        </p>
+
+    </div>
+
+    <div>
+
+<a
+    href="{% url 'tambah_barang_masuk' %}"
+    class="btn btn-primary"
+>
+    + Tambah Barang Masuk
+</a>
+
+    </div>
+
+</div>
+
+
+<div class="inventory-panel">
+
+    <div class="table-responsive">
+
+        <table class="table inventory-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+
+                    <th>Barang</th>
+
+                    <th>Jumlah</th>
+
+                    <th>Harga Beli</th>
+
+                    <th>Tanggal</th>
+
+                    <th>Keterangan</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for data in barang_masuk %}
+
+                <tr>
+
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ data.barang.nama }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ data.jumlah }}
+                        {{ data.barang.satuan }}
+                    </td>
+
+                    <td>
+                        Rp {{ data.harga_beli }}
+                    </td>
+
+                    <td>
+                        {{ data.tanggal|date:"d-m-Y H:i" }}
+                    </td>
+
+                    <td>
+                        {% if data.keterangan %}
+                            {{ data.keterangan }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="inventory-empty"
+                    >
+                        Belum ada data barang masuk.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

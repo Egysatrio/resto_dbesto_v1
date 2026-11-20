@@ -1,0 +1,104 @@
+.meja-form-card {
+  max-width: 800px;
+}
+
+.meja-form-group {
+  margin-bottom: 20px;
+}
+
+.meja-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.meja-form-group .form-control {
+  width: 100%;
+}
+
+.meja-form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.meja-form-checkbox .form-check-input {
+  margin: 0;
+}
+
+.meja-form-checkbox .form-check-label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.meja-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.meja-form-actions .btn-primary {
+  background-color: #a80000;
+  border-color: #a80000;
+}
+
+.meja-form-actions .btn-primary:hover {
+  background-color: #850000;
+  border-color: #850000;
+}
+
+.order-detail-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.order-detail-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.order-detail-info strong {
+  color: #555;
+}
+
+.order-detail-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.order-detail-actions {
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .order-detail-info {
+    grid-template-columns: 1fr;
+  }
+
+  .order-detail-total {
+    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .meja-form-card {
+    max-width: 100%;
+  }
+
+  .meja-form-actions {
+    flex-direction: column;
+  }
+
+  .meja-form-actions .btn {
+    width: 100%;
+  }
+}

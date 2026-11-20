@@ -1,0 +1,71 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Laporan Stok - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Laporan Stok
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    <h1>Laporan Stok</h1>
+    <p>Monitoring stok barang Resto D'Besto</p>
+</div>
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Nama Barang</th>
+                    <th>Satuan</th>
+                    <th>Stok</th>
+                    <th>Stok Minimum</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for data in stok %}
+
+                <tr>
+                    <td>{{ data.nama }}</td>
+                    <td>{{ data.satuan }}</td>
+                    <td>{{ data.stok }}</td>
+                    <td>{{ data.stok_minimum }}</td>
+
+                    <td>
+                        {% if data.stok_menipis %}
+                            Stok Menipis
+                        {% else %}
+                            Aman
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        Belum ada data stok.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

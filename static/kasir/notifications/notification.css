@@ -1,0 +1,118 @@
+/* Notification Styles */
+.notification-overlay {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 350px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification-card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    border-left: 4px solid;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.notification-card.success {
+    border-left-color: #28a74c;
+}
+
+.notification-card.warning {
+    border-left-color: #ffc107;
+}
+
+.notification-card.error {
+    border-left-color: #dc3545;
+}
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.notification-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+}
+
+.notification-icon.success {
+    background-color: #28a74c;
+    color: white;
+}
+
+.notification-icon.warning {
+    background-color: #ffc107;
+    color: #212525;
+}
+
+.notification-icon.error {
+    background-color: #dc3545;
+    color: white;
+}
+
+.notification-icon i {
+    font-size: 18px;
+}
+
+.notification-body {
+    flex: 1;
+}
+
+.notification-title {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.notification-message {
+    font-size: 0.875rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.notification-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.notification-time {
+    font-size: 0.75rem;
+    color: #999;
+    margin-left: 8px;
+}
+
+@media (max-width: 576px) {
+    .notification-overlay {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        width: calc(100vw - 20px);
+    }
+}

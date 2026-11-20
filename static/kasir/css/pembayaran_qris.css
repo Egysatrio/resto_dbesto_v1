@@ -1,0 +1,85 @@
+.pembayaran-qris-page {
+  padding-bottom: 30px;
+}
+
+.pembayaran-qris-page .page-header h2 {
+  color: #252525;
+}
+
+.qris-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.qris-card .card-header {
+  background: #fff;
+  padding: 18px 22px;
+  border-bottom: 1px solid #eee;
+}
+
+.qris-card .card-body {
+  padding: 25px;
+}
+
+.qris-icon {
+  font-size: 55px;
+  color: #0d6efd;
+}
+
+.qris-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qris-image {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.qris-amount {
+  padding: 18px;
+  background: #fff5f5;
+  border-radius: 12px;
+}
+
+.qris-amount h2 {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.qris-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: #fff4d6;
+  color: #946200;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f0ad00;
+}
+
+@media (max-width: 576px) {
+  .qris-card .card-body {
+    padding: 18px;
+  }
+
+  .qris-image {
+    width: 230px;
+  }
+}

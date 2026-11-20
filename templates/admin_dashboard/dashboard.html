@@ -1,0 +1,507 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Dashboard Admin - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Dashboard Admin
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'admin_dashboard/dashboard.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard-wrapper">
+
+    <!-- HEADER DASHBOARD -->
+    <section class="dashboard-welcome">
+
+        <div class="welcome-text">
+            <span class="welcome-label">
+                <i class="bi bi-grid-1x2-fill"></i>
+                OVERVIEW DASHBOARD
+            </span>
+
+            <h2>Selamat Datang, {{ request.user.username }}!</h2>
+
+            <p>
+                Pantau aktivitas dan kinerja operasional Resto D'Besto
+                melalui dashboard ini.
+            </p>
+        </div>
+
+        <div class="welcome-icon">
+            <i class="bi bi-shop"></i>
+        </div>
+
+    </section>
+
+
+    <!-- JUDUL STATISTIK -->
+    <div class="section-heading">
+        <div>
+            <h3>Ringkasan Operasional</h3>
+            <p>Informasi aktivitas restoran hari ini</p>
+        </div>
+
+        <span class="overview-label">
+            <i class="bi bi-activity"></i>
+            Monitoring
+        </span>
+    </div>
+
+
+    <!-- KARTU STATISTIK -->
+    <section class="dashboard-cards">
+
+        <!-- PENDAPATAN -->
+        <div class="stat-card revenue-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon">
+                    <i class="bi bi-wallet2"></i>
+                </div>
+
+                <span class="stat-caption">PENDAPATAN</span>
+            </div>
+
+            <div class="stat-content">
+                <p>Pendapatan Hari Ini</p>
+
+                <h3>
+                    Rp {{ pendapatan_hari_ini }}
+                </h3>
+            </div>
+
+            <div class="stat-footer">
+                <i class="bi bi-cash-stack"></i>
+                <span>Total pendapatan hari ini</span>
+            </div>
+
+        </div>
+
+
+        <!-- PESANAN -->
+        <div class="stat-card orders-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon">
+                    <i class="bi bi-receipt-cutoff"></i>
+                </div>
+
+                <span class="stat-caption">PESANAN</span>
+            </div>
+
+            <div class="stat-content">
+                <p>Pesanan Hari Ini</p>
+
+                <h3>
+                    {{ jumlah_pesanan_hari_ini }}
+                </h3>
+            </div>
+
+            <div class="stat-footer">
+                <i class="bi bi-cart-check"></i>
+                <span>Total pesanan hari ini</span>
+            </div>
+
+        </div>
+
+
+        <!-- PEMBAYARAN -->
+        <div class="stat-card payment-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon">
+                    <i class="bi bi-credit-card"></i>
+                </div>
+
+                <span class="stat-caption">PEMBAYARAN</span>
+            </div>
+
+            <div class="stat-content">
+                <p>Pembayaran Berhasil</p>
+
+                <h3>
+                    {{ jumlah_pembayaran_hari_ini }}
+                </h3>
+            </div>
+
+            <div class="stat-footer">
+                <i class="bi bi-check-circle"></i>
+                <span>Pembayaran berhasil hari ini</span>
+            </div>
+
+        </div>
+
+
+        <!-- STOK -->
+        <div class="stat-card stock-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <span class="stat-caption">INVENTORY</span>
+            </div>
+
+            <div class="stat-content">
+                <p>Stok Menipis</p>
+
+                <h3>
+                    {{ stok_menipis }}
+                </h3>
+            </div>
+
+            <div class="stat-footer">
+                <i class="bi bi-exclamation-circle"></i>
+                <span>Barang perlu diperiksa</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GRAFIK PENDAPATAN -->
+    <section class="dashboard-panel chart-panel">
+
+        <div class="panel-heading">
+
+            <div class="panel-title">
+                <div class="panel-icon">
+                    <i class="bi bi-bar-chart-line"></i>
+                </div>
+
+                <div>
+                    <h3>Grafik Pendapatan</h3>
+                    <p>Perkembangan pendapatan selama 7 hari terakhir</p>
+                </div>
+            </div>
+
+            <span class="chart-period">
+                <i class="bi bi-calendar3"></i>
+                7 Hari Terakhir
+            </span>
+
+        </div>
+
+        <div class="chart-container">
+            <canvas id="grafikPendapatan"></canvas>
+        </div>
+
+    </section>
+
+
+    <!-- TABEL PESANAN TERBARU -->
+    <section class="dashboard-panel orders-panel">
+
+        <div class="panel-heading">
+
+            <div class="panel-title">
+                <div class="panel-icon">
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+                <div>
+                    <h3>Pesanan Terbaru</h3>
+                    <p>Daftar transaksi pesanan yang tercatat</p>
+                </div>
+            </div>
+
+            <span class="table-info">
+                <i class="bi bi-clock-history"></i>
+                Data terbaru
+            </span>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table class="modern-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Kode Pesanan</th>
+                        <th>Nama Pelanggan</th>
+                        <th>Layanan</th>
+                        <th>Status Pesanan</th>
+                        <th>Total Harga</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for pesanan in pesanan_terbaru %}
+
+                    <tr>
+
+                        <td>
+                            <span class="row-number">
+                                {{ forloop.counter }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong class="order-code">
+                                {{ pesanan.kode_pesanan }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ pesanan.nama_pelanggan }}
+                        </td>
+
+                        <td>
+                            <span class="service-label">
+                                {{ pesanan.get_jenis_layanan_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status-badge">
+                                {{ pesanan.get_status_pesanan_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <strong class="order-total">
+                                Rp {{ pesanan.total_harga }}
+                            </strong>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="bi bi-inbox"></i>
+                                <p>Belum ada pesanan.</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER DASHBOARD -->
+    <div class="dashboard-footer">
+        <span>
+            <i class="bi bi-shield-check"></i>
+            D'Besto Restaurant Management System
+        </span>
+
+        <span>Admin Dashboard</span>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("grafikPendapatan");
+
+    if (!canvas) {
+        return;
+    }
+
+    const labelsPendapatan = [
+        {% for data in pendapatan_7_hari %}
+            "{{ data.tanggal|date:'d/m' }}"{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const nilaiPendapatan = [
+        {% for data in pendapatan_7_hari %}
+            {{ data.total|default:0 }}{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+
+    const dataPendapatan = {
+
+        labels: labelsPendapatan,
+
+        datasets: [
+            {
+                label: "Pendapatan",
+
+                data: nilaiPendapatan,
+
+                borderColor: "#A80000",
+
+                backgroundColor: function(context) {
+
+                    const chart = context.chart;
+                    const area = chart.chartArea;
+
+                    if (!area) {
+                        return "rgba(168, 0, 0, 0.10)";
+                    }
+
+                    const gradient = chart.ctx.createLinearGradient(
+                        0,
+                        area.top,
+                        0,
+                        area.bottom
+                    );
+
+                    gradient.addColorStop(0, "rgba(168, 0, 0, 0.25)");
+                    gradient.addColorStop(1, "rgba(168, 0, 0, 0.01)");
+
+                    return gradient;
+                },
+
+                borderWidth: 3,
+
+                pointBackgroundColor: "#FFC107",
+                pointBorderColor: "#A80000",
+
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 8,
+
+                tension: 0.4,
+                fill: true
+            }
+        ]
+
+    };
+
+
+    const konfigurasiGrafik = {
+
+        type: "line",
+
+        data: dataPendapatan,
+
+        options: {
+
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
+
+            plugins: {
+
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+
+                    backgroundColor: "#202020",
+
+                    titleColor: "#FFFFFF",
+                    bodyColor: "#FFFFFF",
+
+                    padding: 12,
+                    cornerRadius: 8,
+
+                    displayColors: false,
+
+                    callbacks: {
+
+                        label: function(context) {
+
+                            return "Pendapatan: Rp " +
+                                context.parsed.y.toLocaleString("id-ID");
+
+                        }
+
+                    }
+
+                }
+
+            },
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    border: {
+                        display: false
+                    },
+
+                    grid: {
+                        color: "#EEEEEE"
+                    },
+
+                    ticks: {
+
+                        color: "#777777",
+
+                        callback: function(value) {
+
+                            return "Rp " +
+                                value.toLocaleString("id-ID");
+
+                        }
+
+                    }
+
+                },
+
+                x: {
+
+                    border: {
+                        display: false
+                    },
+
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color: "#777777"
+                    }
+
+                }
+
+            }
+
+        }
+
+    };
+
+
+    new Chart(canvas, konfigurasiGrafik);
+
+});
+
+</script>
+
+{% endblock %}

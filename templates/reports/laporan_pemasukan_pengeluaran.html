@@ -1,0 +1,55 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Pemasukan & Pengeluaran - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Pemasukan & Pengeluaran
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    <h1>Pemasukan & Pengeluaran</h1>
+    <p>Ringkasan keuangan Resto D'Besto</p>
+</div>
+
+
+<div class="dashboard-cards">
+
+    <div class="dashboard-card">
+
+        <h3>Total Pemasukan</h3>
+
+        <p class="value">
+            Rp {{ pemasukan }}
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <h3>Total Pengeluaran</h3>
+
+        <p class="value">
+            Rp {{ pengeluaran }}
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <h3>Saldo</h3>
+
+        <p class="value">
+            Rp {{ saldo }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

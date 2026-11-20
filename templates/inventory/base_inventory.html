@@ -1,0 +1,142 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Inventory - D'Besto
+        {% endblock %}
+    </title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{% static 'inventory/inventory.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="inventory-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="inventory-sidebar">
+
+            <div class="inventory-logo">
+
+                D'Besto
+
+                <span>
+                    Inventory
+                </span>
+
+            </div>
+
+
+            <nav class="inventory-navigation">
+
+                <a
+                    href="{% url 'dashboard_inventory' %}"
+                    class="inventory-nav-link"
+                >
+                    Dashboard
+                </a>
+
+
+                <a
+                    href="{% url 'daftar_stok' %}"
+                    class="inventory-nav-link"
+                >
+                    Stok Barang
+                </a>
+<a
+    href="{% url 'daftar_barang_masuk' %}"
+    class="inventory-nav-link"
+>
+    Barang Masuk
+</a>
+
+
+               <a
+    href="{% url 'daftar_barang_keluar' %}"
+    class="inventory-nav-link"
+>
+    Barang Keluar
+</a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="inventory-main">
+
+
+            <!-- NAVBAR -->
+
+            <header class="inventory-navbar">
+
+                <div>
+
+                    <h2>
+                        {% block page_title %}
+                        Inventory
+                        {% endblock %}
+                    </h2>
+
+                </div>
+
+
+                <div class="inventory-user">
+
+                    <span>
+                        Admin
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            <!-- CONTENT -->
+
+            <section class="inventory-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+</body>
+
+</html>

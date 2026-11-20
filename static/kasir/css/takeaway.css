@@ -1,0 +1,486 @@
+/* =========================================================
+   LAYOUT UTAMA
+   ========================================================= */
+
+.pos-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 24px;
+  min-height: calc(100vh - 40px);
+}
+
+.left-panel {
+  min-width: 0;
+}
+
+/* =========================================================
+   FORM SECTION & INPUT
+   ========================================================= */
+
+.form-section {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #343a40;
+}
+
+.form-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #a80000;
+  box-shadow: 0 0 0 3px rgba(168, 0, 0, 0.1);
+}
+
+/* =========================================================
+   FILTER KATEGORI
+   ========================================================= */
+
+.filter-kategori {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  border: 1px solid #dee2e6;
+  background-color: #ffffff;
+  color: #495057;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: #a80000;
+  color: #a80000;
+}
+
+.filter-btn.active {
+  background-color: #a80000;
+  border-color: #a80000;
+  color: #ffffff;
+}
+
+/* =========================================================
+   MENU GRID & ITEM
+   ========================================================= */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.menu-item {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.menu-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================
+   GAMBAR, NAMA, & HARGA MENU
+   ========================================================= */
+
+.menu-image {
+  width: 100%;
+  height: 150px;
+  margin-bottom: 12px;
+  background-color: #f1f3f5;
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-image:empty::after {
+  content: "Tidak ada gambar";
+  color: #adb5bd;
+  font-size: 13px;
+}
+
+.menu-item h4 {
+  margin: 0 0 6px;
+  color: #212529;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.menu-item > p {
+  margin: 0 0 12px;
+  color: #a80000;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   QUANTITY CONTROLS
+   ========================================================= */
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.quantity-controls button {
+  width: 38px;
+  height: 36px;
+  border: 0;
+  background-color: #f8f9fa;
+  color: #a80000;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.quantity-controls button:hover {
+  background-color: #a80000;
+  color: #ffffff;
+}
+
+.quantity {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #343a40;
+}
+
+/* =========================================================
+   RIGHT PANEL / ORDER SUMMARY
+   ========================================================= */
+
+.order-summary {
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.order-summary > h2 {
+  margin: 0 0 22px;
+  color: #a80000;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   CUSTOMER BOX
+   ========================================================= */
+
+.customer-box {
+  padding: 16px;
+  margin-bottom: 20px;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+}
+
+.customer-box h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #343a40;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+.info span:first-child {
+  color: #6c757d;
+}
+
+.info span:last-child {
+  color: #212529;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* =========================================================
+   ORDER LIST & ITEM
+   ========================================================= */
+
+.order-list {
+  margin-bottom: 20px;
+}
+
+.order-list h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #343a40;
+}
+
+#order-items {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.order-item-info {
+  min-width: 0;
+}
+
+.order-item-name {
+  margin-bottom: 4px;
+  color: #212529;
+  font-size: 14px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.order-item-detail {
+  color: #6c757d;
+  font-size: 12px;
+}
+
+.order-item-subtotal {
+  flex-shrink: 0;
+  color: #212529;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   TOTAL BOX
+   ========================================================= */
+
+.total-box {
+  padding-top: 16px;
+  border-top: 1px solid #dee2e6;
+}
+
+.total-box .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.total-box .row span:first-child {
+  color: #6c757d;
+}
+
+.total-box .row span:last-child {
+  color: #343a40;
+  font-weight: 500;
+}
+
+.total-box .row.total {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px solid #dee2e6;
+  margin-bottom: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.total-box .row.total span:first-child {
+  color: #212529;
+  font-weight: 700;
+}
+
+.total-box .row.total span:last-child {
+  color: #a80000;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn-confirm,
+.btn-cancel {
+  height: 44px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn-confirm {
+  border: 1px solid #a80000;
+  background-color: #a80000;
+  color: #ffffff;
+}
+
+.btn-confirm:hover {
+  background-color: #8f0000;
+  border-color: #8f0000;
+}
+
+.btn-cancel {
+  border: 1px solid #dee2e6;
+  background-color: #ffffff;
+  color: #6c757d;
+}
+
+.btn-cancel:hover {
+  border-color: #a80000;
+  color: #a80000;
+}
+
+/* =========================================================
+   RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .pos-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 18px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  }
+}
+
+/* =========================================================
+   RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .pos-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .menu-image {
+    height: 120px;
+  }
+
+  .menu-item {
+    padding: 10px;
+  }
+
+  .menu-item h4 {
+    font-size: 14px;
+  }
+
+  .menu-item > p {
+    font-size: 13px;
+  }
+
+  .order-summary {
+    position: static;
+    width: 100%;
+    padding: 18px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-kategori {
+    gap: 6px;
+  }
+
+  .filter-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .menu-image {
+    height: 160px;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,257 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Manajemen Shift - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Manajemen Shift
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shift/css/shift.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="shift-page">
+
+    <!-- HEADER -->
+
+    <div class="shift-header">
+
+        <div>
+            <h2>Manajemen Shift</h2>
+            <p>Kelola pembagian waktu kerja operasional Resto D'Besto.</p>
+        </div>
+
+        <a href="{% url 'tambah_shift' %}" class="btn-tambah-shift">
+            + Tambah Shift
+        </a>
+
+    </div>
+
+    <!-- NOTIFIKASI -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="shift-alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- RINGKASAN -->
+
+    <div class="shift-summary">
+
+        <div class="shift-summary-card">
+            <div class="summary-icon">📅</div>
+            <div>
+                <span>Total Shift</span>
+                <h3>{{ shift.count }}</h3>
+            </div>
+        </div>
+
+        <div class="shift-summary-card">
+            <div class="summary-icon">🟢</div>
+            <div>
+                <span>Shift Aktif</span>
+                <h3>{{ jumlah_aktif }}</h3>
+            </div>
+        </div>
+
+        <div class="shift-summary-card">
+            <div class="summary-icon">⚪</div>
+            <div>
+                <span>Shift Tidak Aktif</span>
+                <h3>{{ jumlah_nonaktif }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FILTER -->
+
+    <div class="shift-panel">
+
+        <div class="shift-panel-header">
+            <h3>Filter Data Shift</h3>
+        </div>
+
+        <div class="shift-panel-body">
+
+            <form method="get" class="shift-filter">
+
+                <div class="filter-group">
+
+                    <label for="tanggal">Tanggal Shift</label>
+
+                    <input
+                        type="date"
+                        name="tanggal"
+                        id="tanggal"
+                        value="{{ tanggal_filter|default:'' }}"
+                    >
+
+                </div>
+
+                <div class="filter-actions">
+
+                    <button type="submit" class="btn-filter">
+                        Cari
+                    </button>
+
+                    <a href="{% url 'daftar_shift' %}" class="btn-reset">
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- TABEL -->
+
+    <div class="shift-panel">
+
+        <div class="shift-panel-header">
+            <h3>Daftar Shift</h3>
+            <p>Data pembagian shift operasional karyawan.</p>
+        </div>
+
+        <div class="shift-table-wrapper">
+
+            <table class="shift-table">
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Nama Shift</th>
+                        <th>Jam Mulai</th>
+                        <th>Jam Selesai</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in shift %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>{{ item.tanggal|date:"d-m-Y" }}</td>
+
+                            <td>
+                                <strong>{{ item.get_shift_display }}</strong>
+                            </td>
+
+                            <td>{{ item.jam_mulai|time:"H:i" }}</td>
+
+                            <td>{{ item.jam_selesai|time:"H:i" }}</td>
+
+                            <td>
+                                {% if item.status_aktif %}
+                                    <span class="status-aktif">Aktif</span>
+                                {% else %}
+                                    <span class="status-nonaktif">Tidak Aktif</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                <div class="shift-actions">
+
+                                    <a
+                                        href="{% url 'edit_shift' item.id %}"
+                                        class="btn-edit-shift"
+                                    >
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        method="post"
+                                        action="{% url 'ubah_status_shift' item.id %}"
+                                        class="form-status-shift"
+                                    >
+
+                                        {% csrf_token %}
+
+                                        {% if item.status_aktif %}
+                                            <button
+                                                type="submit"
+                                                class="btn-nonaktif-shift"
+                                            >
+                                                Nonaktifkan
+                                            </button>
+                                        {% else %}
+                                            <button
+                                                type="submit"
+                                                class="btn-aktif-shift"
+                                            >
+                                                Aktifkan
+                                            </button>
+                                        {% endif %}
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="7">
+
+                                <div class="shift-empty">
+
+                                    <div class="empty-icon">📋</div>
+
+                                    <h4>Belum Ada Data Shift</h4>
+
+                                    <p>
+                                        Silakan tambahkan shift operasional
+                                        untuk mulai mengelola pembagian waktu kerja.
+                                    </p>
+
+                                    <a
+                                        href="{% url 'tambah_shift' %}"
+                                        class="btn-tambah-shift"
+                                    >
+                                        + Tambah Shift
+                                    </a>
+
+                                </div>
+
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'shift/js/shift.js' %}"></script>
+{% endblock %}

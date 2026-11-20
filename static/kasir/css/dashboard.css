@@ -1,0 +1,257 @@
+/* =====================================================
+   DASHBOARD KASIR
+   File: static/kasir/css/dashboard.css
+===================================================== */
+
+/* AREA DASHBOARD */
+.container-fluid {
+  min-width: 0;
+}
+
+/* JUDUL DASHBOARD */
+.dashboard-heading {
+  margin-bottom: 24px;
+}
+
+.dashboard-heading h4 {
+  color: #222;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dashboard-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* INFORMASI SHIFT */
+.dashboard-shift-card {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-shift-card .card-body {
+  padding: 22px;
+}
+
+.dashboard-shift-card h5 {
+  color: #222;
+  font-size: 17px;
+}
+
+.dashboard-shift-card p {
+  color: #555;
+  font-size: 14px;
+}
+
+.dashboard-shift-card strong {
+  color: #222;
+}
+
+.dashboard-shift-time {
+  text-align: right;
+}
+
+.dashboard-shift-time .badge {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* KARTU STATISTIK */
+.dashboard-stat-card {
+  height: 100%;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-stat-card .card-body {
+  padding: 20px;
+}
+
+/* ISI KARTU */
+.dashboard-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dashboard-card-content p {
+  color: #777;
+  font-size: 13px;
+}
+
+.dashboard-card-content h3,
+.dashboard-card-content h5 {
+  color: #222;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-card-content h3 {
+  font-size: 25px;
+}
+
+.dashboard-card-content h5 {
+  font-size: 19px;
+}
+
+/* IKON KARTU */
+.dashboard-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  font-size: 23px;
+}
+
+.dashboard-icon-danger {
+  color: #c62828;
+  background: #ffebee;
+}
+
+.dashboard-icon-warning {
+  color: #b77900;
+  background: #fff4d6;
+}
+
+.dashboard-icon-success {
+  color: #23844b;
+  background: #e8f5e9;
+}
+
+.dashboard-icon-primary {
+  color: #2463a6;
+  background: #e8f1fc;
+}
+
+/* AKSES CEPAT */
+.dashboard-quick-access {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-quick-access .card-body {
+  padding: 22px;
+}
+
+.dashboard-quick-access h5 {
+  color: #222;
+  font-size: 17px;
+}
+
+/* TOMBOL */
+.dashboard-quick-access .btn {
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-quick-access .btn-danger {
+  background: #c62828;
+  border-color: #c62828;
+}
+
+.dashboard-quick-access .btn-danger:hover {
+  background: #a91f1f;
+  border-color: #a91f1f;
+}
+
+.dashboard-quick-access .btn-outline-danger {
+  color: #c62828;
+  border-color: #c62828;
+}
+
+.dashboard-quick-access .btn-outline-danger:hover {
+  color: #fff;
+  background: #c62828;
+}
+
+/* PESAN SHIFT BELUM AKTIF */
+.dashboard-no-shift {
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1199px) {
+  .dashboard-card-content h3 {
+    font-size: 23px;
+  }
+
+  .dashboard-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 21px;
+  }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+  .dashboard-heading h4 {
+    font-size: 19px;
+  }
+
+  .dashboard-heading p {
+    font-size: 13px;
+  }
+
+  .dashboard-shift-card .card-body {
+    padding: 17px;
+  }
+
+  .dashboard-shift-time {
+    text-align: left;
+  }
+
+  .dashboard-stat-card .card-body {
+    padding: 17px;
+  }
+
+  .dashboard-card-content h3 {
+    font-size: 22px;
+  }
+
+  .dashboard-card-content h5 {
+    font-size: 18px;
+  }
+
+  .dashboard-icon {
+    width: 46px;
+    height: 46px;
+    font-size: 20px;
+  }
+
+  .dashboard-quick-access .card-body {
+    padding: 17px;
+  }
+
+  .dashboard-quick-access .btn {
+    width: 100%;
+  }
+}

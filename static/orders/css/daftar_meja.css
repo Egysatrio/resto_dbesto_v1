@@ -1,0 +1,303 @@
+/* =====================================================
+   DAFTAR MEJA - RESTO D'BESTO
+===================================================== */
+
+/* HEADER HALAMAN */
+.header {
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  color: #263238;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.header p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   TOMBOL TAMBAH MEJA
+===================================================== */
+
+.menu-page-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.menu-page-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #c62828;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.menu-page-actions .btn:hover {
+  background-color: #a91f1f;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* =====================================================
+   CARD TABEL
+===================================================== */
+
+.dashboard-card {
+  width: 100%;
+  padding: 20px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #edf0f2;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* =====================================================
+   TABEL
+===================================================== */
+
+.table-container table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table-container thead {
+  background-color: #f8f9fb;
+}
+
+.table-container th {
+  padding: 15px 14px;
+  color: #536273;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e8edf1;
+}
+
+.table-container td {
+  padding: 15px 14px;
+  color: #465363;
+  font-size: 13px;
+  vertical-align: middle;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.table-container tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table-container tbody tr:hover {
+  background-color: #fafbfc;
+}
+
+.table-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-container td strong {
+  color: #263238;
+  font-weight: 700;
+}
+
+/* =====================================================
+   STATUS MEJA
+===================================================== */
+
+.table-container .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-container .badge.bg-success {
+  background-color: #e6f6ed !important;
+  color: #16834a !important;
+}
+
+.table-container .badge.bg-secondary {
+  background-color: #edf0f2 !important;
+  color: #667085 !important;
+}
+
+/* =====================================================
+   KELOMPOK TOMBOL AKSI
+===================================================== */
+
+.meja-action-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.meja-status-form {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+}
+
+/* =====================================================
+   TOMBOL TABEL
+===================================================== */
+
+.meja-action-group .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.meja-action-group .btn i {
+  font-size: 13px;
+}
+
+/* LIHAT QR */
+.meja-action-group .btn-info {
+  background-color: #e5f3ff;
+  color: #0875c1;
+}
+
+.meja-action-group .btn-info:hover {
+  background-color: #cce7ff;
+  color: #075d9a;
+}
+
+/* EDIT */
+.meja-action-group .btn-primary {
+  background-color: #e9efff;
+  color: #3159b8;
+}
+
+.meja-action-group .btn-primary:hover {
+  background-color: #d6e1ff;
+  color: #24499e;
+}
+
+/* NONAKTIFKAN */
+.meja-action-group .btn-warning {
+  background-color: #fff3d9;
+  color: #a66b00;
+}
+
+.meja-action-group .btn-warning:hover {
+  background-color: #ffe6b3;
+  color: #805200;
+}
+
+/* AKTIFKAN */
+.meja-action-group .btn-success {
+  background-color: #e5f7ec;
+  color: #16834a;
+}
+
+.meja-action-group .btn-success:hover {
+  background-color: #cef0dc;
+  color: #116a3c;
+}
+
+/* =====================================================
+   DATA KOSONG
+===================================================== */
+
+.table-container td.empty {
+  padding: 45px 20px;
+  color: #8994a3;
+  font-size: 13px;
+  text-align: center;
+}
+
+.table-container td.empty i {
+  display: block;
+  margin-bottom: 10px;
+  color: #b5bec9;
+  font-size: 30px;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .dashboard-card {
+    padding: 14px;
+  }
+
+  .menu-page-actions {
+    justify-content: flex-start;
+  }
+
+  .table-container th,
+  .table-container td {
+    padding: 12px 10px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE HP
+===================================================== */
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
+  .dashboard-card {
+    padding: 10px;
+    border-radius: 9px;
+  }
+
+  .menu-page-actions .btn {
+    width: 100%;
+  }
+}

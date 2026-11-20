@@ -1,0 +1,175 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Monitoring Pesanan - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Monitoring Pesanan
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    <h1>Monitoring Data Pesanan</h1>
+    <p>Pantau seluruh transaksi pesanan Resto D'Besto.</p>
+</div>
+
+<!-- RINGKASAN -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Total Pesanan</h6>
+            <h3>{{ jumlah_pesanan }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Menunggu Konfirmasi</h6>
+            <h3>{{ jumlah_menunggu }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Sedang Diproses</h6>
+            <h3>{{ jumlah_diproses }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Pesanan Selesai</h6>
+            <h3>{{ jumlah_selesai }}</h3>
+        </div>
+    </div>
+
+</div>
+
+<!-- PENCARIAN DAN FILTER -->
+<div class="card p-3 mb-4">
+
+    <form method="get" class="row g-2">
+
+        <div class="col-md-6">
+            <input
+                type="text"
+                name="cari"
+                class="form-control"
+                placeholder="Cari kode pesanan atau nama pelanggan..."
+                value="{{ pencarian }}"
+            >
+        </div>
+
+        <div class="col-md-4">
+            <select name="status" class="form-select">
+
+                <option value="">Semua Status</option>
+
+                {% for kode, label in status_choices %}
+                    <option
+                        value="{{ kode }}"
+                        {% if status_filter == kode %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-danger w-100">
+                Cari
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<!-- TABEL PESANAN -->
+<div class="card p-3">
+
+    <h5 class="mb-3">Daftar Pesanan</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>No</th>
+                    <th>Kode Pesanan</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Jenis Layanan</th>
+                    <th>Meja</th>
+                    <th>Total Harga</th>
+                    <th>Status</th>
+                    <th>Waktu Pesanan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in pesanan %}
+
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ item.kode_pesanan }}</td>
+
+                    <td>{{ item.nama_pelanggan }}</td>
+
+                    <td>{{ item.get_jenis_layanan_display }}</td>
+
+                    <td>
+                        {% if item.meja %}
+                            Meja {{ item.meja.nomor }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        Rp {{ item.total_harga|floatformat:0 }}
+                    </td>
+
+                    <td>{{ item.get_status_pesanan_display }}</td>
+
+                    <td>{{ item.waktu_pesanan|date:"d-m-Y H:i" }}</td>
+
+                    <td>
+                        <a
+                            href="{% url 'admin_detail_pesanan' item.id %}"
+                            class="btn btn-sm btn-primary"
+                        >
+                            Detail
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="9" class="text-center">
+                        Belum ada data pesanan.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

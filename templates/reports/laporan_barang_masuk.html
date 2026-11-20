@@ -1,0 +1,64 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Laporan Barang Masuk - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Laporan Barang Masuk
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    <h1>Laporan Barang Masuk</h1>
+    <p>Daftar barang yang masuk ke gudang</p>
+</div>
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Barang</th>
+                    <th>Jumlah</th>
+                    <th>Harga Beli</th>
+                    <th>Tanggal</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for data in barang_masuk %}
+
+                <tr>
+                    <td>{{ data.barang.nama }}</td>
+                    <td>{{ data.jumlah }}</td>
+                    <td>Rp {{ data.harga_beli }}</td>
+                    <td>{{ data.tanggal|date:"d-m-Y H:i" }}</td>
+                    <td>{{ data.keterangan|default:"-" }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="5" class="empty">
+                        Belum ada data barang masuk.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

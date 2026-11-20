@@ -1,0 +1,147 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+Detail Karyawan - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Detail Karyawan
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'karyawan/css/detail_karyawan.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="detail-header">
+    <div>
+        <h1>Detail Karyawan</h1>
+        <p>Informasi lengkap data karyawan Resto D'Besto.</p>
+    </div>
+
+    <a href="{% url 'daftar_karyawan' %}" class="btn-kembali">
+        Kembali
+    </a>
+</div>
+
+<div class="detail-container">
+
+    <div class="detail-foto">
+        {% if karyawan.foto %}
+            <img src="{{ karyawan.foto.url }}" alt="Foto {{ karyawan.nama }}">
+        {% else %}
+            <div class="foto-placeholder">
+                {{ karyawan.nama|first|upper }}
+            </div>
+        {% endif %}
+
+        <h2>{{ karyawan.nama }}</h2>
+        <p>{{ karyawan.jabatan }}</p>
+
+        {% if karyawan.status_aktif %}
+            <span class="status aktif">Aktif</span>
+        {% else %}
+            <span class="status nonaktif">Nonaktif</span>
+        {% endif %}
+    </div>
+
+    <div class="detail-informasi">
+
+        <h3>Informasi Pribadi</h3>
+
+        <div class="informasi-grid">
+
+            <div class="informasi-item">
+                <span>Nama Lengkap</span>
+                <strong>{{ karyawan.nama }}</strong>
+            </div>
+
+            <div class="informasi-item">
+                <span>Jabatan</span>
+                <strong>{{ karyawan.jabatan }}</strong>
+            </div>
+
+            <div class="informasi-item">
+                <span>Nomor Telepon</span>
+                <strong>
+                    {{ karyawan.nomor_telepon|default:"Belum diisi" }}
+                </strong>
+            </div>
+
+            <div class="informasi-item">
+                <span>Status Karyawan</span>
+                <strong>
+                    {% if karyawan.status_aktif %}
+                        Aktif
+                    {% else %}
+                        Nonaktif
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="informasi-item alamat">
+                <span>Alamat</span>
+                <strong>
+                    {{ karyawan.alamat|default:"Belum diisi"|linebreaksbr }}
+                </strong>
+            </div>
+
+        </div>
+
+        <h3 class="judul-akun">Informasi Akun Pengguna</h3>
+
+        <div class="informasi-grid">
+
+            <div class="informasi-item">
+                <span>Username</span>
+                <strong>
+                    {% if karyawan.user %}
+                        {{ karyawan.user.username }}
+                    {% else %}
+                        Belum terhubung
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="informasi-item">
+                <span>Email</span>
+                <strong>
+                    {% if karyawan.user %}
+                        {{ karyawan.user.email|default:"Belum diisi" }}
+                    {% else %}
+                        Belum terhubung
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="informasi-item">
+                <span>Role Akun</span>
+                <strong>
+                    {% if karyawan.user %}
+                        {{ karyawan.user.get_role_display }}
+                    {% else %}
+                        Belum terhubung
+                    {% endif %}
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="detail-actions">
+            <a href="{% url 'edit_karyawan' karyawan.id %}" class="btn-edit">
+                Edit Data Karyawan
+            </a>
+
+            <a href="{% url 'daftar_karyawan' %}" class="btn-kembali-bawah">
+                Kembali ke Daftar
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

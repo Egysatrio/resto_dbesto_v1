@@ -1,0 +1,165 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}
+{{ judul }} - D'Besto
+{% endblock %}
+
+{% block page_title %}
+{{ judul }}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'karyawan/css/form_karyawan.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="form-karyawan-page">
+
+    <div class="form-karyawan-header">
+        <div>
+            <h2>{{ judul }}</h2>
+            <p>Lengkapi informasi karyawan Resto D'Besto.</p>
+        </div>
+
+        <a href="{% url 'daftar_karyawan' %}" class="btn-kembali">
+            Kembali
+        </a>
+    </div>
+
+    <div class="form-karyawan-panel">
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-section">
+                <h3>Informasi Karyawan</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="{{ form.nama.id_for_label }}">
+                            Nama Lengkap
+                        </label>
+                        {{ form.nama }}
+                        {% for error in form.nama.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.jabatan.id_for_label }}">
+                            Jabatan
+                        </label>
+                        {{ form.jabatan }}
+                        {% for error in form.jabatan.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.nomor_telepon.id_for_label }}">
+                            Nomor Telepon
+                        </label>
+                        {{ form.nomor_telepon }}
+                        {% for error in form.nomor_telepon.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="{{ form.alamat.id_for_label }}">
+                            Alamat
+                        </label>
+                        {{ form.alamat }}
+                        {% for error in form.alamat.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="{{ form.foto.id_for_label }}">
+                            Foto Karyawan
+                        </label>
+
+                        {% if karyawan and karyawan.foto %}
+                            <div class="foto-preview">
+                                <img src="{{ karyawan.foto.url }}" alt="Foto {{ karyawan.nama }}">
+                                <span>Foto saat ini</span>
+                            </div>
+                        {% endif %}
+
+                        {{ form.foto }}
+
+                        {% for error in form.foto.errors %}
+                            <small class="field-error">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Akun Pengguna</h3>
+
+                <div class="form-group">
+                    <label for="{{ form.user.id_for_label }}">
+                        Hubungkan Akun Pengguna
+                    </label>
+
+                    {{ form.user }}
+
+                    <small class="form-help">
+                        Pilih akun yang akan dihubungkan dengan karyawan.
+                        Kosongkan jika karyawan belum memiliki akun login.
+                    </small>
+
+                    {% for error in form.user.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Status Karyawan</h3>
+
+                <div class="status-input">
+                    {{ form.status_aktif }}
+                    <label for="{{ form.status_aktif.id_for_label }}">
+                        Karyawan Aktif
+                    </label>
+                </div>
+
+                {% for error in form.status_aktif.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+
+            <div class="form-actions">
+
+                <a href="{% url 'daftar_karyawan' %}" class="btn-batal">
+                    Batal
+                </a>
+
+                <button type="submit" class="btn-simpan">
+                    Simpan Data Karyawan
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

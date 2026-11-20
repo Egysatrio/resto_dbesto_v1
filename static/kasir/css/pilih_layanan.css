@@ -1,0 +1,61 @@
+/* =====================================================
+   PILIH LAYANAN KASIR
+   File: static/kasir/css/pilih_layanan.css
+===================================================== */
+
+.pilih-layanan-icon {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 2.5rem;
+}
+
+/* ICON DINE IN */
+.pilih-layanan-icon-danger {
+  color: #dc3545;
+  background-color: #fce8eb;
+}
+
+/* ICON TAKE AWAY */
+.pilih-layanan-icon-warning {
+  color: #fd7e14;
+  background-color: #fff0df;
+}
+
+/* KARTU LAYANAN */
+.pilih-layanan-card {
+  border-radius: 14px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pilih-layanan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* TOMBOL */
+.pilih-layanan-card .btn {
+  min-width: 160px;
+  border-radius: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767.98px) {
+  .pilih-layanan-icon {
+    width: 72px;
+    height: 72px;
+    font-size: 2.1rem;
+  }
+
+  .pilih-layanan-card .card-body {
+    padding: 24px !important;
+  }
+}

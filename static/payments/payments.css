@@ -1,0 +1,13 @@
+.payment-status {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .table-container table {
+    min-width: 900px;
+  }
+}

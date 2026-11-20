@@ -1,0 +1,683 @@
+/* ============================================
+   D'BESTO ADMIN DASHBOARD
+   Modern Restaurant Management Interface
+   Color: Red, Yellow, White, Black
+============================================ */
+
+/* DASHBOARD WRAPPER */
+
+.dashboard-wrapper {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: #252525;
+}
+
+/* ============================================
+   WELCOME SECTION
+============================================ */
+
+.dashboard-welcome {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 190px;
+
+  padding: 32px 38px;
+
+  margin-bottom: 32px;
+
+  overflow: hidden;
+
+  background: linear-gradient(120deg, #8f0000 0%, #b60000 60%, #d00000 100%);
+
+  border-radius: 18px;
+
+  box-shadow: 0 8px 25px rgba(168, 0, 0, 0.16);
+}
+
+.dashboard-welcome::before {
+  content: "";
+
+  position: absolute;
+
+  width: 260px;
+  height: 260px;
+
+  right: 100px;
+  top: -140px;
+
+  border: 35px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+}
+
+.dashboard-welcome::after {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  right: -50px;
+  bottom: -100px;
+
+  background: rgba(255, 193, 7, 0.12);
+
+  border-radius: 50%;
+}
+
+.welcome-text {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #ffd54f;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  margin-bottom: 16px;
+}
+
+.welcome-text h2 {
+  color: #ffffff;
+
+  font-size: 28px;
+  font-weight: 800;
+
+  margin-bottom: 10px;
+}
+
+.welcome-text p {
+  color: rgba(255, 255, 255, 0.82);
+
+  font-size: 14px;
+
+  margin: 0;
+  max-width: 550px;
+}
+
+.welcome-icon {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 110px;
+  height: 110px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 25px;
+
+  color: #ffc107;
+
+  font-size: 55px;
+}
+
+/* ============================================
+   SECTION HEADING
+============================================ */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+.section-heading h3 {
+  color: #222222;
+
+  font-size: 19px;
+  font-weight: 800;
+
+  margin-bottom: 5px;
+}
+
+.section-heading p {
+  color: #888888;
+
+  font-size: 13px;
+
+  margin: 0;
+}
+
+.overview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 13px;
+
+  background: #fff4d6;
+  color: #805800;
+
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ============================================
+   STATISTIC CARDS
+============================================ */
+
+.dashboard-cards {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #eeeeee;
+  border-radius: 15px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+}
+
+.stat-card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 75px;
+  height: 75px;
+
+  right: -30px;
+  bottom: -35px;
+
+  background: rgba(168, 0, 0, 0.035);
+
+  border-radius: 50%;
+}
+
+/* CARD TOP */
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 13px;
+
+  font-size: 22px;
+}
+
+.stat-caption {
+  color: #aaaaaa;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* CARD CONTENT */
+
+.stat-content p {
+  color: #777777;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  margin-bottom: 9px;
+}
+
+.stat-content h3 {
+  color: #222222;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  margin: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* CARD FOOTER */
+
+.stat-footer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 20px;
+  padding-top: 14px;
+
+  border-top: 1px solid #f0f0f0;
+
+  color: #999999;
+
+  font-size: 11px;
+}
+
+.stat-footer i {
+  color: #a80000;
+  font-size: 14px;
+}
+
+/* CARD COLOR */
+
+.revenue-card {
+  border-top: 4px solid #a80000;
+}
+
+.revenue-card .stat-icon {
+  background: #fff0f0;
+  color: #a80000;
+}
+
+.orders-card {
+  border-top: 4px solid #ffc107;
+}
+
+.orders-card .stat-icon {
+  background: #fff8df;
+  color: #a97900;
+}
+
+.payment-card {
+  border-top: 4px solid #252525;
+}
+
+.payment-card .stat-icon {
+  background: #eeeeee;
+  color: #252525;
+}
+
+.stock-card {
+  border-top: 4px solid #d00000;
+}
+
+.stock-card .stat-icon {
+  background: #fff0f0;
+  color: #d00000;
+}
+
+/* ============================================
+   DASHBOARD PANELS
+============================================ */
+
+.dashboard-panel {
+  background: #ffffff;
+
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+
+  padding: 25px;
+
+  margin-bottom: 25px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+}
+
+/* PANEL HEADING */
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.panel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+
+  background: #fff0f0;
+  color: #a80000;
+
+  border-radius: 12px;
+
+  font-size: 20px;
+}
+
+.panel-title h3 {
+  color: #252525;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  margin-bottom: 5px;
+}
+
+.panel-title p {
+  color: #999999;
+
+  font-size: 12px;
+
+  margin: 0;
+}
+
+.chart-period,
+.table-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 12px;
+
+  background: #fff7e1;
+  color: #805800;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+/* ============================================
+   CHART
+============================================ */
+
+.chart-container {
+  position: relative;
+
+  width: 100%;
+  height: 340px;
+}
+
+/* ============================================
+   TABLE
+============================================ */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.modern-table {
+  width: 100%;
+
+  min-width: 800px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.modern-table thead th {
+  padding: 16px 15px;
+
+  background: #a80000;
+  color: #ffffff;
+
+  text-align: left;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.modern-table thead th:first-child {
+  border-radius: 9px 0 0 0;
+}
+
+.modern-table thead th:last-child {
+  border-radius: 0 9px 0 0;
+}
+
+.modern-table tbody td {
+  padding: 16px 15px;
+
+  border-bottom: 1px solid #eeeeee;
+
+  color: #555555;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+.modern-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.modern-table tbody tr:hover {
+  background: #fffaed;
+}
+
+.modern-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.row-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 27px;
+  height: 27px;
+
+  background: #f5f5f5;
+
+  color: #555555;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.order-code {
+  color: #a80000;
+}
+
+.order-total {
+  color: #252525;
+}
+
+.service-label {
+  color: #555555;
+  font-weight: 600;
+}
+
+/* STATUS */
+
+.status-badge {
+  display: inline-block;
+
+  padding: 7px 12px;
+
+  background: #fff3d0;
+  color: #805800;
+
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 15px;
+
+  color: #aaaaaa;
+}
+
+.empty-state i {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+
+.dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px 5px;
+
+  color: #999999;
+
+  font-size: 11px;
+}
+
+.dashboard-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dashboard-footer i {
+  color: #a80000;
+  font-size: 14px;
+}
+
+/* ============================================
+   RESPONSIVE TABLET
+============================================ */
+
+@media (max-width: 1200px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================
+   RESPONSIVE MOBILE
+============================================ */
+
+@media (max-width: 650px) {
+  .dashboard-welcome {
+    min-height: 160px;
+    padding: 24px;
+  }
+
+  .welcome-text h2 {
+    font-size: 21px;
+  }
+
+  .welcome-text p {
+    font-size: 12px;
+    max-width: 250px;
+  }
+
+  .welcome-icon {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 15px;
+
+    font-size: 30px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .stat-card {
+    padding: 19px;
+  }
+
+  .stat-content h3 {
+    font-size: 23px;
+  }
+
+  .dashboard-panel {
+    padding: 17px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .panel-title h3 {
+    font-size: 15px;
+  }
+
+  .chart-container {
+    height: 260px;
+  }
+
+  .section-heading h3 {
+    font-size: 17px;
+  }
+
+  .dashboard-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

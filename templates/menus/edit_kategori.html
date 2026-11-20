@@ -1,0 +1,112 @@
+
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Edit Kategori - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Edit Kategori
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+
+    <h1>Edit Kategori</h1>
+
+    <p>
+        Perbarui informasi kategori menu
+    </p>
+
+</div>
+
+
+<div class="dashboard-card menu-form-card">
+
+    <form method="post">
+
+        {% csrf_token %}
+
+
+        <div class="menu-form-group">
+
+            <label for="nama">
+                Nama Kategori
+            </label>
+
+            <input
+                type="text"
+                id="nama"
+                name="nama"
+                class="form-control"
+                value="{{ kategori.nama }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="menu-form-group">
+
+            <label for="deskripsi">
+                Deskripsi
+            </label>
+
+            <textarea
+                id="deskripsi"
+                name="deskripsi"
+                class="form-control"
+                rows="4"
+            >{{ kategori.deskripsi }}</textarea>
+
+        </div>
+
+
+        <div class="menu-form-checkbox">
+
+            <input
+                type="checkbox"
+                id="status_aktif"
+                name="status_aktif"
+                class="form-check-input"
+
+                {% if kategori.status_aktif %}
+                    checked
+                {% endif %}
+            >
+
+            <label
+                for="status_aktif"
+                class="form-check-label"
+            >
+                Kategori aktif
+            </label>
+
+        </div>
+
+
+        <div class="menu-form-actions">
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Simpan Perubahan
+            </button>
+
+            <a
+                href="{% url 'daftar_kategori' %}"
+                class="btn btn-secondary"
+            >
+                Batal
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+

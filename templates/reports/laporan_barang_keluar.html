@@ -1,0 +1,62 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Laporan Barang Keluar - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Laporan Barang Keluar
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    <h1>Laporan Barang Keluar</h1>
+    <p>Daftar barang yang keluar dari gudang</p>
+</div>
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Barang</th>
+                    <th>Jumlah</th>
+                    <th>Tanggal</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for data in barang_keluar %}
+
+                <tr>
+                    <td>{{ data.barang.nama }}</td>
+                    <td>{{ data.jumlah }}</td>
+                    <td>{{ data.tanggal|date:"d-m-Y H:i" }}</td>
+                    <td>{{ data.keterangan|default:"-" }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="4" class="empty">
+                        Belum ada data barang keluar.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,249 @@
+
+{% extends "kitchen/base_kitchen.html" %}
+{% load static %}
+
+{% block title %}
+Pesanan Masuk - D'Besto
+{% endblock %}
+
+{% block page_heading %}
+Pesanan Masuk
+{% endblock %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'kitchen/css/daftar_pesanan.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="kitchen-orders-page">
+
+    <!-- HEADER -->
+    <div class="orders-page-header">
+        <div>
+            <h3>Daftar Pesanan Masuk</h3>
+            <p>Pesanan yang telah dikonfirmasi kasir dan menunggu diproses dapur.</p>
+        </div>
+
+        <div class="orders-total">
+            <span>Total Pesanan</span>
+            <strong>{{ proses_dapur|length }}</strong>
+        </div>
+    </div>
+
+    <!-- DAFTAR CARD -->
+    <div class="orders-list">
+
+        {% for data in proses_dapur %}
+
+        <div class="kitchen-order-card">
+
+            <!-- CARD HEADER -->
+            <div class="order-card-header">
+                <div>
+                    <span class="order-code-label">Kode Pesanan</span>
+                    <h4>{{ data.pesanan.kode_pesanan }}</h4>
+                </div>
+
+                <span class="order-status waiting">
+                    Menunggu
+                </span>
+            </div>
+
+            <!-- INFORMASI PESANAN -->
+            <div class="order-customer-info">
+
+                <div class="order-info-item">
+                    <span>Nama Pelanggan</span>
+                    <strong>{{ data.pesanan.nama_pelanggan }}</strong>
+                </div>
+
+                <div class="order-info-item">
+                    <span>Jenis Layanan</span>
+                    <strong>
+                        {{ data.pesanan.get_jenis_layanan_display }}
+                    </strong>
+                </div>
+
+                {% if data.pesanan.jenis_layanan == "DINE_IN" and data.pesanan.meja %}
+                <div class="order-info-item">
+                    <span>Nomor Meja</span>
+                    <strong>Meja {{ data.pesanan.meja.nomor }}</strong>
+                </div>
+                {% endif %}
+
+                <div class="order-info-item">
+                    <span>Waktu Pesanan</span>
+                    <strong>{{ data.pesanan.waktu_pesanan|date:"d-m-Y H:i" }}</strong>
+                </div>
+
+            </div>
+
+            <!-- RINGKASAN MENU -->
+            <div class="order-menu-summary">
+                <div class="menu-summary-icon">≡</div>
+
+                <div>
+                    <span>Detail Pesanan</span>
+                    <strong>
+                        {{ data.pesanan.detail_pesanan.all|length }} jenis menu
+                    </strong>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-detail-order"
+                    data-bs-toggle="modal"
+                    data-bs-target="#detailPesanan{{ data.id }}"
+                >
+                    Lihat Detail
+                </button>
+            </div>
+
+            <!-- CARD FOOTER -->
+            <div class="order-card-footer">
+
+                <span class="waiting-info">
+                    Menunggu diproses
+                </span>
+
+                <form
+                    method="post"
+                    action="{% url 'ubah_status_dapur' data.id %}"
+                    onsubmit="return confirm('Mulai proses pesanan {{ data.pesanan.kode_pesanan }}?');"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="status"
+                        value="DIPROSES"
+                    >
+
+                    <button type="submit" class="btn-start-process">
+                        Mulai Proses
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-orders-state">
+            <div class="empty-orders-icon">✓</div>
+            <h4>Belum Ada Pesanan Masuk</h4>
+            <p>
+                Pesanan yang telah dikonfirmasi kasir akan muncul di halaman ini.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- MODAL DETAIL PESANAN -->
+    {% for data in proses_dapur %}
+
+    <div
+        class="modal fade"
+        id="detailPesanan{{ data.id }}"
+        tabindex="-1"
+        aria-labelledby="judulPesanan{{ data.id }}"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content order-detail-modal">
+
+                <div class="modal-header">
+                    <div>
+                        <h5
+                            class="modal-title"
+                            id="judulPesanan{{ data.id }}"
+                        >
+                            Detail Pesanan
+                        </h5>
+                        <small>{{ data.pesanan.kode_pesanan }}</small>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Tutup"
+                    ></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="modal-order-info">
+
+                        <div>
+                            <span>Nama Pelanggan</span>
+                            <strong>{{ data.pesanan.nama_pelanggan }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Jenis Layanan</span>
+                            <strong>
+                                {{ data.pesanan.get_jenis_layanan_display }}
+                            </strong>
+                        </div>
+
+                        {% if data.pesanan.jenis_layanan == "DINE_IN" and data.pesanan.meja %}
+                        <div>
+                            <span>Nomor Meja</span>
+                            <strong>Meja {{ data.pesanan.meja.nomor }}</strong>
+                        </div>
+                        {% endif %}
+
+                        <div>
+                            <span>Waktu Pesanan</span>
+                            <strong>
+                                {{ data.pesanan.waktu_pesanan|date:"d-m-Y H:i" }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-menu-section">
+                        <h6>Daftar Menu</h6>
+
+                        {% for detail in data.pesanan.detail_pesanan.all %}
+
+                        <div class="modal-menu-item">
+                            <span>{{ detail.menu.nama }}</span>
+                            <strong>{{ detail.jumlah }}x</strong>
+                        </div>
+
+                        {% empty %}
+
+                        <p class="empty-menu">
+                            Tidak ada detail menu.
+                        </p>
+
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button
+                        type="button"
+                        class="btn-modal-close"
+                        data-bs-dismiss="modal"
+                    >
+                        Tutup
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

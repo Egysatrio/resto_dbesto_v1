@@ -1,0 +1,294 @@
+.menu-page {
+  width: 100%;
+}
+
+.menu-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.menu-page-header h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.menu-page-header p {
+  color: #777;
+  font-size: 14px;
+  margin: 0;
+}
+
+.btn-tambah {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  background-color: #a80000;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+  white-space: nowrap;
+
+  margin-bottom: 50px;
+}
+
+.btn-tambah:hover {
+  background-color: #780000;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   KARTU TABEL MENU
+========================================= */
+
+.menu-page .dashboard-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.menu-page .table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.menu-page table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+.menu-page table thead {
+  background-color: #a80000;
+  color: #fff;
+}
+
+.menu-page table th {
+  padding: 15px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.menu-page table td {
+  padding: 13px;
+  font-size: 13px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.menu-page table tbody tr:hover {
+  background-color: #fff9ed;
+}
+
+.menu-page table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   FOTO MENU
+========================================= */
+
+.menu-thumbnail {
+  width: 58px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid #eee;
+}
+
+.no-photo {
+  display: inline-block;
+  color: #999;
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* =========================================
+   STATUS MENU
+========================================= */
+
+.status-menu {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-menu.tersedia {
+  background-color: #e5f5e9;
+  color: #237a3b;
+}
+
+.status-menu.tidak-tersedia {
+  background-color: #fde8e8;
+  color: #a80000;
+}
+
+/* =========================================
+   TOMBOL AKSI
+========================================= */
+
+.menu-actions {
+  white-space: nowrap;
+}
+
+.btn-edit,
+.btn-nonaktif,
+.btn-aktif,
+.btn-hapus {
+  display: inline-block;
+  padding: 7px 11px;
+  margin: 2px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.btn-edit {
+  background-color: #fff0c2;
+  color: #755300;
+}
+
+.btn-edit:hover {
+  background-color: #ffc107;
+  color: #222;
+}
+
+.btn-nonaktif {
+  background-color: #fde8e8;
+  color: #a80000;
+}
+
+.btn-nonaktif:hover {
+  background-color: #a80000;
+  color: #fff;
+}
+
+.btn-aktif {
+  background-color: #e5f5e9;
+  color: #237a3b;
+}
+
+.btn-aktif:hover {
+  background-color: #237a3b;
+  color: #fff;
+}
+
+/* =========================================
+   DATA KOSONG
+========================================= */
+
+.menu-page .empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: #888;
+  font-size: 14px;
+}
+
+/* =========================================
+   FORM TAMBAH DAN EDIT MENU
+========================================= */
+
+.menu-form-card {
+  max-width: 800px;
+}
+
+.menu-form-group {
+  margin-bottom: 20px;
+}
+
+.menu-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.menu-form-group .form-control,
+.menu-form-group .form-select {
+  width: 100%;
+}
+
+.menu-form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.menu-form-checkbox .form-check-input {
+  margin: 0;
+}
+
+.menu-form-checkbox .form-check-label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.menu-form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.menu-form-actions .btn-primary {
+  background-color: #a80000;
+  border-color: #a80000;
+}
+
+.menu-form-actions .btn-primary:hover {
+  background-color: #780000;
+  border-color: #780000;
+}
+
+.menu-page-actions {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   RESPONSIVE TABLET DAN MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .menu-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .menu-page-header .btn-tambah {
+    width: 100%;
+  }
+
+  .menu-page .dashboard-card {
+    padding: 12px;
+  }
+
+  .menu-form-card {
+    max-width: 100%;
+  }
+
+  .menu-form-actions {
+    flex-direction: column;
+  }
+
+  .menu-form-actions .btn {
+    width: 100%;
+  }
+}

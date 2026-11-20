@@ -1,0 +1,297 @@
+
+{% extends "kitchen/base_kitchen.html" %}
+
+{% load static %}
+
+
+{% block title %}
+Dashboard Dapur - D'Besto
+{% endblock %}
+
+
+{% block page_heading %}
+Dashboard Dapur
+{% endblock %}
+
+{% block page_css %}
+<link
+    rel="stylesheet"
+    href="{% static 'kitchen/css/dashboard_dapur.css' %}"
+>
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="kitchen-dashboard">
+
+    <!-- =====================================
+         WELCOME SECTION
+    ====================================== -->
+
+    <div class="dashboard-welcome">
+
+        <div>
+            <h3>
+                Selamat Datang, {{ request.user.get_full_name|default:request.user.username }}!
+            </h3>
+
+            <p>
+                Berikut ringkasan aktivitas operasional dapur hari ini.
+            </p>
+        </div>
+
+        <div class="dashboard-date">
+            <span>Hari ini</span>
+            <strong>{% now "d F Y" %}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         STATISTICS
+    ====================================== -->
+
+    <div class="dashboard-statistics">
+
+        <!-- TOTAL PESANAN -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon stat-icon-total">
+                    ▤
+                </div>
+            </div>
+
+            <div class="stat-card-info">
+
+                <span>Total Pesanan</span>
+
+                <h3>
+                    {{ total_pesanan|default:0 }}
+                </h3>
+
+                <small>Pesanan hari ini</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENUNGGU -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon stat-icon-waiting">
+                    ◷
+                </div>
+            </div>
+
+            <div class="stat-card-info">
+
+                <span>Pesanan Menunggu</span>
+
+                <h3>
+                    {{ pesanan_menunggu|default:0 }}
+                </h3>
+
+                <small>Belum mulai diproses</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIPROSES -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon stat-icon-processing">
+                    ⚙
+                </div>
+            </div>
+
+            <div class="stat-card-info">
+
+                <span>Sedang Diproses</span>
+
+                <h3>
+                    {{ pesanan_diproses|default:0 }}
+                </h3>
+
+                <small>Sedang dikerjakan dapur</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- SELESAI -->
+
+        <div class="dashboard-stat-card">
+
+            <div class="stat-card-top">
+                <div class="stat-icon stat-icon-completed">
+                    ✓
+                </div>
+            </div>
+
+            <div class="stat-card-info">
+
+                <span>Pesanan Selesai</span>
+
+                <h3>
+                    {{ pesanan_selesai|default:0 }}
+                </h3>
+
+                <small>Sudah selesai dikerjakan</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         RECENT ORDERS
+    ====================================== -->
+
+    <div class="dashboard-recent-orders">
+
+        <div class="recent-orders-header">
+
+            <div>
+                <h4>Aktivitas Pesanan Terbaru</h4>
+
+                <p>
+                    Lima pesanan terbaru yang masuk hari ini.
+                </p>
+            </div>
+
+            <a
+                href="{% url 'daftar_proses_dapur' %}"
+                class="btn-view-orders"
+            >
+                Lihat Semua
+            </a>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Kode Pesanan</th>
+                        <th>Nama Pelanggan</th>
+                        <th>Jenis Layanan</th>
+                        <th>Waktu Pesanan</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for proses in pesanan_terbaru %}
+
+                        <tr>
+
+                            <td>
+                                {{ forloop.counter }}
+                            </td>
+
+                            <td>
+                                <strong>
+                                    {{ proses.pesanan.kode_pesanan }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ proses.pesanan.nama_pelanggan }}
+                            </td>
+
+                            <td>
+                                {% if proses.pesanan.jenis_layanan == "DINE_IN" %}
+                                    <span class="service-label dine-in">
+                                        Dine In
+                                    </span>
+                                {% else %}
+                                    <span class="service-label take-away">
+                                        Take Away
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ proses.pesanan.waktu_pesanan|date:"H:i" }}
+                            </td>
+
+                            <td>
+
+                                {% if proses.status == "MENUNGGU" %}
+
+                                    <span class="status-label status-waiting">
+                                        Menunggu
+                                    </span>
+
+                                {% elif proses.status == "DIPROSES" %}
+
+                                    <span class="status-label status-processing">
+                                        Diproses
+                                    </span>
+
+                                {% elif proses.status == "SELESAI" %}
+
+                                    <span class="status-label status-completed">
+                                        Selesai
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-orders">
+
+                                <div class="empty-orders-icon">
+                                    ▤
+                                </div>
+
+                                <strong>Belum Ada Pesanan</strong>
+
+                                <p>
+                                    Belum ada pesanan dapur yang masuk hari ini.
+                                </p>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

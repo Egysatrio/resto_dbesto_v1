@@ -1,0 +1,385 @@
+{% extends "inventory/base_inventory.html" %}
+
+
+{% block title %}
+Dashboard Inventory - D'Besto
+{% endblock %}
+
+
+{% block page_title %}
+Dashboard Inventory
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="inventory-page-header">
+
+    <div>
+
+        <h1>
+            Dashboard Inventory
+        </h1>
+
+        <p>
+            Monitoring stok barang Resto D'Besto
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTIK -->
+
+<div class="inventory-stat-grid">
+
+
+    <div class="inventory-stat-card">
+
+        <div class="inventory-stat-info">
+
+            <span class="inventory-stat-label">
+                Total Barang
+            </span>
+
+            <strong class="inventory-stat-value">
+                {{ total_barang }}
+            </strong>
+
+            <span class="inventory-stat-description">
+                Barang aktif
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="inventory-stat-card inventory-stat-warning">
+
+        <div class="inventory-stat-info">
+
+            <span class="inventory-stat-label">
+                Stok Menipis
+            </span>
+
+            <strong class="inventory-stat-value">
+                {{ stok_menipis }}
+            </strong>
+
+            <span class="inventory-stat-description">
+                Perlu diperhatikan
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="inventory-stat-card">
+
+        <div class="inventory-stat-info">
+
+            <span class="inventory-stat-label">
+                Total Stok
+            </span>
+
+            <strong class="inventory-stat-value">
+                {{ total_stok }}
+            </strong>
+
+            <span class="inventory-stat-description">
+                Jumlah stok aktif
+            </span>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<!-- KONTEN DASHBOARD -->
+
+<div class="inventory-dashboard-grid">
+
+
+    <!-- STOK BARANG -->
+
+    <div class="inventory-panel inventory-stock-panel">
+
+        <div class="inventory-panel-header">
+
+            <div>
+
+                <h2>
+                    Stok Barang
+                </h2>
+
+                <p>
+                    Daftar stok barang aktif
+                </p>
+
+            </div>
+
+
+            <a
+                href="{% url 'daftar_stok' %}"
+                class="btn btn-primary"
+            >
+                Kelola Stok
+            </a>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table inventory-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            No
+                        </th>
+
+                        <th>
+                            Nama Barang
+                        </th>
+
+                        <th>
+                            Satuan
+                        </th>
+
+                        <th>
+                            Stok
+                        </th>
+
+                        <th>
+                            Stok Minimum
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for data in barang_terbaru %}
+
+                    <tr>
+
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td>
+                            <strong>
+                                {{ data.nama }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ data.satuan }}
+                        </td>
+
+                        <td>
+                            {{ data.stok }}
+                        </td>
+
+                        <td>
+                            {{ data.stok_minimum }}
+                        </td>
+
+                        <td>
+
+                            {% if data.stok_menipis %}
+
+                                <span class="stock-badge stock-low">
+                                    Stok Menipis
+                                </span>
+
+                            {% else %}
+
+                                <span class="stock-badge stock-safe">
+                                    Stok Aman
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="inventory-empty"
+                        >
+                            Belum ada data barang.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- AKSI CEPAT -->
+
+    <div class="inventory-panel inventory-action-panel">
+
+        <div class="inventory-panel-header">
+
+            <div>
+
+                <h2>
+                    Aksi Cepat
+                </h2>
+
+                <p>
+                    Pengelolaan inventory
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="inventory-action-list">
+
+
+            <!-- STOK BARANG -->
+
+            <a
+                href="{% url 'daftar_stok' %}"
+                class="inventory-action-item"
+            >
+
+                <div>
+
+                    <strong>
+                        Stok Barang
+                    </strong>
+
+                    <span>
+                        Lihat dan kelola stok
+                    </span>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- TAMBAH BARANG -->
+
+            <a
+                href="{% url 'tambah_barang' %}"
+                class="inventory-action-item"
+            >
+
+                <div>
+
+                    <strong>
+                        Tambah Barang
+                    </strong>
+
+                    <span>
+                        Tambahkan barang baru
+                    </span>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- BARANG MASUK -->
+
+            <a
+                href="{% url 'daftar_barang_masuk' %}"
+                class="inventory-action-item"
+            >
+
+                <div>
+
+                    <strong>
+                        Barang Masuk
+                    </strong>
+
+                    <span>
+                        Kelola barang masuk
+                    </span>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+            <!-- BARANG KELUAR -->
+
+            <a
+                href="{% url 'daftar_barang_keluar' %}"
+                class="inventory-action-item"
+            >
+
+                <div>
+
+                    <strong>
+                        Barang Keluar
+                    </strong>
+
+                    <span>
+                        Kelola barang keluar
+                    </span>
+
+                </div>
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+{% endblock %}

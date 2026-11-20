@@ -1,0 +1,143 @@
+{% extends "admin_dashboard/base_admin.html" %}
+
+{% block title %}
+Daftar Pesanan - D'Besto
+{% endblock %}
+
+{% block page_title %}
+Daftar Pesanan
+{% endblock %}
+
+{% block content %}
+
+<div class="header">
+
+    <h1>Daftar Pesanan</h1>
+
+    <p>
+        Kelola pesanan Resto D'Besto
+    </p>
+
+</div>
+
+
+<div class="dashboard-card">
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>No</th>
+                    <th>Kode Pesanan</th>
+                    <th>Nama Pelanggan</th>
+                    <th>Layanan</th>
+                    <th>Meja</th>
+                    <th>Total</th>
+                    <th>Status Pesanan</th>
+                    <th>Status Pembayaran</th>
+                    <th>Aksi</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for data in pesanan %}
+
+                <tr>
+
+                    <td>
+                        {{ forloop.counter }}
+                    </td>
+
+                    <td>
+                        {{ data.kode_pesanan }}
+                    </td>
+
+                    <td>
+                        {{ data.nama_pelanggan }}
+                    </td>
+
+                    <td>
+                        {{ data.get_jenis_layanan_display }}
+                    </td>
+
+                    <td>
+
+                        {% if data.meja %}
+
+                            Meja {{ data.meja.nomor }}
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        Rp {{ data.total_harga }}
+                    </td>
+
+                    <td>
+                        {{ data.get_status_pesanan_display }}
+                    </td>
+
+                    <td>
+
+                        {% if data.pembayaran %}
+
+                            {{ data.pembayaran.get_status_pembayaran_display }}
+
+                        {% else %}
+
+                            Belum ada
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="{% url 'detail_pesanan' data.id %}"
+                            class="btn btn-sm btn-primary"
+                        >
+                            Detail
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="9"
+                        class="empty"
+                    >
+                        Belum ada data pesanan.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
