@@ -1960,9 +1960,13 @@ def status_pesanan_pelanggan(request, token):
     )
 
     # Verifikasi status Midtrans untuk pembayaran SNAP pelanggan
-    # Jika masih menunggu, cek langsung ke Midtrans agar tidak menunggu webhook
+    # Jika belum BERHASIL, cek langsung ke Midtrans agar tidak menunggu webhook.
     pembayaran = Pembayaran.objects.filter(pesanan=pesanan).first()
-    if pembayaran and pembayaran.metode_pembayaran == "SNAP" and pembayaran.status_pembayaran == "MENUNGGU":
+    if (
+        pembayaran
+        and pembayaran.metode_pembayaran == "SNAP"
+        and pembayaran.status_pembayaran != "BERHASIL"
+    ):
         try:
             from apps.payments.views import _status_midtrans_terverifikasi
 
