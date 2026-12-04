@@ -1,206 +1,101 @@
-
 {% extends "kasir/base_kasir.html" %}
-{% load static %}
-
+{% load static humanize %}
 {% block title %}
-Take Away - D'Besto POS
+    Take Away - D'Besto POS
 {% endblock %}
-
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'kasir/css/takeaway.css' %}">
+    <link rel="stylesheet" href="{% static 'kasir/css/takeaway.css' %}">
 {% endblock %}
-
 {% block content %}
-
-<form method="post" id="takeaway-form" class="pos-layout">
-    {% csrf_token %}
-
-    <div class="left-panel">
-
-        <!-- DATA PELANGGAN -->
-        <div class="form-section">
-            <div class="form-group">
-                <label for="customer-name">Nama Pemesan</label>
-
-                <input
-                    type="text"
-                    id="customer-name"
-                    name="nama_pelanggan"
-                    placeholder="Masukkan nama"
-                    autocomplete="off"
-                >
-            </div>
-        </div>
-
-        <!-- FILTER KATEGORI -->
-        <div class="filter-kategori">
-
-            <button
-                type="button"
-                class="filter-btn active"
-                data-filter="all"
-            >
-                Semua
-            </button>
-
-            <button
-                type="button"
-                class="filter-btn"
-                data-filter="makanan"
-            >
-                🍔 Makanan
-            </button>
-
-            <button
-                type="button"
-                class="filter-btn"
-                data-filter="minuman"
-            >
-                🥤 Minuman
-            </button>
-
-            <button
-                type="button"
-                class="filter-btn"
-                data-filter="dessert"
-            >
-                🍰 Dessert
-            </button>
-
-        </div>
-
-        <!-- DAFTAR MENU -->
-        <div class="menu-grid">
-
-            {% for item in menu %}
-
-            <div
-                class="menu-item"
-                data-id="{{ item.id }}"
-                data-category="{{ item.kategori.nama|lower }}"
-                data-name="{{ item.nama }}"
-                data-price="{{ item.harga }}"
-            >
-
-                <div class="menu-image">
-                    {% if item.foto %}
-                    <img
-                        src="{{ item.foto.url }}"
-                        alt="{{ item.nama }}"
-                    >
-                    {% endif %}
+    <form method="post" id="takeaway-form" class="pos-layout">
+        {% csrf_token %}
+        <div class="left-panel">
+            <!-- DATA PELANGGAN -->
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="customer-name">Nama Pemesan</label>
+                    <input type="text"
+                           id="customer-name"
+                           name="nama_pelanggan"
+                           placeholder="Masukkan nama"
+                           autocomplete="off">
                 </div>
-
-                <h4>{{ item.nama }}</h4>
-
-                <p>Rp {{ item.harga|floatformat:0 }}</p>
-
-                <div class="quantity-controls">
-
-                    <button
-                        type="button"
-                        class="btn-minus"
-                    >
-                        -
-                    </button>
-
-                    <span class="quantity">0</span>
-
-                    <button
-                        type="button"
-                        class="btn-plus"
-                    >
-                        +
-                    </button>
-
+            </div>
+            <!-- FILTER KATEGORI -->
+            <div class="filter-kategori">
+                <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+                <button type="button" class="filter-btn" data-filter="makanan"> Makanan</button>
+                <button type="button" class="filter-btn" data-filter="minuman"> Minuman</button>
+                <button type="button" class="filter-btn" data-filter="dessert"> Dessert</button>
+            </div>
+            <!-- DAFTAR MENU -->
+            <div class="menu-grid">
+                {% for item in menu %}
+                    <div class="menu-item"
+                         data-id="{{ item.id }}"
+                         data-category="{{ item.kategori.nama|lower }}"
+                         data-name="{{ item.nama }}"
+                         data-price="{{ item.harga }}">
+                        <div class="menu-image">
+                            {% if item.foto %}
+                                <img src="{{ item.foto.url }}" alt="{{ item.nama }}">
+                            {% endif %}
+                        </div>
+                        <h4>{{ item.nama }}</h4>
+                        <p>Rp {{ item.harga|floatformat:0|intcomma }}</p>
+                        <div class="quantity-controls">
+                            <button type="button" class="btn-minus">-</button>
+                            <span class="quantity">0</span>
+                            <button type="button" class="btn-plus">+</button>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-circle me-2"></i>
+                        Belum ada menu yang tersedia.
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <!-- PANEL RINGKASAN PESANAN -->
+        <aside class="order-summary">
+            <h2>d'Besto POS</h2>
+            <!-- DETAIL PEMESAN -->
+            <div class="customer-box">
+                <h3>Detail Pemesan</h3>
+                <div class="info">
+                    <span>Nama</span>
+                    <span id="order-customer">-</span>
                 </div>
-
+                <div class="info">
+                    <span>Layanan</span>
+                    <span>Take Away</span>
+                </div>
             </div>
-
-            {% empty %}
-
-            <div class="alert alert-warning">
-                <i class="bi bi-exclamation-circle me-2"></i>
-                Belum ada menu yang tersedia.
+            <!-- DAFTAR PESANAN -->
+            <div class="order-list">
+                <h3>Pesanan</h3>
+                <div id="order-items"></div>
             </div>
-
-            {% endfor %}
-
-        </div>
-
-    </div>
-
-    <!-- PANEL RINGKASAN PESANAN -->
-    <aside class="order-summary">
-
-        <h2>d'Besto POS</h2>
-
-        <!-- DETAIL PEMESAN -->
-        <div class="customer-box">
-
-            <h3>Detail Pemesan</h3>
-
-            <div class="info">
-                <span>Nama</span>
-                <span id="order-customer">-</span>
+            <!-- TOTAL TANPA PAJAK -->
+            <div class="total-box">
+                <div class="row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="row total">
+                    <span>Total</span>
+                    <span id="grand-total">Rp 0</span>
+                </div>
             </div>
-
-            <div class="info">
-                <span>Layanan</span>
-                <span>Take Away</span>
+            <!-- AKSI -->
+            <div class="actions">
+                <button type="button" class="btn-confirm">Konfirmasi</button>
+                <button type="button" class="btn-cancel">Batal</button>
             </div>
-
-        </div>
-
-        <!-- DAFTAR PESANAN -->
-        <div class="order-list">
-
-            <h3>Pesanan</h3>
-
-            <div id="order-items"></div>
-
-        </div>
-
-        <!-- TOTAL TANPA PAJAK -->
-        <div class="total-box">
-
-            <div class="row">
-                <span>Subtotal</span>
-                <span id="subtotal">Rp 0</span>
-            </div>
-
-            <div class="row total">
-                <span>Total</span>
-                <span id="grand-total">Rp 0</span>
-            </div>
-
-        </div>
-
-        <!-- AKSI -->
-        <div class="actions">
-
-            <button
-                type="button"
-                class="btn-confirm"
-            >
-                Konfirmasi
-            </button>
-
-            <button
-                type="button"
-                class="btn-cancel"
-            >
-                Batal
-            </button>
-
-        </div>
-
-    </aside>
-
-</form>
-
+        </aside>
+    </form>
 {% endblock %}
-
 {% block js %}
-<script src="{% static 'kasir/js/takeaway.js' %}" defer></script>
+    <script src="{% static 'kasir/js/takeaway.js' %}" defer></script>
 {% endblock %}

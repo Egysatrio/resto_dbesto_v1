@@ -1378,11 +1378,14 @@ def edit_pesanan(request, id):
                 id=pesanan.id,
             )
 
-        except Exception:
+        except Exception as error:
+
+            import traceback
+            traceback.print_exc()
 
             messages.error(
                 request,
-                "Terjadi kesalahan saat memperbarui pesanan. Silakan coba kembali.",
+                "Terjadi kesalahan saat memperbarui pesanan: " + str(error),
             )
 
             return redirect(
