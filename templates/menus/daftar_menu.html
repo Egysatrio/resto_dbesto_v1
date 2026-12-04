@@ -1,9 +1,13 @@
-
 {% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
 
 {% block title %}Daftar Menu - D'Besto{% endblock %}
 
 {% block page_title %}Daftar Menu{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'menus/css/daftar_menu.css' %}">
+{% endblock %}
 
 {% block content %}
 

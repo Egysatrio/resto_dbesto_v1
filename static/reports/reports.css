@@ -97,8 +97,17 @@ tbody tr:hover {
 .chart-container {
   height: 350px;
 }
+.chart-panel {
+  position: relative;
+  height: 320px;
+  padding: 1rem;
+}
+
 @media (max-width: 768px) {
   .dashboard-cards {
     grid-template-columns: 1fr;
+  }
+  .chart-panel {
+    height: 260px;
   }
 }

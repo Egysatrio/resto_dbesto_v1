@@ -1,61 +1,354 @@
-/* =====================================================
-   PILIH LAYANAN KASIR
-   File: static/kasir/css/pilih_layanan.css
-===================================================== */
+/* ==========================================================================
+   PILIH LAYANAN KASIR - D'BESTO POS
+   Berkas: static/kasir/css/pilih_layanan.css
+   Struktur per komponen:
+     1. Token & Variabel Tema
+     2. Keyframe Animasi
+     3. Tata Letak Grid Layanan
+     4. Kartu Layanan (Dine In & Take Away)
+     5. Ikon Gambar Layanan
+     6. Komponen Tombol Aksi
+     7. Responsif & Preferensi Gerak
+   ========================================================================== */
 
-.pilih-layanan-icon {
-  width: 85px;
-  height: 85px;
-  margin: 0 auto 20px;
-  border-radius: 20px;
+/* --------------------------------------------------------------------------
+   1. TOKEN & VARIABEL TEMA
+   -------------------------------------------------------------------------- */
+:root {
+  --pl-red: var(--primary, var(--kasir-red, #d62828));
+  --pl-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
+  --pl-gold: var(--secondary, var(--kasir-gold, #f7b801));
+  --pl-amber: #854d0e;
 
+  --pl-surface: #ffffff;
+  --pl-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+  --pl-text: #181a1f;
+  --pl-text-secondary: #4b5563;
+  --pl-border: rgba(24, 26, 31, 0.1);
+  --pl-border-pop: rgba(255, 255, 255, 0.98);
+
+  --pl-radius-card: 18px;
+  --pl-radius-icon: 22px;
+  --pl-radius-control: 11px;
+
+  --pl-shadow-card:
+    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  --pl-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
+
+  --pl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pl-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --pl-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. KEYFRAME ANIMASI
+   -------------------------------------------------------------------------- */
+@keyframes layananCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes layananSheen {
+  0% {
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. TATA LETAK GRID LAYANAN
+   -------------------------------------------------------------------------- */
+.container-fluid .row.g-4 {
+  margin-top: 14px;
+}
+
+.col-md-6:nth-child(2) .pilih-layanan-card {
+  animation-delay: 0.08s;
+}
+
+/* --------------------------------------------------------------------------
+   4. KARTU LAYANAN (DINE IN & TAKE AWAY)
+   -------------------------------------------------------------------------- */
+.pilih-layanan-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--pl-border) !important;
+  border-radius: var(--pl-radius-card);
+  outline: 1.5px solid var(--pl-border-pop);
+  outline-offset: -1.5px;
+  color: var(--pl-text);
+  background: var(--pl-surface-pop);
+  box-shadow: var(--pl-shadow-card) !important;
+  will-change: transform, box-shadow;
+  animation: layananCardEnter 0.48s var(--pl-ease-out) both;
+  transition:
+    transform 0.34s var(--pl-ease-out),
+    background 0.28s var(--pl-ease-out),
+    border-color 0.28s var(--pl-ease-out),
+    outline-color 0.24s var(--pl-ease-out),
+    color 0.24s var(--pl-ease-out),
+    box-shadow 0.34s var(--pl-ease-out);
+}
+
+.pilih-layanan-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pilih-layanan-card .card-body {
+  position: relative;
+  z-index: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  font-size: 2.5rem;
 }
 
-/* ICON DINE IN */
-.pilih-layanan-icon-danger {
-  color: #dc3545;
-  background-color: #fce8eb;
-}
-
-/* ICON TAKE AWAY */
-.pilih-layanan-icon-warning {
-  color: #fd7e14;
-  background-color: #fff0df;
-}
-
-/* KARTU LAYANAN */
-.pilih-layanan-card {
-  border-radius: 14px;
+.pilih-layanan-card h4 {
+  margin-bottom: 8px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+  color: var(--pl-text);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.3s var(--pl-ease-out),
+    color 0.22s var(--pl-ease-out);
+}
+
+.pilih-layanan-card p {
+  max-width: 320px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--pl-text-secondary) !important;
+  transition: color 0.22s var(--pl-ease-out);
 }
 
 .pilih-layanan-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(-7px);
+  border-color: var(--pl-gold) !important;
+  outline-color: transparent;
+  color: #ffffff;
+  background: linear-gradient(
+    160deg,
+    var(--pl-red) 0%,
+    var(--pl-red-dark) 100%
+  );
+  box-shadow: var(--pl-shadow-hover) !important;
+  transition:
+    transform 0.26s var(--pl-ease-out),
+    background 0.24s var(--pl-ease-out),
+    border-color 0.24s var(--pl-ease-out),
+    outline-color 0.2s var(--pl-ease-out),
+    color 0.2s var(--pl-ease-out),
+    box-shadow 0.28s var(--pl-ease-out);
 }
 
-/* TOMBOL */
+.pilih-layanan-card:hover::after {
+  animation: layananSheen 0.75s var(--pl-ease-out) forwards;
+}
+
+.pilih-layanan-card:hover h4 {
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.pilih-layanan-card:hover p {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.pilih-layanan-card:active {
+  transform: translateY(-2px) scale(0.985);
+  transition:
+    transform 0.1s var(--pl-ease-in),
+    box-shadow 0.12s var(--pl-ease-in);
+}
+
+/* --------------------------------------------------------------------------
+   5. IKON GAMBAR LAYANAN
+   -------------------------------------------------------------------------- */
+.pilih-layanan-icon {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+  padding: 12px;
+  border-radius: var(--pl-radius-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.36s var(--pl-ease-spring),
+    background-color 0.26s var(--pl-ease-out),
+    border-color 0.26s var(--pl-ease-out),
+    box-shadow 0.26s var(--pl-ease-out);
+}
+
+.pilih-layanan-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 4px 8px rgba(24, 26, 31, 0.12));
+  transition:
+    transform 0.36s var(--pl-ease-spring),
+    filter 0.26s var(--pl-ease-out);
+}
+
+.pilih-layanan-icon-danger {
+  border: 1px solid rgba(214, 40, 40, 0.18);
+  color: var(--pl-red);
+  background-color: rgba(214, 40, 40, 0.1);
+}
+
+.pilih-layanan-icon-warning {
+  border: 1px solid rgba(247, 184, 1, 0.42);
+  color: var(--pl-amber);
+  background-color: rgba(247, 184, 1, 0.2);
+}
+
+.pilih-layanan-card:hover .pilih-layanan-icon {
+  transform: translateY(-2px) scale(1.06) rotate(-2deg);
+  border-color: var(--pl-gold);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.pilih-layanan-card:hover .pilih-layanan-icon img {
+  transform: scale(1.04);
+  filter: drop-shadow(0 6px 12px rgba(157, 2, 8, 0.18));
+}
+
+.pilih-layanan-card:active .pilih-layanan-icon {
+  transform: scale(0.97);
+  transition: transform 0.1s var(--pl-ease-in);
+}
+
+/* --------------------------------------------------------------------------
+   6. KOMPONEN TOMBOL AKSI
+   -------------------------------------------------------------------------- */
 .pilih-layanan-card .btn {
-  min-width: 160px;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 172px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: var(--pl-radius-control);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.22s var(--pl-ease-out),
+    background-color 0.22s var(--pl-ease-out),
+    border-color 0.22s var(--pl-ease-out),
+    color 0.22s var(--pl-ease-out),
+    box-shadow 0.22s var(--pl-ease-out);
 }
 
-/* RESPONSIVE */
+.pilih-layanan-card .btn-dbesto-primary {
+  border: none;
+  border-bottom: 3px solid var(--pl-gold);
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    var(--pl-red) 0%,
+    var(--pl-red-dark) 100%
+  );
+  box-shadow: 0 4px 12px rgba(214, 40, 40, 0.2);
+}
+
+.pilih-layanan-card .btn-outline-danger {
+  border: 1.5px solid rgba(214, 40, 40, 0.35);
+  color: var(--pl-red);
+  background: rgba(214, 40, 40, 0.05);
+}
+
+.pilih-layanan-card .btn-outline-danger:hover {
+  border-color: var(--pl-red);
+  color: #ffffff;
+  background: var(--pl-red);
+}
+
+.pilih-layanan-card:hover .btn-dbesto-primary {
+  border-bottom-color: rgba(0, 0, 0, 0.22);
+  color: var(--pl-text);
+  background: var(--pl-gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.pilih-layanan-card:hover .btn-outline-danger {
+  border-color: var(--pl-surface);
+  color: var(--pl-red-dark);
+  background: var(--pl-surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   7. RESPONSIF & PREFERENSI GERAK
+   -------------------------------------------------------------------------- */
 @media (max-width: 767.98px) {
+  .container-fluid .row.g-4 {
+    margin-top: 10px;
+  }
+
   .pilih-layanan-icon {
-    width: 72px;
-    height: 72px;
-    font-size: 2.1rem;
+    width: 76px;
+    height: 76px;
+    padding: 10px;
+    border-radius: 18px;
   }
 
   .pilih-layanan-card .card-body {
-    padding: 24px !important;
+    padding: 24px 18px !important;
+  }
+
+  .pilih-layanan-card .btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pilih-layanan-card,
+  .pilih-layanan-card h4,
+  .pilih-layanan-card p,
+  .pilih-layanan-card::after,
+  .pilih-layanan-icon,
+  .pilih-layanan-icon img,
+  .pilih-layanan-card .btn {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pilih-layanan-card:hover {
+    transform: none;
   }
 }

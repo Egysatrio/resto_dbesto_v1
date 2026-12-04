@@ -1,0 +1,487 @@
+/* =========================================================
+   HALAMAN LAPORAN STOK ADMIN (LAPTOP, TABLET & ANDROID)
+   File: static/reports/css/laporan_stok.css
+   ========================================================= */
+
+.stock-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+1. HEADER & TOMBOL EXPORT
+   ========================================================= */
+.stock-page .stock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-left: 5px solid var(--primary, #d9232e);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.stock-page .stock-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  letter-spacing: -0.3px;
+}
+
+.stock-page .stock-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.stock-page .stock-header .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =========================================================
+2. PANEL & FORM FILTER
+   ========================================================= */
+.stock-page .stock-panel {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.stock-page .stock-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  background: var(--bg-subtle, #f8f9fb);
+}
+
+.stock-page .stock-panel-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.stock-page .stock-panel-header h3 i {
+  color: var(--primary, #d9232e);
+}
+
+.stock-page .stock-panel-header p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.stock-page .chart-summary-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stock-page .stock-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(245, 183, 0, 0.18);
+  border: 1px solid rgba(245, 183, 0, 0.45);
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stock-page .stock-count-pill.alert-pill {
+  background: rgba(217, 35, 46, 0.1);
+  border-color: rgba(217, 35, 46, 0.25);
+  color: var(--primary-dark, #9d0208);
+}
+
+.stock-page .stock-panel-body {
+  padding: 20px 24px;
+}
+
+.stock-page .stock-filter,
+.stock-page .stock-filter.stock-filter-extended {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.stock-page .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stock-page .filter-group label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main, #181a1f);
+}
+
+.stock-page .filter-group input[type="text"],
+.stock-page .filter-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(24, 26, 31, 0.14);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-main, #181a1f);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.stock-page .filter-group input[type="text"]:focus,
+.stock-page .filter-group select:focus {
+  border-color: var(--primary, #d9232e);
+  box-shadow: 0 0 0 3.5px rgba(217, 35, 46, 0.12);
+  outline: none;
+}
+
+.stock-page .filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stock-page .btn-filter-stock,
+.stock-page .btn-reset-stock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.stock-page .btn-filter-stock {
+  border: none;
+  border-bottom: 3px solid var(--secondary, #f5b700);
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d9232e) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(217, 35, 46, 0.22);
+}
+
+.stock-page .btn-filter-stock:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.stock-page .btn-reset-stock {
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.14);
+  color: var(--text-secondary, #4b5563);
+}
+
+.stock-page .btn-reset-stock:hover {
+  background: rgba(24, 26, 31, 0.06);
+  color: var(--text-main, #181a1f);
+}
+
+/* =========================================================
+3. WADAH GRAFIK STATISTIK DUA KOLOM (.charts-grid-two)
+   ========================================================= */
+.stock-page .charts-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stock-page .chart-subcard {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfd 100%);
+  overflow: hidden;
+}
+
+.stock-page .chart-subcard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.06));
+  background: var(--bg-subtle, #f8f9fb);
+}
+
+.stock-page .chart-subcard-header h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.stock-page .chart-subcard-header span {
+  font-size: 12px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.stock-page .chart-panel {
+  position: relative;
+  height: 300px;
+  min-height: 250px;
+  padding: 16px 18px 12px;
+}
+
+.stock-page .chart-panel canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* =========================================================
+4. TABEL REKAPITULASI STOK (6 KOLOM)
+   ========================================================= */
+.stock-page .stock-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.stock-page .stock-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+}
+
+.stock-page .stock-table thead {
+  background: linear-gradient(
+    90deg,
+    var(--primary, #d9232e) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f5b700);
+}
+
+.stock-page .stock-table thead th {
+  padding: 14px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.stock-page .stock-table thead th:nth-child(4),
+.stock-page .stock-table thead th:nth-child(5) {
+  text-align: right;
+}
+
+.stock-page .stock-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  transition: background 0.18s ease;
+}
+
+.stock-page .stock-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.stock-page .stock-table tbody tr:hover {
+  background: rgba(245, 183, 0, 0.07);
+}
+
+.stock-page .stock-table tbody td {
+  padding: 13px 15px;
+  font-size: 13.5px;
+  color: var(--text-main, #181a1f);
+  vertical-align: middle;
+}
+
+.stock-page .stock-table tbody td:first-child {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-page .stock-table tbody td:nth-child(4),
+.stock-page .stock-table tbody td:nth-child(5) {
+  text-align: right;
+}
+
+.stock-page .satuan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main, #181a1f);
+  white-space: nowrap;
+}
+
+.stock-page .angka-stok,
+.stock-page .angka-min {
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stock-page .angka-min {
+  font-weight: 600;
+  color: var(--text-secondary, #4b5563);
+}
+
+.stock-page .status-stok {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stock-page .status-stok.status-aman {
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  color: #15803d;
+}
+
+.stock-page .status-stok.status-menipis {
+  background: rgba(217, 35, 46, 0.1);
+  border: 1px solid rgba(217, 35, 46, 0.25);
+  color: var(--primary-dark, #9d0208);
+}
+
+/* =========================================================
+5. EMPTY STATE
+   ========================================================= */
+.stock-page .stock-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 42px 20px;
+  background: var(--bg-subtle, #f8f9fb);
+  border-radius: 12px;
+}
+
+.stock-page .stock-empty .empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(217, 35, 46, 0.1);
+  color: var(--primary, #d9232e);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.stock-page .stock-empty h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.stock-page .stock-empty p {
+  margin: 6px 0 0;
+  max-width: 390px;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+/* =========================================================
+6. RESPONSIVE TABLET & ANDROID (<= 1100px & <= 768px)
+   ========================================================= */
+@media (max-width: 1100px) {
+  .stock-page .stock-filter,
+  .stock-page .stock-filter.stock-filter-extended {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stock-page .filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  .stock-page .charts-grid-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stock-page .stock-header {
+    padding: 18px;
+  }
+
+  .stock-page .stock-panel-header,
+  .stock-page .stock-panel-body,
+  .stock-page .stock-table-wrapper {
+    padding: 16px;
+  }
+
+  .stock-page .stock-filter,
+  .stock-page .stock-filter.stock-filter-extended {
+    grid-template-columns: 1fr;
+  }
+
+  .stock-page .filter-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .stock-page .btn-filter-stock,
+  .stock-page .btn-reset-stock {
+    flex: 1;
+  }
+
+  .stock-page .chart-panel {
+    height: 245px;
+    min-height: 220px;
+    padding: 12px;
+  }
+}

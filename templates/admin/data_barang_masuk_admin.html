@@ -1,0 +1,178 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Data Barang Masuk Admin | Admin D'Besto{% endblock %}
+
+{% block page_title %}Data Barang Masuk Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'inventory/css/data_barang_masuk_admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="barang-masuk-page">
+
+  <!-- HEADER HALAMAN -->
+  <div class="barang-masuk-header">
+    <div>
+      <h1>Data Barang Masuk Admin</h1>
+      <p>Pantau riwayat penerimaan stok barang dan logistik masuk Resto D'Besto.</p>
+    </div>
+    <span class="barang-masuk-readonly-badge">
+      <i class="bi bi-eye-fill"></i>
+      Read-only Monitoring
+    </span>
+  </div>
+
+  <!-- RINGKASAN KPI -->
+  <div class="barang-masuk-summary">
+
+    <div class="barang-masuk-summary-card transaksi">
+      <div class="summary-icon">
+        <i class="bi bi-arrow-down-left-circle-fill"></i>
+      </div>
+      <div>
+        <span>Total Transaksi</span>
+        <h3>{{ total_transaksi }}</h3>
+      </div>
+    </div>
+
+    <div class="barang-masuk-summary-card kuantitas">
+      <div class="summary-icon">
+        <i class="bi bi-box-seam-fill"></i>
+      </div>
+      <div>
+        <span>Total Kuantitas Masuk</span>
+        <h3>{{ total_kuantitas }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PANEL FILTER -->
+  <div class="barang-masuk-panel">
+
+    <div class="barang-masuk-panel-header">
+      <h3>
+        <i class="bi bi-funnel-fill"></i>
+        Filter Data Barang Masuk
+      </h3>
+    </div>
+
+    <div class="barang-masuk-panel-body">
+      <form method="get" class="barang-masuk-filter">
+
+        <div class="filter-group">
+          <label for="tanggal">Tanggal</label>
+          <input
+            type="date"
+            id="tanggal"
+            name="tanggal"
+            value="{{ tanggal }}"
+          >
+        </div>
+
+        <div class="filter-group">
+          <label for="q">Pencarian Barang</label>
+          <input
+            type="text"
+            id="q"
+            name="q"
+            value="{{ pencarian }}"
+            placeholder="Nama barang / keterangan"
+          >
+        </div>
+
+        <div class="filter-actions">
+          <button type="submit" class="btn-filter-masuk">
+            <i class="bi bi-search"></i>
+            Filter
+          </button>
+          <a href="{% url 'data_barang_masuk_admin' %}" class="btn-reset-masuk">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Reset
+          </a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <!-- PANEL TABEL BARANG MASUK -->
+  <div class="barang-masuk-panel">
+
+    <div class="barang-masuk-panel-header">
+      <div>
+        <h3>
+          <i class="bi bi-table"></i>
+          Riwayat Barang Masuk
+        </h3>
+        <p>Daftar transaksi masuk barang gudang dan logistik.</p>
+      </div>
+      <span class="barang-masuk-count-pill">{{ barang_masuk_list|length }} data</span>
+    </div>
+
+    <div class="barang-masuk-table-wrapper">
+
+      <table class="barang-masuk-table">
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Nama Barang</th>
+            <th>Jumlah Masuk</th>
+            <th>Satuan</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in barang_masuk_list %}
+          <tr>
+            <td>
+              <span class="tanggal-masuk">
+                <i class="bi bi-calendar3"></i>
+                {{ item.tanggal|date:"d/m/Y H:i" }}
+              </span>
+            </td>
+
+            <td>
+              <strong>{{ item.barang.nama }}</strong>
+            </td>
+
+            <td>
+              <span class="jumlah-masuk">
+                <i class="bi bi-plus-circle"></i>
+                {{ item.jumlah }}
+              </span>
+            </td>
+
+            <td>
+              <span class="satuan-badge">{{ item.barang.satuan }}</span>
+            </td>
+
+            <td>
+              <span class="keterangan-masuk">{{ item.keterangan|default:"-" }}</span>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5">
+              <div class="barang-masuk-empty">
+                <div class="empty-icon">
+                  <i class="bi bi-box-arrow-in-down"></i>
+                </div>
+                <h4>Data barang masuk tidak ditemukan</h4>
+                <p>Coba ubah tanggal atau kata kunci pencarian.</p>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

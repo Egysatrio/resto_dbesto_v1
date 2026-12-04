@@ -1,37 +1,67 @@
-/* =====================================================
-   DASHBOARD KEPALA DAPUR
-===================================================== */
+/* =========================================================
+   DASHBOARD KEPALA DAPUR (LAPTOP & TABLET) - RESTO D'BESTO
+   File: static/dapur/css/dashboard_dapur.css
+   ========================================================= */
+
+:root {
+  --primary: #d62828;
+  --primary-dark: #9d0208;
+  --primary-soft: rgba(214, 40, 40, 0.1);
+  --secondary: #f7b801;
+  --secondary-soft: rgba(247, 184, 1, 0.16);
+  --orange-accent: #e86f1c;
+  --orange-soft: rgba(232, 111, 28, 0.14);
+  --success: #16a34a;
+  --success-soft: rgba(22, 163, 74, 0.12);
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8f9fa;
+  --text-main: #181a1f;
+  --text-muted: #6b7280;
+  --border-subtle: rgba(24, 26, 31, 0.08);
+  --radius-card: 18px;
+  --radius-control: 11px;
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.05);
+  --transition-smooth: all 0.2s ease;
+}
+
+.kitchen-dashboard,
+.kitchen-dashboard * {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
 
 .kitchen-dashboard {
   width: 100%;
+  min-width: 0;
 }
 
-/* =====================================================
-   WELCOME SECTION
-===================================================== */
-
+/* =========================================================
+   1. WELCOME SECTION
+   ========================================================= */
 .dashboard-welcome {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: #ffffff;
-  padding: 25px 28px;
-  border-radius: 12px;
-  border: 1px solid #edf0f4;
-  margin-bottom: 25px;
+  background: var(--bg-surface);
+  padding: 22px 26px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 5px solid var(--secondary);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
 }
 
 .dashboard-welcome h3 {
   font-size: 20px;
   font-weight: 700;
-  color: #252a34;
-  margin: 0 0 8px;
+  color: var(--primary);
+  margin: 0 0 5px;
 }
 
 .dashboard-welcome p {
   font-size: 13px;
-  color: #929baa;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -39,190 +69,237 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .dashboard-date span {
-  font-size: 11px;
-  color: #929baa;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
 }
 
 .dashboard-date strong {
-  font-size: 14px;
-  color: #252a34;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
 }
 
-/* =====================================================
-   STATISTICS GRID
-===================================================== */
-
+/* =========================================================
+   2. STATISTICS GRID (LAPTOP 4 KOLOM, TABLET 2 KOLOM)
+   ========================================================= */
 .dashboard-statistics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
-/* STAT CARD */
-
 .dashboard-stat-card {
-  background: #ffffff;
-  border: 1px solid #edf0f4;
-  border-radius: 12px;
-  padding: 21px;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 5px solid var(--primary);
+  border-radius: var(--radius-card);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
 }
 
 .dashboard-stat-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 7px 20px rgba(30, 40, 55, 0.06);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-stat-card:nth-child(2) {
+  border-top-color: var(--secondary);
+}
+
+.dashboard-stat-card:nth-child(3) {
+  border-top-color: var(--orange-accent);
+}
+
+.dashboard-stat-card:nth-child(4) {
+  border-top-color: var(--success);
 }
 
 .stat-card-top {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 18px;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
 /* STAT ICON */
-
 .stat-icon {
-  width: 43px;
-  height: 43px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
-  font-size: 22px;
+  border-radius: 12px;
+  font-size: 21px;
   font-weight: 700;
 }
 
 .stat-icon-total {
-  background: #eaf1ff;
-  color: #3975d7;
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 .stat-icon-waiting {
-  background: #fff3df;
-  color: #e59a23;
+  background: var(--secondary-soft);
+  color: #92400e;
 }
 
 .stat-icon-processing {
-  background: #e7f1ff;
-  color: #3985dc;
+  background: var(--orange-soft);
+  color: #c2410c;
 }
 
 .stat-icon-completed {
-  background: #e6f7ed;
-  color: #2eae68;
+  background: var(--success-soft);
+  color: #15803d;
 }
 
 /* STAT INFO */
-
 .stat-card-info span {
   display: block;
   font-size: 12px;
-  color: #7d8796;
-  font-weight: 500;
-  margin-bottom: 9px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
 }
 
 .stat-card-info h3 {
-  font-size: 29px;
-  font-weight: 700;
-  color: #252a34;
-  margin: 0 0 7px;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 6px;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-card-info small {
   font-size: 11px;
-  color: #a0a8b4;
+  color: var(--text-muted);
 }
 
-/* =====================================================
-   RECENT ORDERS
-===================================================== */
-
+/* =========================================================
+   3. RECENT ORDERS CARD & HEADER
+   ========================================================= */
 .dashboard-recent-orders {
-  background: #ffffff;
-  border: 1px solid #edf0f4;
-  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
-
-/* HEADER */
 
 .recent-orders-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding: 23px 25px;
-  border-bottom: 1px solid #edf0f4;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .recent-orders-header h4 {
-  font-size: 16px;
+  font-size: 16.5px;
   font-weight: 700;
-  color: #252a34;
-  margin: 0 0 6px;
+  color: var(--text-main);
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recent-orders-header h4::before {
+  content: "";
+  width: 4px;
+  height: 17px;
+  border-radius: 4px;
+  background: var(--secondary);
+  display: inline-block;
 }
 
 .recent-orders-header p {
-  font-size: 12px;
-  color: #929baa;
+  font-size: 12.5px;
+  color: var(--text-muted);
   margin: 0;
 }
 
 /* VIEW ALL BUTTON */
-
 .btn-view-orders {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #e63946;
+  min-height: 40px;
+  background: var(--primary);
   color: #ffffff;
-  padding: 10px 16px;
-  border-radius: 7px;
-  font-size: 12px;
+  padding: 9px 16px;
+  border-radius: var(--radius-control);
+  font-size: 12.5px;
   font-weight: 600;
+  text-decoration: none;
   white-space: nowrap;
-  transition: background 0.2s ease;
+  touch-action: manipulation;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.22);
+  transition: var(--transition-smooth);
 }
 
 .btn-view-orders:hover {
-  background: #c92e3b;
+  background: var(--primary-dark);
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
-/* =====================================================
-   TABLE
-===================================================== */
+/* =========================================================
+   4. TABLE PESANAN TERBARU
+   ========================================================= */
+.dashboard-recent-orders .table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 
 .dashboard-table {
+  width: 100%;
   margin: 0;
   vertical-align: middle;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .dashboard-table thead th {
-  background: #f8f9fb;
-  color: #7d8796;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
   font-size: 11px;
   font-weight: 700;
-  padding: 15px 18px;
-  border-bottom: 1px solid #edf0f4;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--secondary);
   white-space: nowrap;
 }
 
 .dashboard-table tbody td {
-  font-size: 12px;
-  color: #596273;
-  padding: 16px 18px;
-  border-bottom: 1px solid #f0f2f5;
+  font-size: 13px;
+  color: var(--text-main);
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-subtle);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-table tbody tr:hover {
+  background: #fafafa;
 }
 
 .dashboard-table tbody tr:last-child td {
@@ -230,117 +307,122 @@
 }
 
 .dashboard-table tbody td strong {
-  color: #252a34;
+  color: var(--primary);
   font-weight: 700;
 }
 
-/* =====================================================
-   SERVICE LABEL
-===================================================== */
-
+/* =========================================================
+   5. SERVICE LABEL (DINE IN & TAKE AWAY)
+   ========================================================= */
 .service-label {
-  display: inline-block;
-  padding: 6px 10px;
-  border-radius: 5px;
-  font-size: 10px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .dine-in {
-  background: #eaf1ff;
-  color: #3975d7;
+  background: var(--primary-soft);
+  color: var(--primary);
 }
 
 .take-away {
-  background: #fff1e6;
-  color: #d77b31;
+  background: var(--secondary-soft);
+  color: #92400e;
 }
 
-/* =====================================================
-   STATUS LABEL
-===================================================== */
-
+/* =========================================================
+   6. STATUS LABEL
+   ========================================================= */
 .status-label {
-  display: inline-block;
-  padding: 6px 11px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .status-waiting {
-  background: #fff3df;
-  color: #d58a14;
+  background: var(--secondary-soft);
+  color: #92400e;
 }
 
 .status-processing {
-  background: #e7f1ff;
-  color: #397bd0;
+  background: var(--orange-soft);
+  color: #c2410c;
 }
 
 .status-completed {
-  background: #e6f7ed;
-  color: #24975a;
+  background: var(--success-soft);
+  color: #15803d;
 }
 
-/* =====================================================
-   EMPTY ORDERS
-===================================================== */
-
+/* =========================================================
+   7. EMPTY ORDERS
+   ========================================================= */
 .empty-orders {
   text-align: center;
-  padding: 45px 15px !important;
+  padding: 46px 16px !important;
   white-space: normal !important;
 }
 
 .empty-orders-icon {
-  font-size: 35px;
-  color: #c4ccd6;
-  margin-bottom: 12px;
+  font-size: 34px;
+  color: var(--primary);
+  opacity: 0.45;
+  margin-bottom: 10px;
 }
 
 .empty-orders strong {
   display: block;
-  font-size: 14px;
-  color: #596273;
-  margin-bottom: 7px;
+  font-size: 14.5px;
+  color: var(--text-main);
+  margin-bottom: 5px;
 }
 
 .empty-orders p {
-  font-size: 12px;
-  color: #a0a8b4;
+  font-size: 12.5px;
+  color: var(--text-muted);
   margin: 0;
 }
 
-/* =====================================================
-   RESPONSIVE TABLET
-===================================================== */
-
+/* =========================================================
+   8. RESPONSIVE TABLET (768px - 1200px)
+   ========================================================= */
 @media (max-width: 1200px) {
   .dashboard-statistics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dashboard-welcome {
+    padding: 20px 22px;
+  }
+
+  .recent-orders-header {
+    padding: 18px 20px;
   }
 }
 
-/* =====================================================
-   RESPONSIVE MOBILE
-===================================================== */
-
-@media (max-width: 576px) {
+/* =========================================================
+   9. RESPONSIVE TABLET PORTRAIT SEMPIT / MOBILE (<= 640px)
+   ========================================================= */
+@media (max-width: 640px) {
   .dashboard-welcome {
     align-items: flex-start;
     flex-direction: column;
-    padding: 20px;
+    padding: 18px;
   }
 
   .dashboard-welcome h3 {
-    font-size: 17px;
+    font-size: 17.5px;
   }
 
   .dashboard-date {
     align-items: flex-start;
-    padding-top: 12px;
-    border-top: 1px solid #edf0f4;
     width: 100%;
   }
 
@@ -360,7 +442,7 @@
   .recent-orders-header {
     align-items: flex-start;
     flex-direction: column;
-    padding: 19px;
+    padding: 18px;
   }
 
   .btn-view-orders {

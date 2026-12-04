@@ -1,60 +1,250 @@
 {% extends "admin_dashboard/base_admin.html" %}
-
-{% block title %}
-Menu Terlaris - D'Besto
+{% load static humanize %}
+{% block title %}Laporan Menu Terlaris - D'Besto{% endblock %}
+{% block page_title %}Laporan Menu Terlaris{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'reports/css/laporan_menu_terlaris.css' %}">
 {% endblock %}
-
-{% block page_title %}
-Menu Terlaris
-{% endblock %}
-
 {% block content %}
-
-<div class="header">
-    <h1>Menu Terlaris</h1>
-    <p>Daftar menu berdasarkan jumlah penjualan</p>
-</div>
-
-<div class="dashboard-card">
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Peringkat</th>
-                    <th>Nama Menu</th>
-                    <th>Total Terjual</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for data in menu_terlaris %}
-
-                <tr>
-                    <td>{{ forloop.counter }}</td>
-                    <td>{{ data.menu__nama }}</td>
-                    <td>{{ data.total_terjual }}</td>
-                </tr>
-
-                {% empty %}
-
-                <tr>
-                    <td colspan="3" class="empty">
-                        Belum ada data penjualan menu.
-                    </td>
-                </tr>
-
+    <div class="best-menu-page">
+        <!-- HEADER -->
+        <div class="best-menu-header">
+            <div>
+                <h1>Laporan Menu Terlaris</h1>
+                <p>Peringkat menu berdasarkan jumlah porsi terjual dan kontribusi pendapatan Resto D'Besto.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="?{{ request.GET.urlencode }}&export=pdf"
+                   class="btn btn-danger btn-sm">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> Export PDF
+                </a>
+                <a href="?{{ request.GET.urlencode }}&export=excel"
+                   class="btn btn-success btn-sm">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Export Excel
+                </a>
+            </div>
+        </div>
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="best-menu-panel mb-4">
+            <div class="best-menu-panel-header">
+                <h3>
+                    <i class="bi bi-funnel-fill"></i>
+                    Filter dan Pencarian Menu Terlaris
+                </h3>
+            </div>
+            <div class="best-menu-panel-body">
+                <form method="get"
+                      id="filterMenuTerlarisForm"
+                      class="best-menu-filter">
+                    <div class="filter-group">
+                        <label for="cari">Nama Menu / Kategori</label>
+                        <input type="text"
+                               name="cari"
+                               id="cari"
+                               placeholder="Cari nama menu atau kategori..."
+                               value="{{ pencarian }}">
+                    </div>
+                    <div class="filter-group">
+                        <label for="kategori">Kategori Menu</label>
+                        <select name="kategori" id="kategori">
+                            <option value="">Semua Kategori</option>
+                            {% for kat in daftar_kategori %}
+                                <option value="{{ kat.id }}"
+                                        {% if kategori_filter == kat.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ kat.nama }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="tanggal">Tanggal Pesanan</label>
+                        <input type="date"
+                               name="tanggal"
+                               id="tanggal"
+                               value="{{ tanggal_filter }}"
+                               max="2099-12-31">
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter-menu">
+                            <i class="bi bi-search"></i>
+                            Cari
+                        </button>
+                        <a href="{% url 'laporan_menu_terlaris' %}"
+                           class="btn-reset-menu">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- CARD UNGGULAN BAGIAN ATAS DENGAN GAMBAR DARI DB MENU -->
+        {% if menu_terlaris %}
+            <div class="top-menu-cards-grid">
+                {% for item in menu_terlaris|slice:":3" %}
+                    <div class="top-menu-card">
+                        <div class="top-menu-card-media">
+                            {% if item.gambar_url %}
+                                <img src="{{ item.gambar_url }}"
+                                     alt="{{ item.menu__nama|default:'Menu' }}"
+                                     class="top-menu-card-img">
+                            {% else %}
+                                <div class="top-menu-card-placeholder">
+                                    <i class="bi bi-cup-hot-fill"></i>
+                                    <span>Tanpa Gambar</span>
+                                </div>
+                            {% endif %}
+                            <span class="top-rank-chip {% if forloop.counter == 1 %}chip-gold{% elif forloop.counter == 2 %}chip-silver{% else %}chip-bronze{% endif %}">
+                                #{{ forloop.counter }} Terlaris
+                            </span>
+                        </div>
+                        <div class="top-menu-card-body">
+                            <span class="kategori-badge">{{ item.menu__kategori__nama|default:"-" }}</span>
+                            <h4 class="top-menu-card-title">{{ item.menu__nama|default:"-" }}</h4>
+                            <div class="top-menu-card-stats">
+                                <div>
+                                    <small>Terjual</small>
+                                    <strong>{{ item.total_terjual|default:0|intcomma }} porsi</strong>
+                                </div>
+                                <div class="text-end">
+                                    <small>Pendapatan</small>
+                                    <strong class="pendapatan-text">Rp {{ item.total_pendapatan|default:0|floatformat:0|intcomma }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 {% endfor %}
-
-            </tbody>
-
-        </table>
-
+            </div>
+        {% endif %}
+        <!-- GRAFIK STATISTIK MODERN -->
+        <div class="best-menu-panel mb-4">
+            <div class="best-menu-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-bar-chart-fill"></i>
+                        Grafik Statistik Menu Terlaris
+                    </h3>
+                    <p>Top 8 menu berdasarkan porsi terjual dan pendapatan transaksi berhasil.</p>
+                </div>
+                <div class="chart-summary-pills">
+                    <span class="best-menu-count-pill">
+                        <i class="bi bi-fire"></i>
+                        Total Terjual: {{ total_porsi_terjual|intcomma }} Porsi
+                    </span>
+                    <span class="best-menu-count-pill revenue-pill">
+                        <i class="bi bi-cash-stack"></i>
+                        Pendapatan: Rp {{ total_pendapatan_menu|floatformat:0|intcomma }}
+                    </span>
+                </div>
+            </div>
+            <div class="best-menu-panel-body">
+                <div class="charts-grid-two">
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Porsi Terjual per Menu</h4>
+                            <span>Akumulasi kuantitas terjual</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="menuTerlarisPorsiChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Pendapatan per Menu (Rp)</h4>
+                            <span>Akumulasi penjualan menu</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="menuTerlarisOmzetChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- TABEL REKAPITULASI MENU TERLARIS -->
+        <div class="best-menu-panel">
+            <div class="best-menu-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-trophy-fill"></i>
+                        Peringkat Menu Terlaris
+                    </h3>
+                    <p>Diurutkan dari jumlah porsi terjual tertinggi sesuai filter aktif.</p>
+                </div>
+                <span class="best-menu-count-pill">{{ menu_terlaris|length }} menu</span>
+            </div>
+            <div class="best-menu-table-wrapper">
+                <table class="best-menu-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Nama Menu</th>
+                            <th>Kategori</th>
+                            <th>Harga Satuan</th>
+                            <th>Total Terjual</th>
+                            <th>Total Pendapatan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in menu_terlaris %}
+                            <tr>
+                                <td>
+                                    <span class="rank-badge {% if forloop.counter == 1 %}rank-gold{% elif forloop.counter == 2 %}rank-silver{% elif forloop.counter == 3 %}rank-bronze{% endif %}">
+                                        #{{ forloop.counter }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="menu-cell-inline">
+                                        {% if item.gambar_url %}
+                                            <img src="{{ item.gambar_url }}"
+                                                 alt="{{ item.menu__nama|default:'Menu' }}"
+                                                 class="menu-thumb-sm">
+                                        {% else %}
+                                            <span class="menu-thumb-placeholder">
+                                                <i class="bi bi-cup-hot"></i>
+                                            </span>
+                                        {% endif %}
+                                        <strong>{{ item.menu__nama|default:"-" }}</strong>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="kategori-badge">{{ item.menu__kategori__nama|default:"-" }}</span>
+                                </td>
+                                <td>
+                                    <span class="harga-text">Rp {{ item.menu__harga|default:0|floatformat:0|intcomma }}</span>
+                                </td>
+                                <td>
+                                    <span class="terjual-badge">{{ item.total_terjual|default:0|intcomma }} porsi</span>
+                                </td>
+                                <td>
+                                    <span class="pendapatan-text">Rp {{ item.total_pendapatan|default:0|floatformat:0|intcomma }}</span>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6">
+                                    <div class="best-menu-empty">
+                                        <div class="empty-icon">
+                                            <i class="bi bi-cup-hot"></i>
+                                        </div>
+                                        <h4>Belum Ada Data Menu Terlaris</h4>
+                                        <p>Tidak ada data penjualan menu yang cocok dengan filter yang dipilih.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-</div>
-
+{% endblock %}
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    {{ chart_labels|json_script:"menu-terlaris-labels" }}
+    {{ porsi_chart_data|json_script:"menu-terlaris-porsi-data" }}
+    {{ porsi_chart_colors|json_script:"menu-terlaris-porsi-colors" }}
+    {{ omzet_chart_data|json_script:"menu-terlaris-omzet-data" }}
+    {{ omzet_chart_colors|json_script:"menu-terlaris-omzet-colors" }}
+    <script src="{% static 'reports/js/laporan_menu_terlaris.js' %}"></script>
 {% endblock %}

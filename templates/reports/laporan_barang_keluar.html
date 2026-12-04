@@ -1,62 +1,205 @@
 {% extends "admin_dashboard/base_admin.html" %}
-
-{% block title %}
-Laporan Barang Keluar - D'Besto
+{% load static humanize %}
+{% block title %}Laporan Barang Keluar - D'Besto{% endblock %}
+{% block page_title %}Laporan Barang Keluar{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'reports/css/laporan_barang_keluar.css' %}">
 {% endblock %}
-
-{% block page_title %}
-Laporan Barang Keluar
-{% endblock %}
-
 {% block content %}
-
-<div class="header">
-    <h1>Laporan Barang Keluar</h1>
-    <p>Daftar barang yang keluar dari gudang</p>
-</div>
-
-<div class="dashboard-card">
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Barang</th>
-                    <th>Jumlah</th>
-                    <th>Tanggal</th>
-                    <th>Keterangan</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for data in barang_keluar %}
-
-                <tr>
-                    <td>{{ data.barang.nama }}</td>
-                    <td>{{ data.jumlah }}</td>
-                    <td>{{ data.tanggal|date:"d-m-Y H:i" }}</td>
-                    <td>{{ data.keterangan|default:"-" }}</td>
-                </tr>
-
-                {% empty %}
-
-                <tr>
-                    <td colspan="4" class="empty">
-                        Belum ada data barang keluar.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
+    <div class="stock-out-page">
+        <!-- HEADER -->
+        <div class="stock-out-header">
+            <div>
+                <h1>Laporan Barang Keluar</h1>
+                <p>Riwayat dan rekapitulasi barang keluar Resto D'Besto dengan filter dan export.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="?{{ request.GET.urlencode }}&export=pdf"
+                   class="btn btn-danger btn-sm">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> Export PDF
+                </a>
+                <a href="?{{ request.GET.urlencode }}&export=excel"
+                   class="btn btn-success btn-sm">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Export Excel
+                </a>
+            </div>
+        </div>
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="stock-out-panel mb-4">
+            <div class="stock-out-panel-header">
+                <h3>
+                    <i class="bi bi-funnel-fill"></i>
+                    Filter dan Pencarian Barang Keluar
+                </h3>
+            </div>
+            <div class="stock-out-panel-body">
+                <form method="get"
+                      id="filterBarangKeluarForm"
+                      class="stock-out-filter stock-out-filter-extended">
+                    <div class="filter-group">
+                        <label for="cari">Pencarian</label>
+                        <input type="text"
+                               name="cari"
+                               id="cari"
+                               placeholder="Nama barang atau keterangan..."
+                               value="{{ pencarian }}">
+                    </div>
+                    <div class="filter-group">
+                        <label for="barang">Barang</label>
+                        <select name="barang" id="barang">
+                            <option value="">Semua Barang</option>
+                            {% for item in daftar_barang %}
+                                <option value="{{ item.id }}"
+                                        {% if barang_filter == item.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ item.nama }} ({{ item.satuan }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="tanggal">Tanggal (Harian)</label>
+                        <input type="date"
+                               name="tanggal"
+                               id="tanggal"
+                               value="{{ tanggal_filter }}"
+                               max="2099-12-31">
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter-stock-out">
+                            <i class="bi bi-search"></i>
+                            Cari
+                        </button>
+                        <a href="{% url 'laporan_barang_keluar' %}"
+                           class="btn-reset-stock-out">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- GRAFIK STATISTIK MODERN -->
+        <div class="stock-out-panel mb-4">
+            <div class="stock-out-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-bar-chart-fill"></i>
+                        Grafik Statistik Barang Keluar
+                    </h3>
+                    <p>Top barang berdasarkan jumlah unit keluar dan frekuensi transaksi sesuai filter aktif.</p>
+                </div>
+                <div class="chart-summary-pills">
+                    <span class="stock-out-count-pill">
+                        <i class="bi bi-box-arrow-up"></i>
+                        Total Unit: {{ total_unit_keluar|floatformat:"-2"|intcomma }}
+                    </span>
+                    <span class="stock-out-count-pill freq-pill">
+                        <i class="bi bi-arrow-repeat"></i>
+                        Total Transaksi: {{ total_transaksi_keluar|intcomma }}
+                    </span>
+                </div>
+            </div>
+            <div class="stock-out-panel-body">
+                <div class="charts-grid-two">
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Jumlah Unit Keluar per Barang</h4>
+                            <span>Akumulasi kuantitas keluar</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="barangKeluarUnitChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Frekuensi Transaksi per Barang</h4>
+                            <span>Jumlah pencatatan barang keluar</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="barangKeluarFrekuensiChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- TABEL REKAPITULASI BARANG KELUAR -->
+        <div class="stock-out-panel">
+            <div class="stock-out-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-file-text-fill"></i>
+                        Rekapitulasi Barang Keluar
+                    </h3>
+                    <p>Data transaksi barang keluar sesuai filter yang aktif.</p>
+                </div>
+                <span class="stock-out-count-pill">{{ barang_keluar|length }} data</span>
+            </div>
+            <div class="stock-out-table-wrapper">
+                <table class="stock-out-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Barang</th>
+                            <th>Jumlah Keluar</th>
+                            <th>Tanggal</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in barang_keluar %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <strong>{{ data.barang.nama }}</strong>
+                                    <span class="satuan-inline">{{ data.barang.satuan }}</span>
+                                </td>
+                                <td>
+                                    <span class="jumlah-badge">{{ data.jumlah|floatformat:"-2" }} {{ data.barang.satuan }}</span>
+                                </td>
+                                <td>
+                                    {% if data.tanggal %}
+                                        <span class="waktu-text">
+                                            <i class="bi bi-clock"></i>
+                                            {{ data.tanggal|date:"d-m-Y H:i" }} WITA
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if data.keterangan %}
+                                        {{ data.keterangan }}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="stock-out-empty">
+                                        <div class="empty-icon">
+                                            <i class="bi bi-box-arrow-up"></i>
+                                        </div>
+                                        <h4>Belum Ada Data Barang Keluar</h4>
+                                        <p>Tidak ada transaksi barang keluar yang cocok dengan filter yang dipilih.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-</div>
-
+{% endblock %}
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    {{ barang_chart_labels|json_script:"barang-keluar-labels" }}
+    {{ barang_chart_data|json_script:"barang-keluar-unit-data" }}
+    {{ barang_chart_colors|json_script:"barang-keluar-unit-colors" }}
+    {{ frekuensi_chart_data|json_script:"barang-keluar-frekuensi-data" }}
+    {{ frekuensi_chart_colors|json_script:"barang-keluar-frekuensi-colors" }}
+    <script src="{% static 'reports/js/laporan_barang_keluar.js' %}"></script>
 {% endblock %}

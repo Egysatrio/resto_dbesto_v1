@@ -1,0 +1,263 @@
+{% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
+
+{% block title %}Data Pembayaran Admin | Admin D'Besto{% endblock %}
+
+{% block page_title %}Data Pembayaran Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'payments/css/data_pembayaran_admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="payment-page">
+
+  <!-- HEADER HALAMAN -->
+  <div class="payment-header">
+    <div>
+      <h1>Data Pembayaran Admin</h1>
+      <p>Rekapitulasi transaksi tunai, QRIS, dan Midtrans Snap Resto D'Besto.</p>
+    </div>
+    <span class="payment-role-badge">
+      <i class="bi bi-shield-lock-fill"></i>
+      Role: Admin
+    </span>
+  </div>
+
+  <!-- RINGKASAN AGREGASI (3 KPI CARDS) -->
+  <div class="payment-summary">
+
+    <div class="payment-summary-card berhasil">
+      <div class="summary-icon">
+        <i class="bi bi-cash-stack"></i>
+      </div>
+      <div>
+        <span>Total Pembayaran Berhasil</span>
+        <h3>{{ total_berhasil }}</h3>
+      </div>
+    </div>
+
+    <div class="payment-summary-card tunai">
+      <div class="summary-icon">
+        <i class="bi bi-wallet2"></i>
+      </div>
+      <div>
+        <span>Total Tunai</span>
+        <h3>{{ total_tunai }}</h3>
+      </div>
+    </div>
+
+    <div class="payment-summary-card non-tunai">
+      <div class="summary-icon">
+        <i class="bi bi-qr-code-scan"></i>
+      </div>
+      <div>
+        <span>Total Non-Tunai (QRIS + SNAP)</span>
+        <h3>{{ total_non_tunai }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PANEL FORM FILTER -->
+  <div class="payment-panel">
+
+    <div class="payment-panel-header">
+      <h3>
+        <i class="bi bi-funnel-fill"></i>
+        Filter Transaksi Pembayaran
+      </h3>
+    </div>
+
+    <div class="payment-panel-body">
+      <form method="get" class="payment-filter payment-filter-single-date">
+
+        <div class="filter-group">
+          <label for="tanggal">Tanggal</label>
+          <input
+            type="date"
+            id="tanggal"
+            name="tanggal"
+            value="{{ tanggal }}"
+          >
+        </div>
+
+        <div class="filter-group">
+          <label for="shift">Shift</label>
+          <select id="shift" name="shift">
+            <option value="">Semua Shift</option>
+            {% for s in daftar_shift %}
+              <option
+                value="{{ s.id }}"
+                {% if shift_filter == s.id|stringformat:"s" %}selected{% endif %}
+              >
+                {{ s.nama_shift }} ({{ s.jam_mulai|time:"H:i" }} - {{ s.jam_selesai|time:"H:i" }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="metode_pembayaran">Metode Pembayaran</label>
+          <select id="metode_pembayaran" name="metode_pembayaran">
+            <option value="">Semua</option>
+            <option value="TUNAI" {% if metode_pembayaran == "TUNAI" %}selected{% endif %}>TUNAI</option>
+            <option value="QRIS" {% if metode_pembayaran == "QRIS" %}selected{% endif %}>QRIS</option>
+            <option value="SNAP" {% if metode_pembayaran == "SNAP" %}selected{% endif %}>SNAP</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="status_pembayaran">Status</label>
+          <select id="status_pembayaran" name="status_pembayaran">
+            <option value="">Semua</option>
+            <option value="BERHASIL" {% if status_pembayaran == "BERHASIL" %}selected{% endif %}>Berhasil</option>
+            <option value="MENUNGGU" {% if status_pembayaran == "MENUNGGU" %}selected{% endif %}>Menunggu</option>
+            <option value="GAGAL" {% if status_pembayaran == "GAGAL" %}selected{% endif %}>Gagal</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="q">Pencarian</label>
+          <input
+            type="text"
+            id="q"
+            name="q"
+            placeholder="Kode Pesanan / Referensi"
+            value="{{ pencarian }}"
+          >
+        </div>
+
+        <div class="filter-actions">
+          <button type="submit" class="btn-filter-payment">
+            <i class="bi bi-search"></i>
+            Terapkan Filter
+          </button>
+          <a href="{% url 'data_pembayaran_admin' %}" class="btn-reset-payment">
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Reset
+          </a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <!-- PANEL TABEL DATA PEMBAYARAN -->
+  <div class="payment-panel">
+
+    <div class="payment-panel-header">
+      <div>
+        <h3>
+          <i class="bi bi-credit-card-2-front-fill"></i>
+          Riwayat Transaksi Pembayaran
+        </h3>
+        <p>Daftar pembayaran masuk yang sesuai dengan filter aktif.</p>
+      </div>
+      <span class="payment-count-pill">{{ pembayaran_list|length }} transaksi</span>
+    </div>
+
+    <div class="payment-table-wrapper">
+
+      <table class="payment-table">
+        <thead>
+          <tr>
+            <th>Kode Pesanan</th>
+            <th>Pelanggan</th>
+            <th>Metode</th>
+            <th>Status</th>
+            <th>Nominal</th>
+            <th>Waktu Pembayaran</th>
+            <th>Referensi Midtrans</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pembayaran in pembayaran_list %}
+          <tr>
+            <td>
+              <span class="kode-bayar-pill">
+                <i class="bi bi-hash"></i>{{ pembayaran.pesanan.kode_pesanan }}
+              </span>
+            </td>
+
+            <td>
+              <strong>{{ pembayaran.pesanan.nama_pelanggan }}</strong>
+            </td>
+
+            <td>
+              {% if pembayaran.metode_pembayaran == "TUNAI" %}
+                <span class="metode-badge tunai">
+                  <i class="bi bi-cash"></i>
+                  {{ pembayaran.metode_pembayaran }}
+                </span>
+              {% elif pembayaran.metode_pembayaran == "QRIS" %}
+                <span class="metode-badge qris">
+                  <i class="bi bi-qr-code"></i>
+                  {{ pembayaran.metode_pembayaran }}
+                </span>
+              {% elif pembayaran.metode_pembayaran == "SNAP" %}
+                <span class="metode-badge snap">
+                  <i class="bi bi-credit-card"></i>
+                  {{ pembayaran.metode_pembayaran }}
+                </span>
+              {% else %}
+                <span class="metode-badge netral">
+                  <i class="bi bi-wallet"></i>
+                  {{ pembayaran.metode_pembayaran }}
+                </span>
+              {% endif %}
+            </td>
+
+            <td>
+              {% if pembayaran.status_pembayaran == "BERHASIL" %}
+                <span class="status-bayar berhasil">{{ pembayaran.status_pembayaran }}</span>
+              {% elif pembayaran.status_pembayaran == "MENUNGGU" %}
+                <span class="status-bayar menunggu">{{ pembayaran.status_pembayaran }}</span>
+              {% elif pembayaran.status_pembayaran == "GAGAL" %}
+                <span class="status-bayar gagal">{{ pembayaran.status_pembayaran }}</span>
+              {% else %}
+                <span class="status-bayar netral">{{ pembayaran.status_pembayaran }}</span>
+              {% endif %}
+            </td>
+
+            <td>
+              <span class="nominal-bayar">Rp {{ pembayaran.jumlah_bayar }}</span>
+            </td>
+
+            <td>
+              <span class="waktu-bayar">
+                <i class="bi bi-clock"></i>
+                {{ pembayaran.waktu_pembayaran|date:"d M Y H:i"|default:"-" }}
+              </span>
+            </td>
+
+            <td>
+              <span class="ref-midtrans">
+                <i class="bi bi-upc-scan"></i>
+                {{ pembayaran.referensi_transaksi|default:"-" }}
+              </span>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7">
+              <div class="payment-empty">
+                <div class="empty-icon">
+                  <i class="bi bi-inbox"></i>
+                </div>
+                <h4>Data Pembayaran Tidak Ditemukan</h4>
+                <p>Tidak ada data pembayaran yang cocok dengan filter yang dipilih.</p>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

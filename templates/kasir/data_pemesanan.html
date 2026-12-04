@@ -1,560 +1,301 @@
-
 {% extends "kasir/base_kasir.html" %}
 {% load static %}
-
 {% block title %}
-Data Pemesanan
+    Data Pemesanan
 {% endblock %}
-
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'kasir/css/data_pemesanan.css' %}">
+    <link rel="stylesheet" href="{% static 'kasir/css/data_pemesanan.css' %}">
 {% endblock %}
-
 {% block content %}
-
-<div class="container-fluid data-pemesanan-page">
-
-    <!-- HEADER -->
-    <div class="page-header mb-4">
-
-        <div>
-            <h2 class="fw-bold mb-1">Data Pemesanan</h2>
-
-            <p class="text-muted mb-0">
-                Kelola dan pantau seluruh pesanan pada shift yang sedang aktif.
-            </p>
-        </div>
-
-    </div>
-
-    <!-- STATISTIK -->
-    <div class="row g-3 mb-4">
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-total">
-
-                <div class="stat-card-content">
-
-                    <div>
-                        <p class="stat-label">Total Pesanan</p>
-                        <h3>{{ total_pesanan|default:0 }}</h3>
-                    </div>
-
-                    <div class="stat-icon">
-                        <i class="bi bi-receipt"></i>
-                    </div>
-
-                </div>
-
+    <div class="container-fluid data-pemesanan-page">
+        <!-- HEADER -->
+        <div class="page-header mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Data Pemesanan</h2>
+                <p class="text-muted mb-0">Kelola dan pantau seluruh pesanan pada shift yang sedang aktif.</p>
             </div>
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-menunggu">
-
-                <div class="stat-card-content">
-
-                    <div>
-                        <p class="stat-label">Menunggu Konfirmasi</p>
-                        <h3>{{ pesanan_menunggu|default:0 }}</h3>
-                    </div>
-
-                    <div class="stat-icon">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-proses">
-
-                <div class="stat-card-content">
-
-                    <div>
-                        <p class="stat-label">Sedang Diproses</p>
-                        <h3>{{ pesanan_diproses|default:0 }}</h3>
-                    </div>
-
-                    <div class="stat-icon">
-                        <i class="bi bi-arrow-repeat"></i>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-selesai">
-
-                <div class="stat-card-content">
-
-                    <div>
-                        <p class="stat-label">Pesanan Selesai</p>
-                        <h3>{{ pesanan_selesai|default:0 }}</h3>
-                    </div>
-
-                    <div class="stat-icon">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-    </div>
-
-    <!-- FILTER DAN PENCARIAN -->
-    <div class="card filter-card mb-4">
-
-        <div class="card-body">
-
-            <div class="section-heading mb-3">
-
-                <div>
-                    <h5 class="fw-bold mb-1">Daftar Pesanan</h5>
-
-                    <small class="text-muted">
-                        Cari dan filter data pemesanan.
-                    </small>
-                </div>
-
-            </div>
-
-            <form method="get" id="filter-pesanan-form">
-
-                <div class="row g-3 align-items-end">
-
-                    <!-- PENCARIAN -->
-                    <div class="col-12 col-lg-5">
-
-                        <label for="search-pesanan" class="form-label">
-                            Cari Pesanan
-                        </label>
-
-                        <div class="input-group">
-
-                            <span class="input-group-text">
-                                <i class="bi bi-search"></i>
-                            </span>
-
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="search-pesanan"
-                                name="cari"
-                                value="{{ pencarian }}"
-                                placeholder="Cari kode atau nama pelanggan..."
-                            >
-
+        <!-- STATISTIK -->
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card stat-total">
+                    <div class="stat-card-content">
+                        <div>
+                            <p class="stat-label">Total Pesanan</p>
+                            <h3>{{ total_pesanan|default:0 }}</h3>
                         </div>
-
-                    </div>
-
-                    <!-- FILTER STATUS -->
-                    <div class="col-12 col-sm-6 col-lg-3">
-
-                        <label for="filter-status" class="form-label">
-                            Status Pesanan
-                        </label>
-
-                        <select
-                            class="form-select"
-                            id="filter-status"
-                            name="status"
-                        >
-
-                            <option value="">Semua Status</option>
-
-                            {% for value, label in status_choices %}
-
-                                <option
-                                    value="{{ value }}"
-                                    {% if status_filter == value %}selected{% endif %}
-                                >
-                                    {{ label }}
-                                </option>
-
-                            {% endfor %}
-
-                        </select>
-
-                    </div>
-
-                    <!-- FILTER LAYANAN -->
-                    <div class="col-12 col-sm-6 col-lg-2">
-
-                        <label for="filter-layanan" class="form-label">
-                            Jenis Layanan
-                        </label>
-
-                        <select
-                            class="form-select"
-                            id="filter-layanan"
-                            name="layanan"
-                        >
-
-                            <option value="">Semua Layanan</option>
-
-                            {% for value, label in layanan_choices %}
-
-                                <option
-                                    value="{{ value }}"
-                                    {% if layanan_filter == value %}selected{% endif %}
-                                >
-                                    {{ label }}
-                                </option>
-
-                            {% endfor %}
-
-                        </select>
-
-                    </div>
-
-                    <!-- TOMBOL FILTER -->
-                    <div class="col-12 col-lg-2">
-
-                        <div class="filter-actions">
-
-                            <button
-                                type="submit"
-                                class="btn btn-danger"
-                            >
-                                <i class="bi bi-funnel me-1"></i>
-                                Filter
-                            </button>
-
-                            <button
-                                type="button"
-                                class="btn btn-outline-secondary"
-                                id="reset-filter"
-                                title="Reset filter"
-                            >
-                                <i class="bi bi-arrow-counterclockwise"></i>
-                            </button>
-
+                        <div class="stat-icon">
+                            <i class="bi bi-receipt"></i>
                         </div>
-
                     </div>
-
                 </div>
-
-            </form>
-
-        </div>
-
-    </div>
-
-    <!-- TABEL DATA PESANAN -->
-    <div class="card table-card">
-
-        <div class="card-header">
-
-            <div class="table-heading">
-
-                <h5 class="fw-bold mb-0">
-                    Data Pemesanan
-                </h5>
-
-                <span class="data-count">
-                    {{ pesanan|length }} data ditampilkan
-                </span>
-
             </div>
-
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card stat-menunggu">
+                    <div class="stat-card-content">
+                        <div>
+                            <p class="stat-label">Menunggu Konfirmasi</p>
+                            <h3>{{ pesanan_menunggu|default:0 }}</h3>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card stat-proses">
+                    <div class="stat-card-content">
+                        <div>
+                            <p class="stat-label">Sedang Diproses</p>
+                            <h3>{{ pesanan_diproses|default:0 }}</h3>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="bi bi-arrow-repeat"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="stat-card stat-selesai">
+                    <div class="stat-card-content">
+                        <div>
+                            <p class="stat-label">Pesanan Selesai</p>
+                            <h3>{{ pesanan_selesai|default:0 }}</h3>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="card-body p-0">
-
-            <div class="table-responsive">
-
-                <table
-                    class="table table-hover align-middle mb-0"
-                    id="tabel-pesanan"
-                >
-
-                    <thead>
-
-                        <tr>
-                            <th>Kode Pesanan</th>
-                            <th>Pelanggan</th>
-                            <th>Layanan</th>
-                            <th>Meja</th>
-                            <th>Total</th>
-                            <th>Status</th>
-                            <th>Waktu</th>
-                            <th class="text-center">Aksi</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        {% for item in pesanan %}
-
-                            <tr
-                                class="data-pesanan"
-                                data-kode="{{ item.kode_pesanan|default:''|lower }}"
-                                data-nama="{{ item.nama_pelanggan|default:''|lower }}"
-                                data-status="{{ item.status_pesanan }}"
-                                data-layanan="{{ item.jenis_layanan }}"
-                            >
-
-                                <!-- KODE PESANAN -->
-                                <td>
-
-                                    <span class="kode-pesanan">
-                                        {{ item.kode_pesanan }}
-                                    </span>
-
-                                </td>
-
-                                <!-- PELANGGAN -->
-                                <td>
-
-                                    <span class="nama-pelanggan">
-                                        {{ item.nama_pelanggan }}
-                                    </span>
-
-                                </td>
-
-                                <!-- JENIS LAYANAN -->
-                                <td>
-
-                                    {% if item.jenis_layanan == "DINE_IN" %}
-
-                                        <span class="badge layanan-dinein">
-                                            <i class="bi bi-shop me-1"></i>
-                                            Dine In
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="badge layanan-takeaway">
-                                            <i class="bi bi-bag me-1"></i>
-                                            Take Away
-                                        </span>
-
-                                    {% endif %}
-
-                                </td>
-
-                                <!-- MEJA -->
-                                <td>
-
-                                    {% if item.meja %}
-
-                                        <span class="meja-label">
-                                            Meja {{ item.meja.nomor }}
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="text-muted">-</span>
-
-                                    {% endif %}
-
-                                </td>
-
-                                <!-- TOTAL HARGA -->
-                                <td>
-
-                                    <span class="total-harga">
-                                        Rp {{ item.total_harga|floatformat:0 }}
-                                    </span>
-
-                                </td>
-
-                                <!-- STATUS PESANAN -->
-                                <td>
-
-                                    {% if item.status_pesanan == "MENUNGGU_KONFIRMASI" %}
-
-                                        <span class="badge status-menunggu">
-                                            Menunggu Konfirmasi
-                                        </span>
-
-                                    {% elif item.status_pesanan == "DIKONFIRMASI" %}
-
-                                        <span class="badge status-dikonfirmasi">
-                                            Dikonfirmasi
-                                        </span>
-
-                                    {% elif item.status_pesanan == "DIPROSES" %}
-
-                                        <span class="badge status-diproses">
-                                            Diproses
-                                        </span>
-
-                                    {% elif item.status_pesanan == "SELESAI" %}
-
-                                        <span class="badge status-selesai">
-                                            Selesai
-                                        </span>
-
-                                    {% elif item.status_pesanan == "DIBATALKAN" %}
-
-                                        <span class="badge status-dibatalkan">
-                                            Dibatalkan
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="badge status-lainnya">
-                                            {{ item.get_status_pesanan_display }}
-                                        </span>
-
-                                    {% endif %}
-
-                                </td>
-
-                                <!-- WAKTU PESANAN -->
-                                <td>
-
-                                    <div class="waktu-tanggal">
-                                        {{ item.waktu_pesanan|date:"d/m/Y" }}
-                                    </div>
-
-                                    <small class="waktu-jam">
-                                        {{ item.waktu_pesanan|date:"H:i" }}
-                                    </small>
-
-                                </td>
-
-                                <!-- AKSI -->
-                                <td>
-
-                                    <div class="action-buttons d-flex justify-content-center gap-1 flex-wrap">
-
-                                        {% if item.status_pesanan == "MENUNGGU_KONFIRMASI" %}
-
-                                            <!-- KONFIRMASI -->
-                                            <form
-                                                method="post"
-                                                action="{% url 'konfirmasi_pesanan' item.id %}"
-                                                onsubmit="return confirm('Apakah Anda yakin ingin mengonfirmasi pesanan ini dan meneruskannya ke dapur?');"
-                                            >
-
-                                                {% csrf_token %}
-
-                                                <button
-                                                    type="submit"
-                                                    class="btn btn-sm btn-success"
-                                                    title="Konfirmasi pesanan"
-                                                >
-                                                    <i class="bi bi-check-circle"></i>
-                                                    Konfirmasi
-                                                </button>
-
-                                            </form>
-
-                                            <!-- EDIT -->
-                                            <a
-                                                href="{% url 'edit_pesanan' item.id %}"
-                                                class="btn btn-sm btn-primary"
-                                                title="Edit pesanan"
-                                            >
-                                                <i class="bi bi-pencil-square"></i>
-                                                Edit
-                                            </a>
-
-                                            <!-- BATALKAN -->
-                                            <form
-                                                method="post"
-                                                action="{% url 'batalkan_pesanan' item.id %}"
-                                                onsubmit="return confirm('Apakah Anda yakin ingin membatalkan pesanan ini?');"
-                                            >
-
-                                                {% csrf_token %}
-
-                                                <button
-                                                    type="submit"
-                                                    class="btn btn-sm btn-danger"
-                                                    title="Batalkan pesanan"
-                                                >
-                                                    <i class="bi bi-x-circle"></i>
-                                                    Batalkan
-                                                </button>
-
-                                            </form>
-
-                                        {% endif %}
-
-                                        <!-- DETAIL -->
-                                        <a
-                                            href="{% url 'detail_pesanan' item.id %}"
-                                            class="btn btn-sm btn-outline-secondary"
-                                            title="Lihat detail pesanan"
-                                        >
-                                            <i class="bi bi-eye"></i>
-                                            Detail
-                                        </a>
-
-                                    </div>
-
-                                </td>
-
-                            </tr>
-
-                        {% empty %}
-
+        <!-- FILTER DAN PENCARIAN -->
+        <div class="card filter-card mb-4">
+            <div class="card-body">
+                <div class="section-heading mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">Daftar Pesanan</h5>
+                        <small class="text-muted">Cari dan filter data pemesanan.</small>
+                    </div>
+                </div>
+                <form method="get" id="filter-pesanan-form">
+                    <div class="row g-3 align-items-end">
+                        <!-- PENCARIAN -->
+                        <div class="col-12 col-lg-5">
+                            <label for="search-pesanan" class="form-label">Cari Pesanan</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text"
+                                       class="form-control"
+                                       id="search-pesanan"
+                                       name="cari"
+                                       value="{{ pencarian }}"
+                                       placeholder="Cari kode atau nama pelanggan...">
+                            </div>
+                        </div>
+                        <!-- FILTER STATUS -->
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <label for="filter-status" class="form-label">Status Pesanan</label>
+                            <select class="form-select" id="filter-status" name="status">
+                                <option value="">Semua Status</option>
+                                {% for value, label in status_choices %}
+                                    <option value="{{ value }}"
+                                            {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <!-- FILTER LAYANAN -->
+                        <div class="col-12 col-sm-6 col-lg-2">
+                            <label for="filter-layanan" class="form-label">Jenis Layanan</label>
+                            <select class="form-select" id="filter-layanan" name="layanan">
+                                <option value="">Semua Layanan</option>
+                                {% for value, label in layanan_choices %}
+                                    <option value="{{ value }}"
+                                            {% if layanan_filter == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <!-- TOMBOL FILTER -->
+                        <div class="col-12 col-lg-2">
+                            <div class="filter-actions">
+                                <button type="submit" class="btn btn-dbesto-primary">
+                                    <i class="bi bi-funnel me-1"></i>
+                                    Filter
+                                </button>
+                                <button type="button"
+                                        class="btn btn-outline-secondary"
+                                        id="reset-filter"
+                                        title="Reset filter">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- TABEL DATA PESANAN -->
+        <div class="card table-card">
+            <div class="card-header">
+                <div class="table-heading">
+                    <h5 class="fw-bold mb-0">Data Pemesanan</h5>
+                    <span class="data-count">{{ pesanan|length }} data ditampilkan</span>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="tabel-pesanan">
+                        <thead>
                             <tr>
-
-                                <td colspan="8" class="empty-state">
-
-                                    <i class="bi bi-receipt empty-icon"></i>
-
-                                    <p class="fw-semibold mt-3 mb-1">
-                                        Belum Ada Data Pesanan
-                                    </p>
-
-                                    <small>
-                                        Belum terdapat pesanan pada shift aktif.
-                                    </small>
-
-                                </td>
-
+                                <th>Kode Pesanan</th>
+                                <th>Pelanggan</th>
+                                <th>Layanan</th>
+                                <th>Meja</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                                <th class="text-center">Aksi</th>
                             </tr>
-
-                        {% endfor %}
-
-                        <!-- HASIL FILTER KOSONG -->
-                        <tr id="filter-empty-row" class="d-none">
-
-                            <td colspan="8" class="empty-state">
-
-                                <i class="bi bi-search empty-icon"></i>
-
-                                <p class="fw-semibold mt-3 mb-1">
-                                    Data Tidak Ditemukan
-                                </p>
-
-                                <small>
-                                    Coba ubah kata pencarian atau filter.
-                                </small>
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
+                        </thead>
+                        <tbody>
+                            {% for item in pesanan %}
+                                <tr class="data-pesanan"
+                                    data-pesanan-id="{{ item.id }}"
+                                    data-kode="{{ item.kode_pesanan|default:''|lower }}"
+                                    data-nama="{{ item.nama_pelanggan|default:''|lower }}"
+                                    data-status="{{ item.status_pesanan }}"
+                                    data-layanan="{{ item.jenis_layanan }}">
+                                    <!-- KODE PESANAN -->
+                                    <td>
+                                        <span class="kode-pesanan">{{ item.kode_pesanan }}</span>
+                                    </td>
+                                    <!-- PELANGGAN -->
+                                    <td>
+                                        <span class="nama-pelanggan">{{ item.nama_pelanggan }}</span>
+                                    </td>
+                                    <!-- JENIS LAYANAN -->
+                                    <td>
+                                        {% if item.jenis_layanan == "DINE_IN" %}
+                                            <span class="badge layanan-dinein">
+                                                <i class="bi bi-shop me-1"></i>
+                                                Dine In
+                                            </span>
+                                        {% else %}
+                                            <span class="badge layanan-takeaway">
+                                                <i class="bi bi-bag me-1"></i>
+                                                Take Away
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <!-- MEJA -->
+                                    <td>
+                                        {% if item.meja %}
+                                            <span class="meja-label">Meja {{ item.meja.nomor }}</span>
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <!-- TOTAL HARGA -->
+                                    <td>
+                                        <span class="total-harga">Rp {{ item.total_harga|floatformat:0 }}</span>
+                                    </td>
+                                    <!-- STATUS PESANAN -->
+                                    <td>
+                                        {% if item.status_pesanan == "MENUNGGU_KONFIRMASI" %}
+                                            <span class="badge status-menunggu">Menunggu Konfirmasi</span>
+                                        {% elif item.status_pesanan == "DIKONFIRMASI" %}
+                                            <span class="badge status-dikonfirmasi">Dikonfirmasi</span>
+                                        {% elif item.status_pesanan == "DIPROSES" %}
+                                            <span class="badge status-diproses">Diproses</span>
+                                        {% elif item.status_pesanan == "SELESAI" %}
+                                            <span class="badge status-selesai">Selesai</span>
+                                        {% elif item.status_pesanan == "DIBATALKAN" %}
+                                            <span class="badge status-dibatalkan">Dibatalkan</span>
+                                        {% else %}
+                                            <span class="badge status-lainnya">{{ item.get_status_pesanan_display }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <!-- WAKTU PESANAN -->
+                                    <td>
+                                        <div class="waktu-tanggal">{{ item.waktu_pesanan|date:"d/m/Y" }}</div>
+                                        <small class="waktu-jam">{{ item.waktu_pesanan|date:"H:i" }}</small>
+                                    </td>
+                                    <!-- AKSI -->
+                                    <td>
+                                        <div class="action-buttons d-flex justify-content-center gap-1 flex-wrap">
+                                            {% if item.status_pesanan == "MENUNGGU_KONFIRMASI" %}
+                                                <!-- KONFIRMASI -->
+                                                <form method="post"
+                                                      action="{% url 'konfirmasi_pesanan' item.id %}"
+                                                      class="form-konfirmasi-pesanan">
+                                                    {% csrf_token %}
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-success"
+                                                            title="Konfirmasi pesanan">
+                                                        <i class="bi bi-check-circle"></i>
+                                                        Konfirmasi
+                                                    </button>
+                                                </form>
+                                                <!-- EDIT -->
+                                                <a href="{% url 'edit_pesanan' item.id %}"
+                                                   class="btn btn-sm btn-primary"
+                                                   title="Edit pesanan">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                    Edit
+                                                </a>
+                                                <!-- BATALKAN -->
+                                                <form method="post"
+                                                      action="{% url 'batalkan_pesanan' item.id %}"
+                                                      class="form-batalkan-pesanan">
+                                                    {% csrf_token %}
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-danger"
+                                                            title="Batalkan pesanan">
+                                                        <i class="bi bi-x-circle"></i>
+                                                        Batalkan
+                                                    </button>
+                                                </form>
+                                            {% endif %}
+                                            <!-- DETAIL HALAMAN TERPISAH -->
+                                            <a href="{% url 'detail_pesanan' item.id %}"
+                                               class="btn btn-sm btn-outline-secondary"
+                                               title="Lihat detail pesanan">
+                                                <i class="bi bi-eye"></i>
+                                                Detail
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="8" class="empty-state">
+                                        <i class="bi bi-receipt empty-icon"></i>
+                                        <p class="fw-semibold mt-3 mb-1">Belum Ada Data Pesanan</p>
+                                        <small>Belum terdapat pesanan pada shift aktif.</small>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            <!-- HASIL FILTER KOSONG -->
+                            <tr id="filter-empty-row" class="d-none">
+                                <td colspan="8" class="empty-state">
+                                    <i class="bi bi-search empty-icon"></i>
+                                    <p class="fw-semibold mt-3 mb-1">Data Tidak Ditemukan</p>
+                                    <small>Coba ubah kata pencarian atau filter.</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-
         </div>
-
     </div>
-
-</div>
-
 {% endblock %}
-
 {% block js %}
-<script src="{% static 'kasir/js/data_pemesanan.js' %}" defer></script>
+    <script src="{% static 'kasir/js/data_pemesanan.js' %}" defer></script>
 {% endblock %}

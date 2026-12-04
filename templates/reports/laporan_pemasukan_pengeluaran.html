@@ -1,55 +1,228 @@
 {% extends "admin_dashboard/base_admin.html" %}
-
-{% block title %}
-Pemasukan & Pengeluaran - D'Besto
+{% load static humanize %}
+{% block title %}Laporan Pemasukan dan Pengeluaran - D'Besto{% endblock %}
+{% block page_title %}Laporan Pemasukan dan Pengeluaran{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'reports/css/laporan_pemasukan_pengeluaran.css' %}">
 {% endblock %}
-
-{% block page_title %}
-Pemasukan & Pengeluaran
-{% endblock %}
-
 {% block content %}
-
-<div class="header">
-    <h1>Pemasukan & Pengeluaran</h1>
-    <p>Ringkasan keuangan Resto D'Besto</p>
-</div>
-
-
-<div class="dashboard-cards">
-
-    <div class="dashboard-card">
-
-        <h3>Total Pemasukan</h3>
-
-        <p class="value">
-            Rp {{ pemasukan }}
-        </p>
-
+    <div class="cashflow-page">
+        <!-- HEADER -->
+        <div class="cashflow-header">
+            <div>
+                <h1>Laporan Pemasukan dan Pengeluaran</h1>
+                <p>Ringkasan arus kas masuk dari pembayaran berhasil dan arus kas keluar dari pembelian barang masuk.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="?{{ request.GET.urlencode }}&export=pdf"
+                   class="btn btn-danger btn-sm">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> Export PDF
+                </a>
+                <a href="?{{ request.GET.urlencode }}&export=excel"
+                   class="btn btn-success btn-sm">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Export Excel
+                </a>
+            </div>
+        </div>
+        <!-- RINGKASAN KARTU ATAS -->
+        <div class="cashflow-kpi-grid">
+            <div class="cashflow-kpi-card kpi-income">
+                <div class="kpi-label">
+                    <i class="bi bi-arrow-down-left-circle-fill"></i>
+                    Total Pemasukan
+                </div>
+                <div class="kpi-value">Rp {{ pemasukan|default:0|floatformat:0|intcomma }}</div>
+                <small>Pembayaran berstatus Berhasil</small>
+            </div>
+            <div class="cashflow-kpi-card kpi-expense">
+                <div class="kpi-label">
+                    <i class="bi bi-arrow-up-right-circle-fill"></i>
+                    Total Pengeluaran
+                </div>
+                <div class="kpi-value">Rp {{ pengeluaran|default:0|floatformat:0|intcomma }}</div>
+                <small>Akumulasi barang masuk (Jumlah x Harga Beli)</small>
+            </div>
+            <div class="cashflow-kpi-card {% if saldo >= 0 %}kpi-balance-positive{% else %}kpi-balance-negative{% endif %}">
+                <div class="kpi-label">
+                    <i class="bi bi-wallet2"></i>
+                    Saldo Bersih
+                </div>
+                <div class="kpi-value">
+                    {% if saldo < 0 %}-{% endif %}Rp {{ saldo|default:0|floatformat:0|intcomma }}
+                </div>
+                <small>Pemasukan dikurangi Pengeluaran</small>
+            </div>
+        </div>
+        <!-- FILTER ARUS KAS -->
+        <div class="cashflow-panel mb-4">
+            <div class="cashflow-panel-header">
+                <h3>
+                    <i class="bi bi-funnel-fill"></i>
+                    Filter Periode dan Jenis Arus Kas
+                </h3>
+            </div>
+            <div class="cashflow-panel-body">
+                <form method="get"
+                      id="filterArusKasForm"
+                      class="cashflow-filter">
+                    <div class="filter-group">
+                        <label for="tanggal_mulai">Tanggal Mulai</label>
+                        <input type="date"
+                               name="tanggal_mulai"
+                               id="tanggal_mulai"
+                               value="{{ tanggal_mulai }}"
+                               max="2099-12-31">
+                    </div>
+                    <div class="filter-group">
+                        <label for="tanggal_akhir">Tanggal Akhir</label>
+                        <input type="date"
+                               name="tanggal_akhir"
+                               id="tanggal_akhir"
+                               value="{{ tanggal_akhir }}"
+                               max="2099-12-31">
+                    </div>
+                    <div class="filter-group">
+                        <label for="jenis">Jenis Mutasi</label>
+                        <select name="jenis" id="jenis">
+                            <option value="">Semua Mutasi</option>
+                            <option value="PEMASUKAN"
+                                    {% if jenis_filter == "PEMASUKAN" %}selected{% endif %}>
+                                Pemasukan
+                            </option>
+                            <option value="PENGELUARAN"
+                                    {% if jenis_filter == "PENGELUARAN" %}selected{% endif %}>
+                                Pengeluaran
+                            </option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter-cashflow">
+                            <i class="bi bi-search"></i>
+                            Terapkan
+                        </button>
+                        <a href="{% url 'laporan_pemasukan_pengeluaran' %}"
+                           class="btn-reset-cashflow">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- GRAFIK STATISTIK MODERN -->
+        <div class="cashflow-panel mb-4">
+            <div class="cashflow-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-bar-chart-fill"></i>
+                        Grafik Statistik Pemasukan &amp; Pengeluaran
+                    </h3>
+                    <p>Perbandingan total kas masuk vs keluar serta tren harian 7 hari terakhir.</p>
+                </div>
+            </div>
+            <div class="cashflow-panel-body">
+                <div class="charts-grid-two">
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Perbandingan Pemasukan vs Pengeluaran</h4>
+                            <span>Total nominal sesuai filter periode</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="arusKasPerbandinganChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Tren Harian (7 Hari Terakhir)</h4>
+                            <span>Pergerakan pemasukan dan pengeluaran harian</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="arusKasTrenChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- TABEL MUTASI ARUS KAS -->
+        <div class="cashflow-panel">
+            <div class="cashflow-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-list-ul"></i>
+                        Riwayat Mutasi Pemasukan &amp; Pengeluaran
+                    </h3>
+                    <p>Catatan transaksi kas masuk dan kas keluar terurut terbaru.</p>
+                </div>
+                <span class="cashflow-count-pill">{{ arus_kas|length }} mutasi</span>
+            </div>
+            <div class="cashflow-table-wrapper">
+                <table class="cashflow-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Tanggal</th>
+                            <th>Jenis</th>
+                            <th>Keterangan</th>
+                            <th>Nominal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in arus_kas %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    {% if row.tanggal %}
+                                        <span class="waktu-text">
+                                            <i class="bi bi-clock"></i>
+                                            {{ row.tanggal|date:"d-m-Y H:i" }} WITA
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if row.jenis == "PEMASUKAN" %}
+                                        <span class="mutasi-badge badge-income">Pemasukan</span>
+                                    {% else %}
+                                        <span class="mutasi-badge badge-expense">Pengeluaran</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ row.keterangan }}</td>
+                                <td>
+                                    {% if row.jenis == "PEMASUKAN" %}
+                                        <span class="nominal-income">+Rp {{ row.nominal|default:0|floatformat:0|intcomma }}</span>
+                                    {% else %}
+                                        <span class="nominal-expense">-Rp {{ row.nominal|default:0|floatformat:0|intcomma }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="cashflow-empty">
+                                        <div class="empty-icon">
+                                            <i class="bi bi-cash-coin"></i>
+                                        </div>
+                                        <h4>Belum Ada Mutasi Arus Kas</h4>
+                                        <p>Tidak ada data pemasukan atau pengeluaran pada filter yang dipilih.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-
-    <div class="dashboard-card">
-
-        <h3>Total Pengeluaran</h3>
-
-        <p class="value">
-            Rp {{ pengeluaran }}
-        </p>
-
-    </div>
-
-
-    <div class="dashboard-card">
-
-        <h3>Saldo</h3>
-
-        <p class="value">
-            Rp {{ saldo }}
-        </p>
-
-    </div>
-
-</div>
-
+{% endblock %}
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    {{ perbandingan_labels|json_script:"arus-kas-perbandingan-labels" }}
+    {{ perbandingan_data|json_script:"arus-kas-perbandingan-data" }}
+    {{ perbandingan_colors|json_script:"arus-kas-perbandingan-colors" }}
+    {{ tren_labels|json_script:"arus-kas-tren-labels" }}
+    {{ tren_pemasukan_data|json_script:"arus-kas-tren-pemasukan" }}
+    {{ tren_pengeluaran_data|json_script:"arus-kas-tren-pengeluaran" }}
+    <script src="{% static 'reports/js/laporan_pemasukan_pengeluaran.js' %}"></script>
 {% endblock %}

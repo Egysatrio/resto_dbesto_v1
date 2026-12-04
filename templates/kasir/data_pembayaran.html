@@ -1,477 +1,287 @@
-
 {% extends "kasir/base_kasir.html" %}
 {% load static %}
-
 {% block title %}
-Data Pembayaran
+    Data Pembayaran
 {% endblock %}
-
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'kasir/css/data_pembayaran.css' %}">
+    <link rel="stylesheet" href="{% static 'kasir/css/data_pembayaran.css' %}">
 {% endblock %}
-
 {% block content %}
-
-<div class="container-fluid data-pembayaran-page">
-
-    <!-- HEADER -->
-    <div class="page-header mb-4">
-        <div>
-            <h2 class="fw-bold mb-1">Data Pembayaran</h2>
-            <p class="text-muted mb-0">
-                Kelola pembayaran pesanan pada shift yang sedang aktif.
-            </p>
-        </div>
-    </div>
-
-    <!-- STATISTIK -->
-    <div class="row g-3 mb-4">
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-menunggu">
-                <div class="stat-card-content">
-                    <div>
-                        <p class="stat-label">Menunggu Pembayaran</p>
-                        <h3>{{ pesanan_menunggu|length }}</h3>
-                    </div>
-
-                    <div class="stat-icon">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
-                </div>
+    <div class="container-fluid data-pembayaran-page">
+        <!-- HEADER -->
+        <div class="page-header mb-4">
+            <div>
+                <h2 class="page-heading fw-bold mb-1">Data Pembayaran</h2>
+                <p class="page-subtitle mb-0">Kelola pembayaran pesanan pada shift yang sedang aktif.</p>
             </div>
         </div>
-
-        <div class="col-12 col-sm-6 col-xl-3">
-            <div class="stat-card stat-selesai">
-                <div class="stat-card-content">
-                    <div>
-                        <p class="stat-label">Pembayaran Berhasil</p>
-                        <h3>{{ riwayat_pembayaran|length }}</h3>
-                    </div>
-
-                    <div class="stat-icon">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- DAFTAR PESANAN MENUNGGU PEMBAYARAN -->
-    <div class="card table-card mb-4">
-
-        <div class="card-header">
-            <div class="table-heading">
-                <div>
-                    <h5 class="fw-bold mb-1">
-                        Pesanan Menunggu Pembayaran
-                    </h5>
-
-                    <small class="text-muted">
-                        Pesanan yang telah dikonfirmasi dan belum dibayar.
-                    </small>
-                </div>
-
-                <span class="data-count">
-                    {{ pesanan_menunggu|length }} data
-                </span>
-            </div>
-        </div>
-
-        <!-- PENCARIAN -->
-        <div class="card-body border-bottom">
-            <form method="get">
-
-                <div class="row g-2">
-
-                    <div class="col-12 col-md-6">
-                        <div class="input-group">
-
-                            <span class="input-group-text">
-                                <i class="bi bi-search"></i>
-                            </span>
-
-                            <input
-                                type="text"
-                                class="form-control"
-                                name="q"
-                                value="{{ pencarian }}"
-                                placeholder="Cari kode pesanan atau nama pelanggan..."
-                            >
-
+        <!-- STATISTIK -->
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-4">
+                <div class="stat-card stat-menunggu">
+                    <div class="stat-card-content">
+                        <div>
+                            <p class="stat-label">Menunggu Pembayaran</p>
+                            <h3 class="stat-value">{{ pesanan_menunggu|length }}</h3>
+                        </div>
+                        <div class="stat-icon" aria-hidden="true">
+                            <i class="bi bi-clock-history"></i>
                         </div>
                     </div>
-
-                    <div class="col-12 col-md-auto">
-
-                        <button type="submit" class="btn btn-danger">
-                            <i class="bi bi-search me-1"></i>
-                            Cari
-                        </button>
-
-                        <a
-                            href="{% url 'daftar_pembayaran' %}"
-                            class="btn btn-outline-secondary"
-                        >
-                            <i class="bi bi-arrow-counterclockwise"></i>
-                            Reset
-                        </a>
-
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl-4">
+                <div class="stat-card stat-selesai">
+                    <div class="stat-card-content">
+                        <div>
+                            <p class="stat-label">Pembayaran Berhasil</p>
+                            <h3 class="stat-value">{{ riwayat_pembayaran|length }}</h3>
+                        </div>
+                        <div class="stat-icon" aria-hidden="true">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
                     </div>
-
                 </div>
-
-            </form>
-        </div>
-
-        <!-- TABEL PESANAN -->
-        <div class="card-body p-0">
-
-            <div class="table-responsive">
-
-                <table class="table table-hover align-middle mb-0">
-
-                    <thead>
-                        <tr>
-                            <th>Kode Pesanan</th>
-                            <th>Pelanggan</th>
-                            <th>Layanan</th>
-                            <th>Meja</th>
-                            <th>Total Tagihan</th>
-                            <th>Status Pesanan</th>
-                            <th>Waktu</th>
-                            <th class="text-center">Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {% for item in pesanan_menunggu %}
-
-                            <tr>
-
-                                <!-- KODE PESANAN -->
-                                <td>
-                                    <span class="kode-pesanan">
-                                        {{ item.kode_pesanan }}
-                                    </span>
-                                </td>
-
-                                <!-- PELANGGAN -->
-                                <td>
-                                    <span class="nama-pelanggan">
-                                        {{ item.nama_pelanggan }}
-                                    </span>
-                                </td>
-
-                                <!-- LAYANAN -->
-                                <td>
-
-                                    {% if item.jenis_layanan == "DINE_IN" %}
-
-                                        <span class="badge layanan-dinein">
-                                            <i class="bi bi-shop me-1"></i>
-                                            Dine In
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="badge layanan-takeaway">
-                                            <i class="bi bi-bag me-1"></i>
-                                            Take Away
-                                        </span>
-
-                                    {% endif %}
-
-                                </td>
-
-                                <!-- MEJA -->
-                                <td>
-
-                                    {% if item.meja %}
-
-                                        <span class="meja-label">
-                                            Meja {{ item.meja.nomor }}
-                                        </span>
-
-                                    {% else %}
-
-                                        <span class="text-muted">-</span>
-
-                                    {% endif %}
-
-                                </td>
-
-                                <!-- TOTAL TAGIHAN -->
-                                <td>
-                                    <span class="total-harga">
-                                        Rp {{ item.total_harga|floatformat:0 }}
-                                    </span>
-                                </td>
-
-                                <!-- STATUS PESANAN -->
-                                <td>
-
-                                    {% if item.status_pesanan == "DIKONFIRMASI" %}
-
-                                        <span class="badge status-dikonfirmasi">
-                                            Dikonfirmasi
-                                        </span>
-
-                                    {% elif item.status_pesanan == "DIPROSES" %}
-
-                                        <span class="badge status-diproses">
-                                            Diproses
-                                        </span>
-
-                                    {% elif item.status_pesanan == "SELESAI" %}
-
-                                        <span class="badge status-selesai">
-                                            Selesai
-                                        </span>
-
-                                    {% endif %}
-
-                                </td>
-
-                                <!-- WAKTU PESANAN -->
-                                <td>
-                                    <div class="waktu-tanggal">
-                                        {{ item.waktu_pesanan|date:"d/m/Y" }}
-                                    </div>
-
-                                    <small class="waktu-jam">
-                                        {{ item.waktu_pesanan|date:"H:i" }}
-                                    </small>
-                                </td>
-
-                                <!-- AKSI PEMBAYARAN -->
-                                <td>
-
-                                    <div class="action-buttons d-flex justify-content-center gap-2">
-
-                                        <!-- PEMBAYARAN TUNAI -->
-                                        <a
-                                            href="{% url 'pembayaran_tunai' item.id %}"
-                                            class="btn btn-sm btn-success"
-                                            title="Bayar menggunakan tunai"
-                                        >
-                                            <i class="bi bi-cash-stack"></i>
-                                            Tunai
-                                        </a>
-
-                                        <!-- PEMBAYARAN QRIS -->
-                                        <a
-                                            href="{% url 'pembayaran_qris' item.id %}"
-                                            class="btn btn-sm btn-primary"
-                                            title="Bayar menggunakan QRIS"
-                                        >
-                                            <i class="bi bi-qr-code"></i>
-                                            QRIS
-                                        </a>
-
-                                        <!-- DETAIL PESANAN -->
-                                        <a
-                                            href="{% url 'detail_pesanan' item.id %}"
-                                            class="btn btn-sm btn-outline-secondary"
-                                            title="Lihat detail pesanan"
-                                        >
-                                            <i class="bi bi-eye"></i>
-                                            Detail
-                                        </a>
-
-                                    </div>
-
-                                </td>
-
-                            </tr>
-
-                        {% empty %}
-
-                            <tr>
-                                <td colspan="8" class="empty-state">
-
-                                    <i class="bi bi-wallet2 empty-icon"></i>
-
-                                    <p class="fw-semibold mt-3 mb-1">
-                                        Tidak Ada Pesanan Menunggu Pembayaran
-                                    </p>
-
-                                    <small>
-                                        Pesanan yang sudah dikonfirmasi akan muncul di sini.
-                                    </small>
-
-                                </td>
-                            </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
             </div>
-
         </div>
-
-    </div>
-
-    <!-- RIWAYAT PEMBAYARAN -->
-    <div class="card table-card">
-
-        <div class="card-header">
-
-            <div class="table-heading">
-
-                <div>
-                    <h5 class="fw-bold mb-1">
-                        Riwayat Pembayaran
-                    </h5>
-
-                    <small class="text-muted">
-                        Daftar transaksi pembayaran yang berhasil.
-                    </small>
+        <!-- DAFTAR PESANAN MENUNGGU PEMBAYARAN -->
+        <div class="card table-card mb-4">
+            <div class="card-header pembayaran-card-header">
+                <div class="table-heading">
+                    <div>
+                        <h5 class="table-title fw-bold mb-1">Pesanan Menunggu Pembayaran</h5>
+                        <small class="table-subtitle">Pesanan yang telah dikonfirmasi dan belum dibayar.</small>
+                    </div>
+                    <span class="data-count">{{ pesanan_menunggu|length }} data</span>
                 </div>
-
-                <span class="data-count">
-                    {{ riwayat_pembayaran|length }} transaksi
-                </span>
-
             </div>
-
-        </div>
-
-        <!-- TABEL RIWAYAT PEMBAYARAN -->
-        <div class="card-body p-0">
-
-            <div class="table-responsive">
-
-                <table class="table table-hover align-middle mb-0">
-
-                    <thead>
-                        <tr>
-                            <th>Kode Pesanan</th>
-                            <th>Pelanggan</th>
-                            <th>Metode Pembayaran</th>
-                            <th>Jumlah Bayar</th>
-                            <th>Status Pembayaran</th>
-                            <th>Waktu Pembayaran</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {% for pembayaran in riwayat_pembayaran %}
-
+            <!-- PENCARIAN -->
+            <div class="card-body search-panel">
+                <form method="get">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-12 col-md-6">
+                            <div class="input-group pembayaran-search-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text"
+                                       class="form-control pembayaran-search-input"
+                                       name="q"
+                                       value="{{ pencarian }}"
+                                       placeholder="Cari kode pesanan atau nama pelanggan...">
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-auto d-flex gap-2">
+                            <button type="submit" class="btn btn-dbesto-primary">
+                                <i class="bi bi-search me-1"></i>
+                                Cari
+                            </button>
+                            <a href="{% url 'daftar_pembayaran' %}"
+                               class="btn btn-dbesto-reset">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                Reset
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <!-- TABEL PESANAN -->
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 pembayaran-table">
+                        <thead>
                             <tr>
-
-                                <!-- KODE PESANAN -->
-                                <td>
-                                    <span class="kode-pesanan">
-                                        {{ pembayaran.pesanan.kode_pesanan }}
-                                    </span>
-                                </td>
-
-                                <!-- PELANGGAN -->
-                                <td>
-                                    {{ pembayaran.pesanan.nama_pelanggan }}
-                                </td>
-
-                                <!-- METODE PEMBAYARAN -->
-                                <td>
-
-                                    {% if pembayaran.metode_pembayaran == "TUNAI" %}
-
-                                        <span class="badge metode-tunai">
-                                            <i class="bi bi-cash me-1"></i>
-                                            Tunai
-                                        </span>
-
-                                    {% elif pembayaran.metode_pembayaran == "QRIS" %}
-
-                                        <span class="badge metode-qris">
-                                            <i class="bi bi-qr-code me-1"></i>
-                                            QRIS
-                                        </span>
-
-                                    {% else %}
-
-                                        {{ pembayaran.get_metode_pembayaran_display }}
-
-                                    {% endif %}
-
-                                </td>
-
-                                <!-- JUMLAH BAYAR -->
-                                <td>
-                                    <span class="total-harga">
-                                        Rp {{ pembayaran.jumlah_bayar|floatformat:0 }}
-                                    </span>
-                                </td>
-
-                                <!-- STATUS PEMBAYARAN -->
-                                <td>
-                                    <span class="badge status-selesai">
-                                        <i class="bi bi-check-circle me-1"></i>
-                                        Berhasil
-                                    </span>
-                                </td>
-
-                                <!-- WAKTU PEMBAYARAN -->
-                                <td>
-
-                                    {% if pembayaran.waktu_pembayaran %}
-
-                                        <div class="waktu-tanggal">
-                                            {{ pembayaran.waktu_pembayaran|date:"d/m/Y" }}
+                                <th>Kode Pesanan</th>
+                                <th>Pelanggan</th>
+                                <th>Layanan</th>
+                                <th>Meja</th>
+                                <th>Total Tagihan</th>
+                                <th>Status Pesanan</th>
+                                <th>Waktu</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in pesanan_menunggu %}
+                                <tr>
+                                    <!-- KODE PESANAN -->
+                                    <td>
+                                        <span class="kode-pesanan">{{ item.kode_pesanan }}</span>
+                                    </td>
+                                    <!-- PELANGGAN -->
+                                    <td>
+                                        <span class="nama-pelanggan">{{ item.nama_pelanggan }}</span>
+                                    </td>
+                                    <!-- LAYANAN -->
+                                    <td>
+                                        {% if item.jenis_layanan == "DINE_IN" %}
+                                            <span class="badge layanan-badge layanan-dinein">
+                                                <i class="bi bi-shop me-1"></i>
+                                                Dine In
+                                            </span>
+                                        {% else %}
+                                            <span class="badge layanan-badge layanan-takeaway">
+                                                <i class="bi bi-bag me-1"></i>
+                                                Take Away
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <!-- MEJA -->
+                                    <td>
+                                        {% if item.meja %}
+                                            <span class="meja-label">Meja {{ item.meja.nomor }}</span>
+                                        {% else %}
+                                            <span class="empty-dash">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <!-- TOTAL TAGIHAN -->
+                                    <td>
+                                        <span class="total-harga">Rp {{ item.total_harga|floatformat:0 }}</span>
+                                    </td>
+                                    <!-- STATUS PESANAN -->
+                                    <td>
+                                        {% if item.status_pesanan == "DIKONFIRMASI" %}
+                                            <span class="badge status-badge status-dikonfirmasi">Dikonfirmasi</span>
+                                        {% elif item.status_pesanan == "DIPROSES" %}
+                                            <span class="badge status-badge status-diproses">Diproses</span>
+                                        {% elif item.status_pesanan == "SELESAI" %}
+                                            <span class="badge status-badge status-selesai">Selesai</span>
+                                        {% endif %}
+                                    </td>
+                                    <!-- WAKTU PESANAN -->
+                                    <td>
+                                        <div class="waktu-tanggal">{{ item.waktu_pesanan|date:"d/m/Y" }}</div>
+                                        <small class="waktu-jam">{{ item.waktu_pesanan|date:"H:i" }}</small>
+                                    </td>
+                                    <!-- AKSI PEMBAYARAN -->
+                                    <td>
+                                        <div class="action-buttons d-flex justify-content-center flex-wrap gap-2">
+                                            <!-- PEMBAYARAN TUNAI -->
+                                            <a href="{% url 'pembayaran_tunai' item.id %}"
+                                               class="btn btn-sm btn-aksi-tunai"
+                                               title="Bayar menggunakan tunai">
+                                                <i class="bi bi-cash-stack me-1"></i>
+                                                Tunai
+                                            </a>
+                                            <!-- PEMBAYARAN QRIS -->
+                                            <a href="{% url 'pembayaran_qris' item.id %}"
+                                               class="btn btn-sm btn-aksi-qris"
+                                               title="Bayar menggunakan QRIS">
+                                                <i class="bi bi-qr-code me-1"></i>
+                                                QRIS
+                                            </a>
+                                            <!-- DETAIL PESANAN -->
+                                            <a href="{% url 'detail_pesanan' item.id %}"
+                                               class="btn btn-sm btn-aksi-detail"
+                                               title="Lihat detail pesanan">
+                                                <i class="bi bi-eye me-1"></i>
+                                                Detail
+                                            </a>
                                         </div>
-
-                                        <small class="waktu-jam">
-                                            {{ pembayaran.waktu_pembayaran|date:"H:i" }}
-                                        </small>
-
-                                    {% else %}
-
-                                        <span class="text-muted">-</span>
-
-                                    {% endif %}
-
-                                </td>
-
-                            </tr>
-
-                        {% empty %}
-
-                            <tr>
-                                <td colspan="6" class="empty-state">
-
-                                    <i class="bi bi-receipt empty-icon"></i>
-
-                                    <p class="fw-semibold mt-3 mb-1">
-                                        Belum Ada Riwayat Pembayaran
-                                    </p>
-
-                                    <small>
-                                        Transaksi yang berhasil akan muncul di sini.
-                                    </small>
-
-                                </td>
-                            </tr>
-
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
-
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="8" class="empty-state">
+                                        <i class="bi bi-wallet2 empty-icon"></i>
+                                        <p class="empty-title fw-semibold mt-3 mb-1">Tidak Ada Pesanan Menunggu Pembayaran</p>
+                                        <small class="empty-desc">Pesanan yang sudah dikonfirmasi akan muncul di sini.</small>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
-
         </div>
-
+        <!-- RIWAYAT PEMBAYARAN -->
+        <div class="card table-card">
+            <div class="card-header pembayaran-card-header">
+                <div class="table-heading">
+                    <div>
+                        <h5 class="table-title fw-bold mb-1">Riwayat Pembayaran</h5>
+                        <small class="table-subtitle">Daftar transaksi pembayaran yang berhasil.</small>
+                    </div>
+                    <span class="data-count">{{ riwayat_pembayaran|length }} transaksi</span>
+                </div>
+            </div>
+            <!-- TABEL RIWAYAT PEMBAYARAN -->
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 pembayaran-table">
+                        <thead>
+                            <tr>
+                                <th>Kode Pesanan</th>
+                                <th>Pelanggan</th>
+                                <th>Metode Pembayaran</th>
+                                <th>Jumlah Bayar</th>
+                                <th>Status Pembayaran</th>
+                                <th>Waktu Pembayaran</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for pembayaran in riwayat_pembayaran %}
+                                <tr>
+                                    <!-- KODE PESANAN -->
+                                    <td>
+                                        <span class="kode-pesanan">{{ pembayaran.pesanan.kode_pesanan }}</span>
+                                    </td>
+                                    <!-- PELANGGAN -->
+                                    <td>
+                                        <span class="nama-pelanggan">{{ pembayaran.pesanan.nama_pelanggan }}</span>
+                                    </td>
+                                    <!-- METODE PEMBAYARAN -->
+                                    <td>
+                                        {% if pembayaran.metode_pembayaran == "TUNAI" %}
+                                            <span class="badge metode-badge metode-tunai">
+                                                <i class="bi bi-cash me-1"></i>
+                                                Tunai
+                                            </span>
+                                        {% elif pembayaran.metode_pembayaran == "QRIS" %}
+                                            <span class="badge metode-badge metode-qris">
+                                                <i class="bi bi-qr-code me-1"></i>
+                                                QRIS
+                                            </span>
+                                        {% else %}
+                                            <span class="badge metode-badge metode-lainnya">
+                                                {{ pembayaran.get_metode_pembayaran_display }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <!-- JUMLAH BAYAR -->
+                                    <td>
+                                        <span class="total-harga">Rp {{ pembayaran.jumlah_bayar|floatformat:0 }}</span>
+                                    </td>
+                                    <!-- STATUS PEMBAYARAN -->
+                                    <td>
+                                        <span class="badge status-badge status-selesai">
+                                            <i class="bi bi-check-circle me-1"></i>
+                                            Berhasil
+                                        </span>
+                                    </td>
+                                    <!-- WAKTU PEMBAYARAN -->
+                                    <td>
+                                        {% if pembayaran.waktu_pembayaran %}
+                                            <div class="waktu-tanggal">{{ pembayaran.waktu_pembayaran|date:"d/m/Y" }}</div>
+                                            <small class="waktu-jam">{{ pembayaran.waktu_pembayaran|date:"H:i" }}</small>
+                                        {% else %}
+                                            <span class="empty-dash">-</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="6" class="empty-state">
+                                        <i class="bi bi-receipt empty-icon"></i>
+                                        <p class="empty-title fw-semibold mt-3 mb-1">Belum Ada Riwayat Pembayaran</p>
+                                        <small class="empty-desc">Transaksi yang berhasil akan muncul di sini.</small>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
-
-</div>
-
 {% endblock %}

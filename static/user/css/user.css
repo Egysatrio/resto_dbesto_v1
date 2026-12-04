@@ -1,272 +1,592 @@
+/* =========================================================
+   HALAMAN DATA USER & HAK AKSES ADMIN (LAPTOP, TABLET & ANDROID)
+   File: static/user/css/user.css
+   ========================================================= */
+
+.user-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+   1. HEADER HALAMAN & TOMBOL TAMBAH USER
+   ========================================================= */
 .user-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-left: 5px solid var(--primary, #d62828);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 .user-header h1 {
-  margin: 0 0 8px;
-  font-size: 25px;
-  color: #222;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  letter-spacing: -0.3px;
 }
 
 .user-header p {
-  margin: 0;
-  color: #777;
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
 }
 
 .btn-tambah-user {
-  display: inline-block;
-  padding: 11px 18px;
-  background: #a80000;
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f7b801);
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 700;
   text-decoration: none;
-  border-radius: 6px;
-  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(214, 40, 40, 0.22);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
 }
 
 .btn-tambah-user:hover {
-  background: #850000;
-  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(214, 40, 40, 0.3);
+  filter: brightness(1.04);
 }
 
+/* =========================================================
+   2. KARTU RINGKASAN USER (KPI CARDS)
+   ========================================================= */
 .user-summary {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-bottom: 25px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.summary-card {
-  background: white;
-  padding: 20px;
-  border-radius: 9px;
-  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #a80000;
-}
-
-.summary-card span {
-  color: #777;
-  font-size: 14px;
-}
-
-.summary-card h2 {
-  margin: 10px 0 0;
-  font-size: 27px;
-  color: #222;
-}
-
-.user-filter {
-  background: white;
-  padding: 20px;
-  border-radius: 9px;
-  margin-bottom: 25px;
-  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
-}
-
-.filter-group {
+.user-summary .summary-card {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.user-summary .summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.user-summary .summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+  background: rgba(247, 184, 1, 0.2);
+  color: #b45309;
+}
+
+.user-summary .summary-card.total .summary-icon,
+.user-summary .summary-card:nth-child(1) .summary-icon {
+  background: rgba(247, 184, 1, 0.2);
+  color: #b45309;
+}
+
+.user-summary .summary-card.aktif .summary-icon,
+.user-summary .summary-card:nth-child(2) .summary-icon {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.user-summary .summary-card.nonaktif .summary-icon,
+.user-summary .summary-card:nth-child(3) .summary-icon {
+  background: rgba(214, 40, 40, 0.1);
+  color: var(--primary, #d62828);
+}
+
+.user-summary .summary-card span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #4b5563);
+}
+
+.user-summary .summary-card h2 {
+  margin: 2px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   3. PANEL FILTER USER
+   ========================================================= */
+.user-filter {
+  padding: 20px 24px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.user-filter .filter-group {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.6fr) repeat(
+      2,
+      minmax(150px, 1fr)
+    ) auto auto;
+  align-items: center;
   gap: 12px;
 }
 
-.filter-group input,
-.filter-group select {
-  flex: 1;
-  min-width: 160px;
-  padding: 10px 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+.user-filter input[type="text"],
+.user-filter select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(24, 26, 31, 0.14);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-main, #181a1f);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.user-filter input[type="text"]:focus,
+.user-filter select:focus {
+  border-color: var(--primary, #d62828);
+  box-shadow: 0 0 0 3.5px rgba(214, 40, 40, 0.12);
   outline: none;
 }
 
-.filter-group input:focus,
-.filter-group select:focus {
-  border-color: #a80000;
-}
-
-.btn-filter,
-.btn-reset {
-  padding: 10px 17px;
-  border: none;
-  border-radius: 6px;
+.user-filter .btn-filter,
+.user-filter .btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  text-align: center;
+  transition: all 0.18s ease;
+  white-space: nowrap;
 }
 
-.btn-filter {
-  background: #a80000;
-  color: white;
+.user-filter .btn-filter {
+  border: none;
+  background: var(--primary, #d62828);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.2);
 }
 
-.btn-filter:hover {
-  background: #850000;
+.user-filter .btn-filter:hover {
+  background: var(--primary-dark, #9d0208);
+  transform: translateY(-1px);
 }
 
-.btn-reset {
-  background: #555;
-  color: white;
+.user-filter .btn-reset {
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.14);
+  color: var(--text-secondary, #4b5563) !important;
 }
 
-.btn-reset:hover {
-  background: #333;
-  color: white;
+.user-filter .btn-reset:hover {
+  background: rgba(24, 26, 31, 0.06);
+  color: var(--text-main, #181a1f) !important;
 }
 
+/* =========================================================
+   4. PANEL & TABEL USER (6 KOLOM)
+   ========================================================= */
 .user-table-container {
-  background: white;
-  border-radius: 9px;
-  padding: 20px;
-  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.05);
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
 }
 
-.table-title {
+.user-table-container .table-title {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 18px;
+  padding: 18px 24px;
+  background: var(--bg-subtle, #f8f9fb);
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
 }
 
-.table-title h3 {
+.user-table-container .table-title h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin: 0;
-  font-size: 19px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
 }
 
-.table-title span {
-  color: #777;
-  font-size: 13px;
+.user-table-container .table-title h3 i {
+  color: var(--primary, #d62828);
+}
+
+.user-table-container .table-title span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.user-table-container .table-responsive {
+  padding: 20px;
 }
 
 .user-table {
   width: 100%;
+  min-width: 820px;
   border-collapse: collapse;
-  min-width: 850px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
 }
 
-.user-table th,
-.user-table td {
-  padding: 13px 12px;
-  border-bottom: 1px solid #eee;
+.user-table thead {
+  background: linear-gradient(
+    90deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f7b801);
+}
+
+.user-table thead th {
+  padding: 14px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
   text-align: left;
-  vertical-align: middle;
-  font-size: 14px;
+  white-space: nowrap;
 }
 
-.user-table th {
-  background: #f7f7f7;
-  color: #333;
-  font-weight: 600;
+.user-table thead th:first-child {
+  width: 56px;
+  text-align: center;
+}
+
+.user-table thead th:last-child {
+  width: 265px;
+  text-align: center;
+}
+
+.user-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  transition: background 0.18s ease;
+}
+
+.user-table tbody tr:last-child {
+  border-bottom: none;
 }
 
 .user-table tbody tr:hover {
-  background: #fafafa;
+  background: rgba(247, 184, 1, 0.07);
 }
 
+.user-table tbody td {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--text-main, #181a1f);
+  vertical-align: middle;
+}
+
+.user-table tbody td:first-child {
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-muted, #8a94a6);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Identitas Username & Avatar */
+.user-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border: 2px solid var(--secondary, #f7b801);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.user-email i {
+  color: var(--primary, #d62828);
+  font-size: 13px;
+}
+
+/* =========================================================
+   5. BADGE ROLE & STATUS USER
+   ========================================================= */
 .role-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  background: #fff0c2;
-  color: #765400;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.role-badge i {
+  color: #b45309;
 }
 
 .status-badge {
-  display: inline-block;
-  padding: 5px 10px;
-  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
 }
 
 .status-badge.aktif {
-  background: #d4edda;
-  color: #155724;
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+
+.status-badge.aktif::before {
+  background: #16a34a;
 }
 
 .status-badge.nonaktif {
-  background: #f8d7da;
-  color: #721c24;
+  background: rgba(214, 40, 40, 0.1);
+  color: var(--primary-dark, #9d0208);
+  border: 1px solid rgba(214, 40, 40, 0.22);
 }
 
+.status-badge.nonaktif::before {
+  background: var(--primary, #d62828);
+}
+
+/* =========================================================
+   6. TOMBOL AKSI USER
+   ========================================================= */
 .user-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.user-actions a,
-.user-actions button {
-  display: inline-block;
-  padding: 7px 10px;
-  border: none;
-  border-radius: 5px;
-  text-decoration: none;
-  color: white;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.btn-detail {
-  background: #555;
-}
-
-.btn-edit {
-  background: #d69e00;
-}
-
-.btn-nonaktif {
-  background: #a80000;
-}
-
-.btn-aktif {
-  background: #198754;
-}
-
-.btn-detail:hover,
-.btn-edit:hover,
-.btn-nonaktif:hover,
-.btn-aktif:hover {
-  opacity: 0.85;
-  color: white;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
 }
 
 .form-status-user {
+  display: inline-flex;
   margin: 0;
 }
 
-.empty-data {
-  text-align: center !important;
-  padding: 30px !important;
-  color: #888;
+.user-actions .btn-detail,
+.user-actions .btn-edit,
+.user-actions .btn-nonaktif,
+.user-actions .btn-aktif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
 }
 
-@media (max-width: 768px) {
-  .user-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+/* Detail -> Dark Neutral */
+.user-actions .btn-detail {
+  background: rgba(24, 26, 31, 0.06);
+  border: 1px solid rgba(24, 26, 31, 0.15);
+  color: var(--text-main, #181a1f) !important;
+}
 
+.user-actions .btn-detail:hover {
+  background: #181a1f;
+  border-color: #181a1f;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Edit -> Emas Resto D'Besto */
+.user-actions .btn-edit {
+  background: rgba(247, 184, 1, 0.2);
+  border: 1px solid rgba(247, 184, 1, 0.55);
+  color: #78350f !important;
+}
+
+.user-actions .btn-edit:hover {
+  background: var(--secondary, #f7b801);
+  color: #181a1f !important;
+  transform: translateY(-1px);
+}
+
+/* Nonaktifkan -> Merah Brand */
+.user-actions .btn-nonaktif {
+  background: rgba(214, 40, 40, 0.1);
+  border: 1px solid rgba(214, 40, 40, 0.25);
+  color: var(--primary, #d62828);
+}
+
+.user-actions .btn-nonaktif:hover {
+  background: var(--primary, #d62828);
+  border-color: var(--primary, #d62828);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Aktifkan -> Hijau */
+.user-actions .btn-aktif {
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  color: #15803d;
+}
+
+.user-actions .btn-aktif:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   7. EMPTY STATE
+   ========================================================= */
+.user-table tbody td.empty-data {
+  padding: 40px 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted, #8a94a6);
+  background: var(--bg-subtle, #f8f9fb);
+}
+
+.user-table tbody td.empty-data i {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 26px;
+  color: var(--primary, #d62828);
+  opacity: 0.78;
+}
+
+/* =========================================================
+   8. RESPONSIVE TABLET & ANDROID (<= 992px & <= 768px)
+   ========================================================= */
+@media (max-width: 992px) {
   .user-summary {
     grid-template-columns: 1fr;
   }
 
-  .filter-group {
+  .user-filter .filter-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .user-header {
+    padding: 18px;
     flex-direction: column;
+    align-items: stretch;
   }
 
-  .filter-group input,
-  .filter-group select {
+  .btn-tambah-user {
     width: 100%;
   }
 
-  .table-title {
-    align-items: flex-start;
-    flex-direction: column;
+  .user-filter,
+  .user-table-container .table-title,
+  .user-table-container .table-responsive {
+    padding: 16px;
+  }
+
+  .user-filter .filter-group {
+    grid-template-columns: 1fr;
+  }
+
+  .user-filter .btn-filter,
+  .user-filter .btn-reset {
+    width: 100%;
   }
 }

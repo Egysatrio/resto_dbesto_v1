@@ -1,14 +1,13 @@
 
 {% extends "admin_dashboard/base_admin.html" %}
-
 {% load static %}
 
-{% block title %}
-Tambah Menu - D'Besto
-{% endblock %}
+{% block title %}Kategori Menu - D'Besto{% endblock %}
 
-{% block page_title %}
-Tambah Menu
+{% block page_title %}Kategori Menu{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'menus/css/tambah_menu.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -153,14 +152,14 @@ Tambah Menu
 
             <button
                 type="submit"
-                class="btn btn-primary"
+                class="btn btn-dbesto-primary"
             >
                 Simpan Menu
             </button>
 
             <a
                 href="{% url 'daftar_menu' %}"
-                class="btn btn-secondary"
+                class="btn btn-dbesto-subtle"
             >
                 Batal
             </a>

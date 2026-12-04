@@ -88,4 +88,48 @@ document.addEventListener("DOMContentLoaded", function () {
 
     filterData();
   });
+
+  /* =====================================================
+     SWEETALERT2 KONFIRMASI PESANAN
+     ===================================================== */
+
+  document
+    .querySelectorAll(".form-konfirmasi-pesanan")
+    .forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        Swal.fire({
+          title: "Konfirmasi Pesanan",
+          text: "Apakah Anda yakin ingin mengonfirmasi pesanan ini dan meneruskannya ke dapur?",
+          icon: "question",
+          showCancelButton: true,
+          confirmButtonText: "Ya, Konfirmasi",
+          cancelButtonText: "Batal",
+        }).then(function (result) {
+          if (result.isConfirmed) {
+            form.submit();
+          }
+        });
+      });
+    });
+
+  document.querySelectorAll(".form-batalkan-pesanan").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      Swal.fire({
+        title: "Batalkan Pesanan",
+        text: "Apakah Anda yakin ingin membatalkan pesanan ini?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Ya, Batalkan",
+        cancelButtonText: "Batal",
+      }).then(function (result) {
+        if (result.isConfirmed) {
+          form.submit();
+        }
+      });
+    });
+  });
 });

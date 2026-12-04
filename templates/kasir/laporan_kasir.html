@@ -1,0 +1,228 @@
+{% extends "kasir/base_kasir.html" %}
+{% load static %}
+
+{% block title %}Laporan Kasir - D'Besto{% endblock %}
+{% block page_title %}Laporan Kasir{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" href="{% static 'kasir/css/laporan_kasir.css' %}">
+{% endblock %}
+
+{% block extra_css %}{% endblock %}
+
+{% block content %}
+     <div class="container-fluid mt-4">
+        <!-- HEADER LAPORAN -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center card-dbesto p-4">
+                    <div>
+                        <h1 class="h4 mb-1 text-dbesto-main">Laporan Kasir</h1>
+                        <p class="text-muted small mb-0">Ringkasan transaksi dan pendapatan shift Anda</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge badge-dbesto-aktif py-2 px-3">
+                            {% if shift_aktif %}
+                                {{ shift_aktif.get_shift_display }}
+                            {% else %}
+                                Tidak Aktif
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- STATUS SHIFT -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card-dbesto p-3 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-dbesto-canvas p-2 rounded-circle me-3 border border-dbesto-subtle">
+                            <i class="bi bi-clock history text-dbesto-main"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Status Shift</p>
+                            {% if shift_aktif %}
+                                <strong class="text-success">Aktif</strong>
+                                <p class="small text-muted mb-0">Mulai: {{ shift_aktif.waktu_mulai|date:"H:i" }}</p>
+                            {% else %}
+                                <strong class="text-danger">Tidak Aktif</strong>
+                                <p class="small text-muted mb-0">Belum ada shift yang berjalan</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- TOTAL PESANAN -->
+            <div class="col-md-4">
+                <div class="card-dbesto p-3 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-dbesto-yellow-soft p-2 rounded-circle me-3 border border-dbesto-yellow">
+                            <i class="bi bi-receipt text-dbesto-yellow-text-soft"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Total Pesanan</p>
+                            <strong class="text-dbesto-main fs-4">{{ total_pesanan }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- TOTAL PEMBAYARAN BERHASIL -->
+            <div class="col-md-4">
+                <div class="card-dbesto p-3 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-dbesto-red-soft p-2 rounded-circle me-3 border border-dbesto-red">
+                            <i class="bi bi-credit-card text-dbesto-red-text-soft"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Pembayaran Berhasil</p>
+                            <strong class="text-dbesto-main fs-4">{{ total_pembayaran }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- TOTAL PENDAPATAN -->
+            <div class="col-md-4">
+                <div class="card-dbesto p-3 h-100">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-dbesto-orange-soft p-2 rounded-circle me-3 border border-dbesto-orange">
+                            <i class="bi bi-currency-rupiah text-dbesto-orange-text-soft"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Total Pendapatan</p>
+                            <strong class="text-dbesto-main fs-4 text-dbesto-numeric">Rp {{ total_pendapatan|floatformat:0 }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- DAFTAR PEMBAYARAN BERHASIL -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card-dbesto">
+                    <div class="card-header bg-transparent border-bottom border-dbesto-subtle p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0 text-dbesto-main">Detail Pembayaran Berhasil</h5>
+                            </div>
+                            <div>
+                                {% if pembayaran_berhasil %}
+                                    <a href="#" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-printer me-1"></i> Cetak Laporan
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% if pembayaran_berhasil %}
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="bg-dbesto-canvas">
+                                    <tr>
+                                        <th scope="col">Waktu</th>
+                                        <th scope="col">Kode Pesanan</th>
+                                        <th scope="col">Metode</th>
+                                        <th scope="col" class="text-end">Nominal</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for pembayaran in pembayaran_berhasil %}
+                                        <tr>
+                                            <td>
+                                                <span class="text-muted small">{{ pembayaran.waktu_pembayaran|date:"d M Y H:i" }}</span>
+                                            </td>
+                                            <td>
+                                                <strong class="text-dbesto-main">{{ pembayaran.pesanan.kode_pesanan }}</strong>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-dbesto-aktif">{{ pembayaran.metode_pembayaran }}</span>
+                                            </td>
+                                            <td class="text-end text-dbesto-numeric">
+                                                <strong>Rp {{ pembayaran.jumlah_bayar|floatformat:0 }}</strong>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-dbesto-lunas">Lunas</span>
+                                            </td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="5"
+                                                class="text-center text-muted py-4">Belum ada pembayaran berhasil.</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="card-body text-center py-5">
+                            <div class="bg-dbesto-canvas p-4 rounded-3 border border-dbesto-subtle inline-block">
+                                <i class="bi bi-calendar-x fs-1 text-muted mb-3"></i>
+                                <p class="mb-0 text-muted">Belum ada pembayaran berhasil pada shift ini.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- DAFTAR PESANAN -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card-dbesto">
+                    <div class="card-header bg-transparent border-bottom border-dbesto-subtle p-3">
+                        <h5 class="mb-0 text-dbesto-main">Daftar Pesanan Shift</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="bg-dbesto-canvas">
+                                <tr>
+                                    <th scope="col">Waktu</th>
+                                    <th scope="col">Kode Pesanan</th>
+                                    <th scope="col">Nama Pelanggan</th>
+                                    <th scope="col" class="text-end">Total</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for pesanan in pesanan_shift %}
+                                    <tr>
+                                        <td>
+                                            <span class="text-muted small">{{ pesanan.waktu_pesanan|date:"d M Y H:i" }}</span>
+                                        </td>
+                                        <td>
+                                            <strong class="text-dbesto-main">{{ pesanan.kode_pesanan }}</strong>
+                                        </td>
+                                        <td>{{ pesanan.nama_pelanggan }}</td>
+                                        <td class="text-end text-dbesto-numeric">
+                                            <strong>Rp {{ pesanan.total_harga|floatformat:0 }}</strong>
+                                        </td>
+                                        <td>
+                                            {% if pesanan.status_pesanan == "SELESAI" %}
+                                                <span class="badge badge-dbesto-lunas">Selesai</span>
+                                            {% elif pesanan.status_pesanan == "DIPROSES" %}
+                                                <span class="badge badge-dbesto-proses">Diproses</span>
+                                            {% elif pesanan.status_pesanan == "DIKONFIRMASI" %}
+                                                <span class="badge badge-dbesto-aktif">Dikonfirmasi</span>
+                                            {% elif pesanan.status_pesanan == "DIBATALKAN" %}
+                                                <span class="badge badge-dbesto-menunggu">Dibatalkan</span>
+                                            {% else %}
+                                                <span class="badge badge-dbesto-menunggu">Menunggu Konfirmasi</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    <tr>
+                                        <td colspan="5"
+                                            class="text-center text-muted py-4">Belum ada pesanan pada shift ini.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}{% endblock %}

@@ -1,12 +1,13 @@
 
 {% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
 
-{% block title %}
-{{ judul }} - D'Besto
-{% endblock %}
+{% block title %}{{ judul }} - D'Besto{% endblock %}
 
-{% block page_title %}
-{{ judul }}
+{% block page_title %}{{ judul }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shift/css/form_shift.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -70,73 +71,71 @@
                 </div>
 
                 <!-- NAMA SHIFT -->
-
                 <div class="mb-3">
-
                     <label class="form-label">
                         Nama Shift
                     </label>
+                    {{ form.nama_shift }}
+                    {% for error in form.nama_shift.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
 
+                <!-- TIPE SHIFT -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Tipe Shift
+                    </label>
                     {{ form.shift }}
-
                     {% for error in form.shift.errors %}
                         <div class="text-danger small">
                             {{ error }}
                         </div>
                     {% endfor %}
-
                 </div>
 
                 <!-- JAM MULAI -->
-
                 <div class="mb-3">
-
                     <label class="form-label">
                         Jam Mulai
                     </label>
-
                     {{ form.jam_mulai }}
-
                     {% for error in form.jam_mulai.errors %}
                         <div class="text-danger small">
                             {{ error }}
                         </div>
                     {% endfor %}
-
                 </div>
 
                 <!-- JAM SELESAI -->
-
                 <div class="mb-3">
-
                     <label class="form-label">
                         Jam Selesai
                     </label>
-
                     {{ form.jam_selesai }}
-
                     {% for error in form.jam_selesai.errors %}
                         <div class="text-danger small">
                             {{ error }}
                         </div>
                     {% endfor %}
-
                     <small class="text-muted">
                         Jika shift melewati tengah malam, masukkan jam selesai pada hari berikutnya.
                     </small>
-
                 </div>
 
                 <!-- STATUS -->
-
-                <div class="form-check mb-4">
-
-                    {{ form.status_aktif }}
-
-                    <label class="form-check-label">
-                        Aktifkan shift
+                <div class="mb-3">
+                    <label class="form-label">
+                        Status Awal
                     </label>
-
+                    {{ form.status }}
+                    {% for error in form.status.errors %}
+                        <div class="text-danger small">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
 
                 <!-- TOMBOL -->
@@ -145,14 +144,14 @@
 
                     <button
                         type="submit"
-                        class="btn btn-danger"
+                        class="btn btn-dbesto-primary"
                     >
                         Simpan
                     </button>
 
                     <a
                         href="{% url 'daftar_shift' %}"
-                        class="btn btn-secondary"
+                        class="btn btn-dbesto-subtle"
                     >
                         Kembali
                     </a>

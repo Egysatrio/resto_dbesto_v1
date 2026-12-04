@@ -1,16 +1,16 @@
 
 {% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
 
-{% block title %}
-Edit Kategori - D'Besto
-{% endblock %}
+{% block title %}Kategori Menu - D'Besto{% endblock %}
 
-{% block page_title %}
-Edit Kategori
+{% block page_title %}Kategori Menu{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'menus/css/edit_kategori.css' %}">
 {% endblock %}
 
 {% block content %}
-
 <div class="header">
 
     <h1>Edit Kategori</h1>
@@ -90,14 +90,14 @@ Edit Kategori
 
             <button
                 type="submit"
-                class="btn btn-primary"
+                class="btn btn-dbesto-primary"
             >
                 Simpan Perubahan
             </button>
 
             <a
                 href="{% url 'daftar_kategori' %}"
-                class="btn btn-secondary"
+                class="btn btn-dbesto-subtle"
             >
                 Batal
             </a>

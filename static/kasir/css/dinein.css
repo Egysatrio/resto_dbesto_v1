@@ -1,612 +1,532 @@
 /* =========================================================
-   D'BESTO POS
-   DINE IN
+   D'BESTO POS - DINE IN & TAKE AWAY
+   File: static/kasir/css/dinein.css
    ========================================================= */
+
+:root {
+  --di-red: var(--primary, var(--kasir-red, #d62828));
+  --di-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
+  --di-gold: var(--secondary, var(--kasir-gold, #f7b801));
+  --di-amber: #854d0e;
+
+  --di-surface: #ffffff;
+  --di-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+  --di-hero-grad: linear-gradient(
+    160deg,
+    var(--di-red) 0%,
+    var(--di-red-dark) 100%
+  );
+  --di-btn-grad: linear-gradient(
+    135deg,
+    var(--di-red) 0%,
+    var(--di-red-dark) 100%
+  );
+  --di-cream: #fffdf7;
+  --di-text: #181a1f;
+  --di-text-body: #374151;
+  --di-text-secondary: #4b5563;
+  --di-text-muted: #6b7280;
+
+  --di-border: rgba(24, 26, 31, 0.1);
+  --di-border-strong: rgba(24, 26, 31, 0.16);
+  --di-border-pop: rgba(255, 255, 255, 0.98);
+
+  --di-radius-card: 18px;
+  --di-radius-icon: 14px;
+  --di-radius-control: 11px;
+
+  --di-shadow-card:
+    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  --di-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
+  --di-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
+  --di-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
+
+  --di-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --di-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --di-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+@keyframes diCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes diSheen {
+  0% {
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
 
 /* =========================================================
-   RESET
+1. RESET & LAYOUT UTAMA
    ========================================================= */
-
 .pos-layout,
 .pos-layout * {
   box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
-
-/* =========================================================
-   POS LAYOUT
-   ========================================================= */
 
 .pos-layout {
   display: grid;
-
-  grid-template-columns: minmax(0, 1fr) 380px;
-
-  min-height: calc(100vh - 60px);
-
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 24px;
+  min-height: calc(100vh - 110px);
 }
-
-/* =========================================================
-   LEFT PANEL
-   ========================================================= */
 
 .left-panel {
   min-width: 0;
-
-  background-color: #f5f5f5;
+  background-color: transparent;
 }
 
 /* =========================================================
-   FORM SECTION
+2. FORM DATA PELANGGAN & MEJA
    ========================================================= */
-
 .form-section {
+  position: relative;
+  overflow: hidden;
   display: grid;
-
   grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 22px;
+  background: var(--di-surface-pop);
+  border: 1px solid var(--di-border);
+  border-left: 6px solid var(--di-gold);
+  border-radius: var(--di-radius-card);
+  outline: 1.5px solid var(--di-border-pop);
+  outline-offset: -1.5px;
+  box-shadow: var(--di-shadow-card);
+  animation: diCardEnter 0.45s var(--di-ease-out) both;
+  transition:
+    transform 0.3s var(--di-ease-out),
+    border-color 0.26s var(--di-ease-out),
+    box-shadow 0.3s var(--di-ease-out);
+}
 
-  gap: 15px;
-
-  margin-bottom: 20px;
-
-  padding: 20px;
-
-  background-color: white;
-
-  border-radius: 10px;
-
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+.form-section:hover {
+  transform: translateY(-3px);
+  border-color: rgba(247, 184, 1, 0.75);
+  box-shadow:
+    0 14px 30px rgba(24, 26, 31, 0.1),
+    0 3px 10px rgba(157, 2, 8, 0.08);
 }
 
 .form-group {
   display: flex;
-
   flex-direction: column;
-
   gap: 7px;
 }
 
 .form-group label {
-  font-size: 14px;
-
+  font-size: 13px;
   font-weight: 600;
-
-  color: #333;
+  color: var(--di-text-body);
 }
 
 .form-group input,
 .form-group select {
   width: 100%;
-
   height: 45px;
-
-  padding: 0 13px;
-
-  border: 1px solid #ddd;
-
-  border-radius: 7px;
-
-  background-color: white;
-
-  color: #333;
-
+  padding: 0 14px;
+  border: 1.5px solid var(--di-border-strong);
+  border-radius: var(--di-radius-control);
+  background-color: var(--di-surface);
   font-size: 14px;
-
+  color: var(--di-text);
   outline: none;
-
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 0.22s var(--di-ease-out),
+    box-shadow 0.22s var(--di-ease-out),
+    background-color 0.22s var(--di-ease-out);
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: rgba(214, 40, 40, 0.45);
+  background-color: #fffdf9;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #a80000;
-
-  box-shadow: 0 0 0 3px rgba(168, 0, 0, 0.08);
+  border-color: var(--di-red);
+  background-color: var(--di-surface);
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
 }
 
 /* =========================================================
-   FILTER KATEGORI
+3. FILTER KATEGORI MENU
    ========================================================= */
-
 .filter-kategori {
   display: flex;
-
   flex-wrap: wrap;
-
   gap: 10px;
-
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .filter-btn {
-  min-height: 40px;
-
+  min-height: 42px;
   padding: 0 18px;
-
-  border: 1px solid #ddd;
-
-  border-radius: 7px;
-
-  background-color: white;
-
-  color: #555;
-
-  font-size: 14px;
-
-  font-weight: 500;
-
+  border: 1px solid var(--di-border);
+  border-radius: var(--di-radius-control);
+  background: var(--di-surface-pop);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--di-text-body);
   cursor: pointer;
-
+  box-shadow: 0 4px 12px rgba(24, 26, 31, 0.06);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+    transform 0.22s var(--di-ease-out),
+    background 0.22s var(--di-ease-out),
+    background-color 0.22s var(--di-ease-out),
+    border-color 0.22s var(--di-ease-out),
+    color 0.22s var(--di-ease-out),
+    box-shadow 0.22s var(--di-ease-out);
 }
 
 .filter-btn:hover {
-  border-color: #a80000;
+  background: var(--di-gold);
+  border-color: var(--di-gold);
+  color: var(--di-text);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.24);
+}
 
-  color: #a80000;
+.filter-btn:active {
+  transform: translateY(0) scale(0.985);
+  transition: transform 0.1s var(--di-ease-in);
 }
 
 .filter-btn.active {
-  background-color: #a80000;
+  background: var(--di-btn-grad);
+  border-color: transparent;
+  border-bottom: 3px solid var(--di-gold);
+  color: #ffffff;
+  box-shadow: var(--di-shadow-btn);
+}
 
-  border-color: #a80000;
-
-  color: white;
+.filter-btn.active:hover {
+  color: var(--di-text);
+  background: var(--di-gold);
+  border-bottom-color: rgba(24, 26, 31, 0.25);
+  box-shadow: var(--di-shadow-btn-hover);
 }
 
 /* =========================================================
-   MENU GRID
+4. KATALOG MENU (GRID & ITEM)
    ========================================================= */
-
 .menu-grid {
   display: grid;
-
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
 }
 
-/* =========================================================
-   MENU ITEM
-   ========================================================= */
-
 .menu-item {
-  padding: 15px;
-
-  background-color: white;
-
-  border-radius: 10px;
-
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  color: var(--di-text);
+  background: var(--di-surface-pop);
+  border: 1px solid var(--di-border);
+  border-radius: var(--di-radius-card);
+  outline: 1.5px solid var(--di-border-pop);
+  outline-offset: -1.5px;
+  box-shadow: var(--di-shadow-card);
+  animation: diCardEnter 0.45s var(--di-ease-out) both;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.34s var(--di-ease-out),
+    background 0.28s var(--di-ease-out),
+    border-color 0.28s var(--di-ease-out),
+    outline-color 0.24s var(--di-ease-out),
+    color 0.24s var(--di-ease-out),
+    box-shadow 0.34s var(--di-ease-out);
+}
+
+.menu-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
 }
 
 .menu-item:hover {
-  transform: translateY(-2px);
-
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-6px);
+  border-color: var(--di-gold);
+  outline-color: transparent;
+  color: #ffffff;
+  background: var(--di-hero-grad);
+  box-shadow: var(--di-shadow-hover);
+  transition:
+    transform 0.26s var(--di-ease-out),
+    background 0.24s var(--di-ease-out),
+    border-color 0.24s var(--di-ease-out),
+    outline-color 0.2s var(--di-ease-out),
+    color 0.2s var(--di-ease-out),
+    box-shadow 0.28s var(--di-ease-out);
 }
 
-/* =========================================================
-   MENU IMAGE
-   ========================================================= */
+.menu-item:hover::after {
+  animation: diSheen 0.75s var(--di-ease-out) forwards;
+}
 
 .menu-image {
-  width: 100%;
-
-  height: 140px;
-
-  margin-bottom: 12px;
-
-  overflow: hidden;
-
-  border-radius: 8px;
-
-  background-color: #eee;
-
+  position: relative;
+  z-index: 1;
   display: flex;
-
   align-items: center;
-
   justify-content: center;
+  width: 100%;
+  height: 140px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: var(--di-radius-icon);
+  border: 1px solid var(--di-border);
+  background-color: #f3f4f6;
+  transition:
+    border-color 0.24s var(--di-ease-out),
+    box-shadow 0.24s var(--di-ease-out);
+}
+
+.menu-item:hover .menu-image {
+  border-color: var(--di-gold);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
 }
 
 .menu-image img {
   width: 100%;
-
   height: 100%;
-
   object-fit: cover;
+  transition: transform 0.36s var(--di-ease-spring);
 }
 
-/* =========================================================
-   MENU INFORMATION
-   ========================================================= */
+.menu-item:hover .menu-image img {
+  transform: scale(1.06);
+}
 
 .menu-item h4 {
-  margin: 0 0 5px;
-
+  position: relative;
+  z-index: 1;
+  margin: 0 0 6px;
   font-size: 16px;
-
   font-weight: 700;
+  color: var(--di-text);
+  transition:
+    transform 0.3s var(--di-ease-out),
+    color 0.22s var(--di-ease-out);
+}
 
-  color: #333;
+.menu-item:hover h4 {
+  transform: translateY(-1px);
+  color: #ffffff;
 }
 
 .menu-item p {
-  margin: 0 0 12px;
-
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
   font-size: 14px;
-
-  font-weight: 600;
-
-  color: #a80000;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--di-red);
+  transition: color 0.22s var(--di-ease-out);
 }
 
-/* =========================================================
-   QUANTITY CONTROLS
-   ========================================================= */
+.menu-item:hover p {
+  color: var(--di-gold);
+}
 
+/* Kontrol Kuantitas */
 .quantity-controls {
+  position: relative;
+  z-index: 1;
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   gap: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: #f8f9fa;
+  border: 1px solid var(--di-border);
+  transition:
+    background-color 0.22s var(--di-ease-out),
+    border-color 0.22s var(--di-ease-out);
+}
+
+.menu-item:hover .quantity-controls {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: var(--di-gold);
 }
 
 .quantity-controls button {
-  width: 34px;
-
-  height: 34px;
-
+  width: 36px;
+  height: 36px;
   border: none;
-
-  border-radius: 6px;
-
-  background-color: #a80000;
-
-  color: white;
-
+  border-bottom: 2px solid var(--di-gold);
+  border-radius: 10px;
+  background: var(--di-btn-grad);
   font-size: 18px;
-
   font-weight: 700;
-
   line-height: 1;
-
+  color: #ffffff;
   cursor: pointer;
-
+  box-shadow: 0 3px 8px rgba(157, 2, 8, 0.18);
   transition:
-    background-color 0.2s ease,
-    transform 0.1s ease;
+    transform 0.2s var(--di-ease-spring),
+    background 0.2s var(--di-ease-out),
+    color 0.2s var(--di-ease-out),
+    box-shadow 0.2s var(--di-ease-out);
 }
 
 .quantity-controls button:hover {
-  background-color: #850000;
+  background: var(--di-gold);
+  color: var(--di-text);
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 5px 12px rgba(247, 184, 1, 0.28);
 }
 
 .quantity-controls button:active {
   transform: scale(0.95);
+  transition: transform 0.1s var(--di-ease-in);
 }
 
 .quantity {
-  min-width: 35px;
-
+  min-width: 36px;
   text-align: center;
-
   font-size: 15px;
-
   font-weight: 700;
-
-  color: #333;
+  font-variant-numeric: tabular-nums;
+  color: var(--di-text);
 }
 
 /* =========================================================
-   ORDER SUMMARY
+5. PANEL RINGKASAN PESANAN (ORDER SUMMARY)
    ========================================================= */
-
 .order-summary {
   position: sticky;
-
-  top: 20px;
-
+  top: 96px;
   align-self: start;
-
-  min-height: calc(100vh - 100px);
-
-  padding: 22px;
-
-  background-color: white;
-
-  border-radius: 10px;
-
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-
+  min-height: calc(100vh - 130px);
+  padding: 24px;
   overflow: hidden;
+  background: var(--di-surface-pop);
+  border: 1px solid var(--di-border);
+  border-top: 6px solid var(--di-red);
+  border-radius: var(--di-radius-card);
+  outline: 1.5px solid var(--di-border-pop);
+  outline-offset: -1.5px;
+  box-shadow: var(--di-shadow-card);
+  animation: diCardEnter 0.48s var(--di-ease-out) both;
+  animation-delay: 0.08s;
+  transition:
+    transform 0.3s var(--di-ease-out),
+    border-color 0.26s var(--di-ease-out),
+    box-shadow 0.3s var(--di-ease-out);
 }
 
-/* =========================================================
-   ORDER SUMMARY TITLE
-   ========================================================= */
+.order-summary:hover {
+  transform: translateY(-3px);
+  border-color: rgba(247, 184, 1, 0.75);
+  box-shadow:
+    0 14px 32px rgba(24, 26, 31, 0.1),
+    0 4px 12px rgba(157, 2, 8, 0.08);
+}
 
 .order-summary > h2 {
-  margin: 0 0 20px;
-
-  padding-bottom: 15px;
-
-  border-bottom: 1px solid #eee;
-
-  color: #a80000;
-
-  font-size: 22px;
-
-  font-weight: 700;
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #f3f4f6;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--di-red-dark);
 }
 
-/* =========================================================
-   CUSTOMER BOX
-   ========================================================= */
-
+/* Info Pelanggan */
 .customer-box {
-  margin-bottom: 20px;
-
+  margin-bottom: 18px;
   padding: 15px;
+  background: var(--di-cream);
+  border: 1.5px solid rgba(247, 184, 1, 0.45);
+  border-radius: var(--di-radius-icon);
+  transition:
+    transform 0.22s var(--di-ease-out),
+    border-color 0.22s var(--di-ease-out),
+    box-shadow 0.22s var(--di-ease-out);
+}
 
-  background-color: #fafafa;
-
-  border-radius: 8px;
+.customer-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--di-gold);
+  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.16);
 }
 
 .customer-box h3 {
-  margin: 0 0 12px;
-
-  font-size: 16px;
-
+  margin: 0 0 10px;
+  font-size: 15px;
   font-weight: 700;
-
-  color: #333;
+  color: var(--di-red-dark);
 }
 
 .info {
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   gap: 15px;
-
-  padding: 7px 0;
-
-  font-size: 14px;
+  padding: 6px 0;
+  font-size: 13px;
 }
 
 .info span:first-child {
-  color: #777;
+  color: var(--di-text-secondary);
 }
 
 .info span:last-child {
   font-weight: 600;
-
-  color: #333;
-
+  color: var(--di-text);
   text-align: right;
-
   word-break: break-word;
 }
 
-/* =========================================================
-   ORDER LIST
-   ========================================================= */
-
+/* Daftar Item Pesanan */
 .order-list {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .order-list h3 {
   margin: 0 0 12px;
-
-  font-size: 16px;
-
+  font-size: 15px;
   font-weight: 700;
-
-  color: #333;
+  color: var(--di-text);
 }
 
 #order-items {
-  max-height: 300px;
-
+  max-height: 290px;
+  padding-right: 4px;
   overflow-y: auto;
 }
-
-/* =========================================================
-   ORDER ITEM
-   ========================================================= */
-
-.order-item {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: 10px;
-
-  padding: 10px 0;
-
-  border-bottom: 1px solid #eee;
-}
-
-.order-item:last-child {
-  border-bottom: none;
-}
-
-.order-item-info {
-  min-width: 0;
-
-  flex: 1;
-}
-
-.order-item-name {
-  margin-bottom: 3px;
-
-  font-size: 14px;
-
-  font-weight: 600;
-
-  color: #333;
-}
-
-.order-item-detail {
-  font-size: 12px;
-
-  color: #777;
-}
-
-.order-item-subtotal {
-  white-space: nowrap;
-
-  font-size: 14px;
-
-  font-weight: 600;
-
-  color: #a80000;
-}
-
-/* =========================================================
-   TOTAL BOX
-   ========================================================= */
-
-.total-box {
-  padding-top: 15px;
-
-  border-top: 1px solid #ddd;
-}
-
-.total-box .row {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  padding: 6px 0;
-
-  font-size: 14px;
-}
-
-.total-box .row span:first-child {
-  color: #666;
-}
-
-.total-box .row span:last-child {
-  font-weight: 600;
-
-  color: #333;
-}
-
-.total-box .row.total {
-  margin-top: 8px;
-
-  padding-top: 12px;
-
-  border-top: 1px solid #eee;
-
-  font-size: 18px;
-}
-
-.total-box .row.total span:first-child {
-  color: #333;
-
-  font-weight: 700;
-}
-
-.total-box .row.total span:last-child {
-  color: #a80000;
-
-  font-size: 20px;
-
-  font-weight: 700;
-}
-
-/* =========================================================
-   ACTION BUTTON
-   ========================================================= */
-
-.actions {
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 10px;
-
-  margin-top: 20px;
-}
-
-.btn-confirm,
-.btn-cancel {
-  height: 45px;
-
-  border-radius: 7px;
-
-  font-size: 14px;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.1s ease;
-}
-
-.btn-confirm {
-  border: 1px solid #a80000;
-
-  background-color: #a80000;
-
-  color: white;
-}
-
-.btn-confirm:hover {
-  background-color: #850000;
-
-  border-color: #850000;
-}
-
-.btn-cancel {
-  border: 1px solid #ddd;
-
-  background-color: white;
-
-  color: #555;
-}
-
-.btn-cancel:hover {
-  border-color: #a80000;
-
-  color: #a80000;
-}
-
-.btn-confirm:active,
-.btn-cancel:active {
-  transform: scale(0.98);
-}
-
-/* =========================================================
-   SCROLLBAR ORDER
-   ========================================================= */
 
 #order-items::-webkit-scrollbar {
   width: 5px;
@@ -617,22 +537,169 @@
 }
 
 #order-items::-webkit-scrollbar-thumb {
-  background-color: #ccc;
-
+  background-color: var(--di-red);
   border-radius: 10px;
 }
 
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  border-bottom: 1px solid #eeeeee;
+  transition:
+    background-color 0.18s var(--di-ease-out),
+    transform 0.18s var(--di-ease-out);
+}
+
+.order-item:hover {
+  background-color: rgba(247, 184, 1, 0.1);
+  transform: translateX(2px);
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-item-name {
+  margin-bottom: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--di-text);
+}
+
+.order-item-detail {
+  font-size: 12px;
+  color: var(--di-text-muted);
+}
+
+.order-item-subtotal {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--di-red-dark);
+}
+
+/* Total Pembayaran */
+.total-box {
+  padding-top: 14px;
+  border-top: 2px dashed #e5e7eb;
+}
+
+.total-box .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.total-box .row span:first-child {
+  color: var(--di-text-secondary);
+}
+
+.total-box .row span:last-child {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--di-text);
+}
+
+.total-box .row.total {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-top: none;
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  border-radius: 12px;
+  background: var(--di-cream);
+  font-size: 17px;
+}
+
+.total-box .row.total span:first-child {
+  font-weight: 700;
+  color: var(--di-text);
+}
+
+.total-box .row.total span:last-child {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--di-red-dark);
+}
+
+/* Tombol Aksi */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-confirm,
+.btn-cancel {
+  height: 46px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.22s var(--di-ease-out),
+    background 0.22s var(--di-ease-out),
+    background-color 0.22s var(--di-ease-out),
+    border-color 0.22s var(--di-ease-out),
+    color 0.22s var(--di-ease-out),
+    box-shadow 0.22s var(--di-ease-out);
+}
+
+.btn-confirm {
+  border: none;
+  border-bottom: 3px solid var(--di-gold);
+  background: var(--di-btn-grad);
+  color: #ffffff;
+  box-shadow: var(--di-shadow-btn);
+}
+
+.btn-confirm:hover {
+  background: var(--di-gold);
+  color: var(--di-text);
+  border-bottom-color: rgba(24, 26, 31, 0.25);
+  transform: translateY(-2px);
+  box-shadow: var(--di-shadow-btn-hover);
+}
+
+.btn-cancel {
+  border: 1.5px solid rgba(214, 40, 40, 0.35);
+  background: rgba(214, 40, 40, 0.05);
+  color: var(--di-red-dark);
+}
+
+.btn-cancel:hover {
+  border-color: var(--di-red-dark);
+  background: var(--di-hero-grad);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--di-shadow-btn);
+}
+
+.btn-confirm:active,
+.btn-cancel:active {
+  transform: translateY(0) scale(0.975);
+  transition: transform 0.1s var(--di-ease-in);
+}
+
 /* =========================================================
-   RESPONSIVE
+6. RESPONSIVE BREAKPOINTS & PREFERENSI GERAK
    ========================================================= */
-
-/* TABLET */
-
 @media (max-width: 1100px) {
   .pos-layout {
-    grid-template-columns: minmax(0, 1fr) 320px;
-
-    gap: 15px;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 16px;
   }
 
   .order-summary {
@@ -640,11 +707,9 @@
   }
 
   .menu-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
   }
 }
-
-/* TABLET KECIL */
 
 @media (max-width: 900px) {
   .pos-layout {
@@ -653,7 +718,6 @@
 
   .order-summary {
     position: static;
-
     min-height: auto;
   }
 
@@ -662,23 +726,20 @@
   }
 }
 
-/* HP */
-
 @media (max-width: 600px) {
   .form-section {
     grid-template-columns: 1fr;
-
-    padding: 15px;
+    padding: 16px;
   }
 
   .menu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
+    gap: 12px;
   }
 
   .menu-item {
-    padding: 10px;
+    padding: 12px;
+    border-radius: 16px;
   }
 
   .menu-image {
@@ -694,25 +755,22 @@
   }
 
   .filter-kategori {
-    gap: 7px;
+    gap: 8px;
   }
 
   .filter-btn {
-    padding: 0 12px;
-
+    padding: 0 13px;
     font-size: 13px;
   }
 
   .order-summary {
-    padding: 15px;
+    padding: 18px;
   }
 
   .actions {
     grid-template-columns: 1fr;
   }
 }
-
-/* HP SANGAT KECIL */
 
 @media (max-width: 380px) {
   .menu-grid {
@@ -721,5 +779,42 @@
 
   .menu-image {
     height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-section,
+  .form-group input,
+  .form-group select,
+  .filter-btn,
+  .menu-item,
+  .menu-item::after,
+  .menu-image,
+  .menu-image img,
+  .menu-item h4,
+  .menu-item p,
+  .quantity-controls,
+  .quantity-controls button,
+  .order-summary,
+  .customer-box,
+  .order-item,
+  .btn-confirm,
+  .btn-cancel {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .form-section:hover,
+  .filter-btn:hover,
+  .menu-item:hover,
+  .menu-item:hover h4,
+  .menu-image img:hover,
+  .quantity-controls button:hover,
+  .order-summary:hover,
+  .customer-box:hover,
+  .order-item:hover,
+  .btn-confirm:hover,
+  .btn-cancel:hover {
+    transform: none;
   }
 }

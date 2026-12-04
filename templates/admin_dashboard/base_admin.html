@@ -1,260 +1,434 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>
-        {% block title %}Admin D'Besto{% endblock %}
-    </title>
-
-    <!-- Bootstrap CSS -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-
-    <!-- Admin CSS -->
-    <link
-        rel="stylesheet"
-        href="{% static 'admin_dashboard/admin.css' %}"
-    >
-
-    <!-- Module CSS -->
-    <link rel="stylesheet" href="{% static 'reports/reports.css' %}">
-    <link rel="stylesheet" href="{% static 'menus/menu.css' %}">
-    <link rel="stylesheet" href="{% static 'orders/orders.css' %}">
-    <link rel="stylesheet" href="{% static 'payments/payments.css' %}">
-
-    {% block extra_css %}{% endblock %}
-</head>
-
-<body>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <!-- SIDEBAR HEADER -->
-        <div class="sidebar-header">
-            <h2>D'Besto</h2>
-            <p>Admin Panel</p>
-        </div>
-
-        <!-- SIDEBAR NAVIGATION -->
-        <nav class="sidebar-menu">
-
-            <!-- DASHBOARD -->
-            <a href="{% url 'dashboard_admin' %}">
-                <span>Dashboard</span>
-            </a>
-
-
-            <!-- DATA MASTER -->
-            <div class="sidebar-section">
-
-                <button
-                    class="sidebar-section-title"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#dataMaster"
-                    aria-expanded="false"
-                    aria-controls="dataMaster"
-                >
-                    <span>Data Master</span>
-                    <span class="dropdown-icon">▼</span>
-                </button>
-
-                <div class="collapse" id="dataMaster">
-                    <a href="{% url 'daftar_menu' %}">Data Menu</a>
-                    <a href="{% url 'daftar_kategori' %}">Data Kategori Menu</a>
-                    <a href="{% url 'daftar_meja' %}">Data Meja</a>
-                    <a href="{% url 'daftar_shift' %}">Data Shift</a>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Admin D'Besto{% endblock %}</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <!-- Bootstrap Icons (WAJIB agar bi-plus, bi-dash, bi-basket2 muncul) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+        <!-- Google Fonts & Tokens -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+              rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+        <!-- SweetAlert2 CSS -->
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+        <!-- Admin CSS -->
+        <link rel="stylesheet" href="{% static 'admin_dashboard/admin.css' %}">
+        <!-- Module CSS -->
+        <link rel="stylesheet" href="{% static 'reports/reports.css' %}">
+        <link rel="stylesheet" href="{% static 'menus/menu.css' %}">
+        <link rel="stylesheet" href="{% static 'orders/orders.css' %}">
+        <link rel="stylesheet" href="{% static 'payments/payments.css' %}">
+        {% block extra_css %}{% endblock %}
+    </head>
+    <body>
+        <!-- OVERLAY MOBILE DRAWER -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="adminSidebar">
+            <!-- SIDEBAR HEADER -->
+            <div class="sidebar-header">
+                <div class="brand-wrapper">
+                    <div class="brand-badge">D'B</div>
+                    <div class="brand-text">
+                        <h2>D'Besto</h2>
+                        <p>Admin Workspace</p>
+                    </div>
                 </div>
-
-            </div>
-
-
-            <!-- DATA KARYAWAN / USER -->
-            <div class="sidebar-section">
-
-                <button
-                    class="sidebar-section-title"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#dataPengguna"
-                    aria-expanded="false"
-                    aria-controls="dataPengguna"
-                >
-                    <span>Data Karyawan & User</span>
-                    <span class="dropdown-icon">▼</span>
+                <button type="button"
+                        class="sidebar-close-btn d-lg-none"
+                        id="sidebarCloseBtn"
+                        aria-label="Tutup Menu">
+                    <svg width="18"
+                         height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2.2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
                 </button>
-
-                <div class="collapse" id="dataPengguna">
-                   <a href="{% url 'daftar_karyawan' %}">Data Karyawan</a>
-                    <a href="{% url 'daftar_user' %}">Data User</a>
-                </div>
-
             </div>
-
-
-            <!-- TRANSAKSI -->
-            <div class="sidebar-section">
-
-                <button
-                    class="sidebar-section-title"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#transaksi"
-                    aria-expanded="false"
-                    aria-controls="transaksi"
-                >
-                    <span>Transaksi</span>
-                    <span class="dropdown-icon">▼</span>
-                </button>
-
-                <div class="collapse" id="transaksi">
-                    <a href="{% url 'admin_daftar_pesanan' %}">  Data Pesanan</a>
-                    <a href="{% url 'daftar_pembayaran' %}">Data Pembayaran</a>
-                </div>
-
-            </div>
-
-
-            <!-- INVENTORY -->
-            <div class="sidebar-section">
-
-                <button
-                    class="sidebar-section-title"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#inventory"
-                    aria-expanded="false"
-                    aria-controls="inventory"
-                >
-                    <span>Inventory</span>
-                    <span class="dropdown-icon">▼</span>
-                </button>
-
-                <div class="collapse" id="inventory">
-                    <a href="#">Data Barang</a>
-                    <a href="#">Data Barang Masuk</a>
-                    <a href="#">Data Barang Keluar</a>
-                </div>
-
-            </div>
-
-
-            <!-- LAPORAN -->
-            <div class="sidebar-section">
-
-                <button
-                    class="sidebar-section-title"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#laporan"
-                    aria-expanded="false"
-                    aria-controls="laporan"
-                >
-                    <span>Laporan</span>
-                    <span class="dropdown-icon">▼</span>
-                </button>
-
-                <div class="collapse" id="laporan">
-
-                    <a href="{% url 'laporan_pesanan' %}">
-                        Laporan Pesanan
-                    </a>
-
-                    <a href="{% url 'laporan_penjualan' %}">
-                        Laporan Penjualan
-                    </a>
-
-                    <a href="{% url 'laporan_pembayaran' %}">
-                        Laporan Pembayaran
-                    </a>
-
-                    <a href="{% url 'laporan_stok' %}">
-                        Laporan Stok Barang
-                    </a>
-
-                    <a href="{% url 'laporan_barang_masuk' %}">
-                        Laporan Barang Masuk
-                    </a>
-
-                    <a href="{% url 'laporan_barang_keluar' %}">
-                        Laporan Barang Keluar
-                    </a>
-
-                    <a href="{% url 'laporan_menu_terlaris' %}">
-                        Laporan Menu Terlaris
-                    </a>
-
-                    <a href="{% url 'laporan_pemasukan_pengeluaran' %}">
-                        Laporan Pemasukan dan Pengeluaran
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- LOGOUT -->
-            <div class="sidebar-section">
-
-                <a
-                    href="{% url 'logout' %}"
-                    class="logout-link"
-                    onclick="return confirm('Apakah Anda yakin ingin logout?');"
-                >
-                    <span>Logout</span>
-                    <span>↪</span>
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar-menu">
+                <span class="nav-group-label">Utama</span>
+                <!-- DASHBOARD -->
+                <a href="{% url 'dashboard_admin' %}"
+                   class="nav-item-link {% if request.resolver_match.url_name == 'dashboard_admin' %}active{% endif %}">
+                    <span class="nav-icon">
+                        <svg width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" />
+                        </svg>
+                    </span>
+                    <span>Dashboard</span>
                 </a>
-
+                <span class="nav-group-label">Manajemen Resto</span>
+                <!-- DATA MASTER -->
+                <div class="sidebar-section">
+                    <button class="sidebar-section-title"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#dataMaster"
+                            aria-expanded="false"
+                            aria-controls="dataMaster">
+                        <span class="nav-label-wrap">
+                            <span class="nav-icon">
+                                <svg width="18"
+                                     height="18"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                                    <path d="m2 17 10 5 10-5" />
+                                    <path d="m2 12 10 5 10-5" />
+                                </svg>
+                            </span>
+                            <span>Data Master</span>
+                        </span>
+                        <svg class="dropdown-icon"
+                             width="15"
+                             height="15"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="collapse" id="dataMaster">
+                        <div class="submenu-list">
+                            <a href="{% url 'daftar_menu' %}">Data Menu</a>
+                            <a href="{% url 'daftar_kategori' %}">Data Kategori Menu</a>
+                            <a href="{% url 'daftar_meja' %}">Data Meja</a>
+                            <a href="{% url 'daftar_shift' %}">Data Shift</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- DATA KARYAWAN / USER -->
+                <div class="sidebar-section">
+                    <button class="sidebar-section-title"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#dataPengguna"
+                            aria-expanded="false"
+                            aria-controls="dataPengguna">
+                        <span class="nav-label-wrap">
+                            <span class="nav-icon">
+                                <svg width="18"
+                                     height="18"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </span>
+                            <span>Karyawan & User</span>
+                        </span>
+                        <svg class="dropdown-icon"
+                             width="15"
+                             height="15"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="collapse" id="dataPengguna">
+                        <div class="submenu-list">
+                            <a href="{% url 'daftar_karyawan' %}">Data Karyawan</a>
+                            <a href="{% url 'daftar_user' %}">Data User</a>
+                        </div>
+                    </div>
+                </div>
+                <span class="nav-group-label">Operasional</span>
+                <!-- TRANSAKSI -->
+                <div class="sidebar-section">
+                    <button class="sidebar-section-title"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#transaksi"
+                            aria-expanded="false"
+                            aria-controls="transaksi">
+                        <span class="nav-label-wrap">
+                            <span class="nav-icon">
+                                <svg width="18"
+                                     height="18"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" />
+                                </svg>
+                            </span>
+                            <span>Transaksi</span>
+                        </span>
+                        <svg class="dropdown-icon"
+                             width="15"
+                             height="15"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="collapse" id="transaksi">
+                        <div class="submenu-list">
+                            <a href="{% url 'admin_daftar_pesanan' %}">Data Pesanan</a>
+                            <a href="{% url 'data_pembayaran_admin' %}">Data Pembayaran</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- INVENTORY -->
+                <div class="sidebar-section">
+                    <button class="sidebar-section-title"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#inventory"
+                            aria-expanded="{% if request.resolver_match.url_name == 'data_barang_admin' or request.resolver_match.url_name == 'data_barang_masuk_admin' or request.resolver_match.url_name == 'data_barang_keluar_admin' %}true{% else %}false{% endif %}"
+                            aria-controls="inventory">
+                        <span class="nav-label-wrap">
+                            <span class="nav-icon">
+                                <svg width="18"
+                                     height="18"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                                    <path d="m3.3 7 8.7 5 8.7-5" />
+                                    <path d="M12 22V12" />
+                                </svg>
+                            </span>
+                            <span>Inventory</span>
+                        </span>
+                        <svg class="dropdown-icon"
+                             width="15"
+                             height="15"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="collapse {% if request.resolver_match.url_name == 'data_barang_admin' or request.resolver_match.url_name == 'data_barang_masuk_admin' or request.resolver_match.url_name == 'data_barang_keluar_admin' %}show{% endif %}"
+                         id="inventory">
+                        <div class="submenu-list">
+                            <a href="{% url 'data_barang_admin' %}"
+                               class="{% if request.resolver_match.url_name == 'data_barang_admin' %}active{% endif %}">Data Barang</a>
+                            <a href="{% url 'data_barang_masuk_admin' %}"
+                               class="{% if request.resolver_match.url_name == 'data_barang_masuk_admin' %}active{% endif %}">Barang Masuk</a>
+                            <a href="{% url 'data_barang_keluar_admin' %}"
+                               class="{% if request.resolver_match.url_name == 'data_barang_keluar_admin' %}active{% endif %}">Barang Keluar</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- LAPORAN -->
+                <div class="sidebar-section">
+                    <button class="sidebar-section-title"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#laporan"
+                            aria-expanded="false"
+                            aria-controls="laporan">
+                        <span class="nav-label-wrap">
+                            <span class="nav-icon">
+                                <svg width="18"
+                                     height="18"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <line x1="18" x2="18" y1="20" y2="10" /><line x1="12" x2="12" y1="20" y2="4" /><line x1="6" x2="6" y1="20" y2="14" />
+                                </svg>
+                            </span>
+                            <span>Laporan</span>
+                        </span>
+                        <svg class="dropdown-icon"
+                             width="15"
+                             height="15"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="collapse" id="laporan">
+                        <div class="submenu-list">
+                            <a href="{% url 'laporan_pesanan' %}">Laporan Pesanan</a>
+                            <a href="{% url 'laporan_penjualan' %}">Laporan Penjualan</a>
+                            <a href="{% url 'laporan_pembayaran' %}">Laporan Pembayaran</a>
+                            <a href="{% url 'laporan_stok' %}">Laporan Stok Barang</a>
+                            <a href="{% url 'laporan_barang_masuk' %}">Laporan Barang Masuk</a>
+                            <a href="{% url 'laporan_barang_keluar' %}">Laporan Barang Keluar</a>
+                            <a href="{% url 'laporan_menu_terlaris' %}">Laporan Menu Terlaris</a>
+                            <a href="{% url 'laporan_pemasukan_pengeluaran' %}">Pemasukan & Pengeluaran</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <!-- SIDEBAR FOOTER / LOGOUT -->
+            <div class="sidebar-footer">
+                <a href="{% url 'logout' %}"
+                   class="logout-link"
+                   onclick="event.preventDefault(); Swal.fire({title:'Konfirmasi Logout',text:'Apakah Anda yakin ingin keluar dari sesi Admin?',icon:'question',showCancelButton:true,confirmButtonColor:'#d62828',confirmButtonText:'Ya, Keluar',cancelButtonText:'Batal'}).then((result)=>{if(result.isConfirmed){window.location = this.href;}});">
+                    <span class="nav-label-wrap">
+                        <svg width="18"
+                             height="18"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" />
+                        </svg>
+                        <span>Keluar Sesi</span>
+                    </span>
+                </a>
             </div>
+        </aside>
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button"
+                            class="mobile-menu-btn d-lg-none"
+                            id="sidebarOpenBtn"
+                            aria-label="Buka Menu">
+                        <svg width="20"
+                             height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" />
+                        </svg>
+                    </button>
+                    <div class="topbar-title-group">
+                        <span class="topbar-breadcrumb">Admin Panel</span>
+                        <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="user-pill">
+                        <div class="user-avatar">{{ request.user.username|slice:":1"|upper }}</div>
+                        <div class="user-meta">
+                            <span class="user-name">{{ request.user.username }}</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- CONTENT -->
+            <section class="content">
+                {% block content %}{% endblock %}
+            </section>
+            {% if messages %}
+                <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                {% for message in messages %}
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: '{{ message.tags | default:"info" }}',
+                    title: '{{ message|escapejs }}',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true
+                });
+                {% endfor %}
+            });
+                </script>
+            {% endif %}
+        </main>
+        <!-- BOOTSTRAP JAVASCRIPT -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- SweetAlert2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const sidebar = document.getElementById('adminSidebar');
+                const backdrop = document.getElementById('sidebarBackdrop');
+                const openBtn = document.getElementById('sidebarOpenBtn');
+                const closeBtn = document.getElementById('sidebarCloseBtn');
 
-        </nav>
+                function toggleSidebar(open) {
+                    sidebar.classList.toggle('is-open', open);
+                    backdrop.classList.toggle('is-open', open);
+                    document.body.style.overflow = open ? 'hidden' : '';
+                }
 
-    </aside>
+                if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+                if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+                if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
 
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- TOPBAR -->
-        <header class="topbar">
-
-            <div>
-                <h1>
-                    {% block page_title %}
-                        Dashboard
-                    {% endblock %}
-                </h1>
-            </div>
-
-            <div class="user-info">
-                <span>{{ request.user.username }}</span>
-            </div>
-
-        </header>
-
-
-        <!-- CONTENT -->
-        <section class="content">
-
-            {% block content %}
-            {% endblock %}
-
-        </section>
-
-    </main>
-
-
-    <!-- BOOTSTRAP JAVASCRIPT -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-    {% block extra_js %}{% endblock %}
-
-</body>
+                /* Auto-buka accordion jika ada submenu .active di dalamnya */
+                const currentPath = window.location.pathname;
+                document.querySelectorAll('.submenu-list a').forEach((link) => {
+                    if (link.getAttribute('href') === currentPath) {
+                        link.classList.add('active');
+                    }
+                    if (link.classList.contains('active')) {
+                        const collapseEl = link.closest('.collapse');
+                        if (collapseEl) {
+                            collapseEl.classList.add('show');
+                            const trigger = document.querySelector(`[data-bs-target="#${collapseEl.id}"]`);
+                            if (trigger) trigger.setAttribute('aria-expanded', 'true');
+                        }
+                    }
+                });
+            });
+        </script>
+        {% block extra_js %}{% endblock %}
+    </body>
 </html>

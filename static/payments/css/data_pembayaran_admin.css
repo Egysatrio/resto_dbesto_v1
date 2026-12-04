@@ -1,0 +1,575 @@
+/* =========================================================
+   HALAMAN DATA PEMBAYARAN ADMIN (LAPTOP, TABLET & ANDROID)
+   File: static/payments/css/data_pembayaran_admin.css
+   ========================================================= */
+
+.payment-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+   1. HEADER HALAMAN
+   ========================================================= */
+.payment-page .payment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-left: 5px solid var(--primary, #d62828);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.payment-page .payment-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  letter-spacing: -0.3px;
+}
+
+.payment-page .payment-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.payment-page .payment-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-page .payment-role-badge i {
+  color: var(--primary, #d62828);
+}
+
+/* =========================================================
+   2. KARTU RINGKASAN AGREGASI (3 KPI CARDS)
+   ========================================================= */
+.payment-page .payment-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.payment-page .payment-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.payment-page .payment-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.payment-page .summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.payment-page .payment-summary-card.berhasil .summary-icon {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.payment-page .payment-summary-card.tunai .summary-icon {
+  background: rgba(247, 184, 1, 0.22);
+  color: #b45309;
+}
+
+.payment-page .payment-summary-card.non-tunai .summary-icon {
+  background: rgba(214, 40, 40, 0.11);
+  color: var(--primary, #d62828);
+}
+
+.payment-page .payment-summary-card span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #4b5563);
+}
+
+.payment-page .payment-summary-card h3 {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+/* =========================================================
+   3. PANEL & FORM FILTER PEMBAYARAN
+   ========================================================= */
+.payment-page .payment-panel {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.payment-page .payment-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  background: var(--bg-subtle, #f8f9fb);
+}
+
+.payment-page .payment-panel-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.payment-page .payment-panel-header h3 i {
+  color: var(--primary, #d62828);
+}
+
+.payment-page .payment-panel-header p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.payment-page .payment-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-page .payment-panel-body {
+  padding: 20px 24px;
+}
+
+.payment-page .payment-filter {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.payment-page .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.payment-page .filter-group label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main, #181a1f);
+}
+
+.payment-page .filter-group input[type="date"],
+.payment-page .filter-group input[type="text"],
+.payment-page .filter-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(24, 26, 31, 0.14);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-main, #181a1f);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.18s ease;
+}
+
+.payment-page .filter-group input[type="date"]:focus,
+.payment-page .filter-group input[type="text"]:focus,
+.payment-page .filter-group select:focus {
+  border-color: var(--primary, #d62828);
+  box-shadow: 0 0 0 3.5px rgba(214, 40, 40, 0.12);
+  outline: none;
+}
+
+.payment-page .filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.payment-page .btn-filter-payment,
+.payment-page .btn-reset-payment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.payment-page .btn-filter-payment {
+  border: none;
+  border-bottom: 3px solid var(--secondary, #f7b801);
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.22);
+}
+
+.payment-page .btn-filter-payment:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.payment-page .btn-reset-payment {
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.14);
+  color: var(--text-secondary, #4b5563) !important;
+}
+
+.payment-page .btn-reset-payment:hover {
+  background: rgba(24, 26, 31, 0.06);
+  color: var(--text-main, #181a1f) !important;
+}
+
+/* =========================================================
+   4. TABEL DATA PEMBAYARAN (7 KOLOM)
+   ========================================================= */
+.payment-page .payment-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.payment-page .payment-table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+}
+
+.payment-page .payment-table thead {
+  background: linear-gradient(
+    90deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f7b801);
+}
+
+.payment-page .payment-table thead th {
+  padding: 14px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.payment-page .payment-table thead th:nth-child(5) {
+  text-align: right;
+}
+
+.payment-page .payment-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  transition: background 0.18s ease;
+}
+
+.payment-page .payment-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.payment-page .payment-table tbody tr:hover {
+  background: rgba(247, 184, 1, 0.07);
+}
+
+.payment-page .payment-table tbody td {
+  padding: 13px 15px;
+  font-size: 13.5px;
+  color: var(--text-main, #181a1f);
+  vertical-align: middle;
+}
+
+.payment-page .payment-table tbody td:nth-child(5) {
+  text-align: right;
+}
+
+/* Pill Kode, Nominal, Waktu & Referensi */
+.payment-page .kode-bayar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.12);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.payment-page .kode-bayar-pill i {
+  color: var(--primary, #d62828);
+}
+
+.payment-page .nominal-bayar {
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.payment-page .waktu-bayar,
+.payment-page .ref-midtrans {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary, #4b5563);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.payment-page .waktu-bayar i {
+  color: #b45309;
+}
+
+.payment-page .ref-midtrans i {
+  color: var(--primary, #d62828);
+}
+
+/* =========================================================
+   5. BADGE METODE & STATUS PEMBAYARAN
+   ========================================================= */
+.payment-page .metode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-page .metode-badge.tunai {
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+}
+
+.payment-page .metode-badge.qris {
+  background: rgba(214, 40, 40, 0.1);
+  border: 1px solid rgba(214, 40, 40, 0.24);
+  color: var(--primary-dark, #9d0208);
+}
+
+.payment-page .metode-badge.snap {
+  background: rgba(232, 111, 28, 0.14);
+  border: 1px solid rgba(232, 111, 28, 0.35);
+  color: #c2410c;
+}
+
+.payment-page .metode-badge.netral {
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.12);
+  color: var(--text-secondary, #4b5563);
+}
+
+.payment-page .status-bayar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.payment-page .status-bayar::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.payment-page .status-bayar.berhasil {
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  color: #15803d;
+}
+
+.payment-page .status-bayar.berhasil::before {
+  background: #16a34a;
+}
+
+.payment-page .status-bayar.menunggu {
+  background: rgba(247, 184, 1, 0.2);
+  border: 1px solid rgba(247, 184, 1, 0.5);
+  color: #92400e;
+}
+
+.payment-page .status-bayar.menunggu::before {
+  background: #f59e0b;
+}
+
+.payment-page .status-bayar.gagal {
+  background: rgba(214, 40, 40, 0.1);
+  border: 1px solid rgba(214, 40, 40, 0.25);
+  color: var(--primary-dark, #9d0208);
+}
+
+.payment-page .status-bayar.gagal::before {
+  background: var(--primary, #d62828);
+}
+
+.payment-page .status-bayar.netral {
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.12);
+  color: var(--text-secondary, #4b5563);
+}
+
+.payment-page .status-bayar.netral::before {
+  background: #8a94a6;
+}
+
+/* =========================================================
+   6. EMPTY STATE
+   ========================================================= */
+.payment-page .payment-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 42px 20px;
+  background: var(--bg-subtle, #f8f9fb);
+  border-radius: 12px;
+}
+
+.payment-page .payment-empty .empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(214, 40, 40, 0.1);
+  color: var(--primary, #d62828);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.payment-page .payment-empty h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.payment-page .payment-empty p {
+  margin: 6px 0 0;
+  max-width: 390px;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+/* =========================================================
+   7. RESPONSIVE TABLET & ANDROID (<= 1200px & <= 768px)
+   ========================================================= */
+@media (max-width: 1200px) {
+  .payment-page .payment-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-page .payment-filter {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .payment-page .filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .payment-page .payment-header {
+    padding: 18px;
+  }
+
+  .payment-page .payment-panel-header,
+  .payment-page .payment-panel-body,
+  .payment-page .payment-table-wrapper {
+    padding: 16px;
+  }
+
+  .payment-page .payment-filter {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-page .filter-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .payment-page .btn-filter-payment,
+  .payment-page .btn-reset-payment {
+    flex: 1;
+  }
+}

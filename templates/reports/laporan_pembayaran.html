@@ -1,72 +1,229 @@
 {% extends "admin_dashboard/base_admin.html" %}
-
-{% block title %}
-Laporan Pembayaran - D'Besto
+{% load static humanize %}
+{% block title %}Laporan Pembayaran - D'Besto{% endblock %}
+{% block page_title %}Laporan Pembayaran{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'reports/css/laporan_pembayaran.css' %}">
 {% endblock %}
-
-{% block page_title %}
-Laporan Pembayaran
-{% endblock %}
-
 {% block content %}
-
-<div class="header">
-    <h1>Laporan Pembayaran</h1>
-    <p>Daftar seluruh pembayaran Resto D'Besto</p>
-</div>
-
-<div class="dashboard-card">
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Pesanan</th>
-                    <th>Metode</th>
-                    <th>Jumlah Bayar</th>
-                    <th>Status</th>
-                    <th>Referensi</th>
-                    <th>Waktu</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for data in pembayaran %}
-
-                <tr>
-                    <td>{{ data.pesanan.kode_pesanan }}</td>
-                    <td>{{ data.get_metode_pembayaran_display }}</td>
-                    <td>Rp {{ data.jumlah_bayar }}</td>
-                    <td>{{ data.get_status_pembayaran_display }}</td>
-                    <td>{{ data.referensi_transaksi|default:"-" }}</td>
-                    <td>
-                        {% if data.waktu_pembayaran %}
-                            {{ data.waktu_pembayaran|date:"d-m-Y H:i" }}
-                        {% else %}
-                            -
-                        {% endif %}
-                    </td>
-                </tr>
-
-                {% empty %}
-
-                <tr>
-                    <td colspan="6" class="empty">
-                        Belum ada data pembayaran.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
+    <div class="payments-page">
+        <!-- HEADER -->
+        <div class="payments-header">
+            <div>
+                <h1>Laporan Pembayaran</h1>
+                <p>Daftar dan rekapitulasi pembayaran transaksi Resto D'Besto dengan filter dan export.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="?{{ request.GET.urlencode }}&export=pdf"
+                   class="btn btn-danger btn-sm">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> Export PDF
+                </a>
+                <a href="?{{ request.GET.urlencode }}&export=excel"
+                   class="btn btn-success btn-sm">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Export Excel
+                </a>
+            </div>
+        </div>
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="payments-panel mb-4">
+            <div class="payments-panel-header">
+                <h3>
+                    <i class="bi bi-funnel-fill"></i>
+                    Filter dan Pencarian Laporan Pembayaran
+                </h3>
+            </div>
+            <div class="payments-panel-body">
+                <form method="get"
+                      id="filterPembayaranForm"
+                      class="payments-filter payments-filter-extended">
+                    <div class="filter-group">
+                        <label for="cari">Kode / Pelanggan / Ref</label>
+                        <input type="text"
+                               name="cari"
+                               id="cari"
+                               placeholder="Kode pesanan, nama, atau ref..."
+                               value="{{ pencarian }}">
+                    </div>
+                    <div class="filter-group">
+                        <label for="tanggal">Tanggal (Harian)</label>
+                        <input type="date"
+                               name="tanggal"
+                               id="tanggal"
+                               value="{{ tanggal_filter }}"
+                               max="2099-12-31">
+                    </div>
+                    <div class="filter-group">
+                        <label for="metode">Metode Pembayaran</label>
+                        <select name="metode" id="metode">
+                            <option value="">Semua Metode</option>
+                            {% for kode, label in metode_choices %}
+                                <option value="{{ kode }}"
+                                        {% if metode_filter == kode %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="status">Status Pembayaran</label>
+                        <select name="status" id="status">
+                            <option value="">Semua Status</option>
+                            {% for kode, label in status_choices %}
+                                <option value="{{ kode }}"
+                                        {% if status_filter == kode %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter-payments">
+                            <i class="bi bi-search"></i>
+                            Cari
+                        </button>
+                        <a href="{% url 'laporan_pembayaran' %}" class="btn-reset-payments">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- GRAFIK STATISTIK MODERN (STATUS & METODE) -->
+        <div class="payments-panel mb-4">
+            <div class="payments-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-bar-chart-fill"></i>
+                        Grafik Statistik Pembayaran
+                    </h3>
+                    <p>Distribusi jumlah transaksi berdasarkan status dan metode pembayaran sesuai filter aktif.</p>
+                </div>
+                <div class="chart-summary-pills">
+                    <span class="payments-count-pill">
+                        <i class="bi bi-credit-card-2-front-fill"></i>
+                        Total: {{ total_pembayaran_filtered|intcomma }} Transaksi
+                    </span>
+                    <span class="payments-count-pill nominal-pill">
+                        <i class="bi bi-cash-stack"></i>
+                        Berhasil: Rp {{ total_nominal_berhasil|floatformat:0|intcomma }}
+                    </span>
+                </div>
+            </div>
+            <div class="payments-panel-body">
+                <div class="charts-grid-two">
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Berdasarkan Status Pembayaran</h4>
+                            <span>Menunggu, Berhasil, Gagal, Dibatalkan</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="pembayaranStatusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Berdasarkan Metode Pembayaran</h4>
+                            <span>Tunai, QRIS, E-Wallet, Transfer &amp; Snap</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="pembayaranMetodeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- TABEL REKAPITULASI PEMBAYARAN -->
+        <div class="payments-panel">
+            <div class="payments-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-file-text-fill"></i>
+                        Rekapitulasi Pembayaran
+                    </h3>
+                    <p>Data pembayaran sesuai filter yang aktif.</p>
+                </div>
+                <span class="payments-count-pill">{{ pembayaran|length }} data</span>
+            </div>
+            <div class="payments-table-wrapper">
+                <table class="payments-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Pesanan</th>
+                            <th>Pelanggan</th>
+                            <th>Metode</th>
+                            <th>Jumlah Bayar</th>
+                            <th>Status</th>
+                            <th>Referensi</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in pembayaran %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <span class="kode-pesanan-pill">
+                                        <i class="bi bi-hash"></i>{{ data.pesanan.kode_pesanan }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong>{{ data.pesanan.nama_pelanggan }}</strong>
+                                </td>
+                                <td>
+                                    <span class="metode-badge">
+                                        <i class="bi bi-wallet2"></i>
+                                        {{ data.get_metode_pembayaran_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="harga-text">Rp {{ data.jumlah_bayar|floatformat:0|intcomma }}</span>
+                                </td>
+                                <td>
+                                    <span class="status-pembayaran status-{{ data.status_pembayaran|lower }}">{{ data.get_status_pembayaran_display }}</span>
+                                </td>
+                                <td>
+                                    {% if data.referensi_transaksi %}
+                                        <span class="ref-code">{{ data.referensi_transaksi }}</span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if data.waktu_pembayaran %}
+                                        <span class="waktu-text">
+                                            <i class="bi bi-clock"></i>
+                                            {{ data.waktu_pembayaran|date:"d-m-Y H:i" }} WITA
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="8">
+                                    <div class="payments-empty">
+                                        <div class="empty-icon">
+                                            <i class="bi bi-credit-card"></i>
+                                        </div>
+                                        <h4>Belum Ada Data Pembayaran</h4>
+                                        <p>Tidak ada data pembayaran yang cocok dengan filter yang dipilih.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-</div>
-
+{% endblock %}
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    {{ status_chart_labels|json_script:"pembayaran-status-labels" }}
+    {{ status_chart_data|json_script:"pembayaran-status-data" }}
+    {{ status_chart_colors|json_script:"pembayaran-status-colors" }}
+    {{ metode_chart_labels|json_script:"pembayaran-metode-labels" }}
+    {{ metode_chart_data|json_script:"pembayaran-metode-data" }}
+    {{ metode_chart_colors|json_script:"pembayaran-metode-colors" }}
+    <script src="{% static 'reports/js/laporan_pembayaran.js' %}"></script>
 {% endblock %}

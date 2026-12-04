@@ -1,1 +1,1 @@
-class NotificationSystem {
+class NotificationSystem {}

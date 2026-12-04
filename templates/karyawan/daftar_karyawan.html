@@ -1,14 +1,9 @@
-
 {% extends "admin_dashboard/base_admin.html" %}
 {% load static %}
 
-{% block title %}
-Data Karyawan - D'Besto
-{% endblock %}
+{% block title %}Data Karyawan - D'Besto{% endblock %}
 
-{% block page_title %}
-Data Karyawan
-{% endblock %}
+{% block page_title %}Data Karyawan{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'karyawan/css/karyawan.css' %}">
@@ -26,7 +21,8 @@ Data Karyawan
         </div>
 
         <a href="{% url 'tambah_karyawan' %}" class="btn-tambah-karyawan">
-            + Tambah Karyawan
+            <i class="bi bi-person-plus-fill"></i>
+            Tambah Karyawan
         </a>
     </div>
 
@@ -34,7 +30,8 @@ Data Karyawan
     {% if messages %}
         {% for message in messages %}
             <div class="karyawan-alert">
-                {{ message }}
+                <i class="bi bi-check-circle-fill"></i>
+                <span>{{ message }}</span>
             </div>
         {% endfor %}
     {% endif %}
@@ -42,24 +39,30 @@ Data Karyawan
     <!-- RINGKASAN -->
     <div class="karyawan-summary">
 
-        <div class="karyawan-summary-card">
-            <div class="summary-icon">👥</div>
+        <div class="karyawan-summary-card total">
+            <div class="summary-icon">
+                <i class="bi bi-people-fill"></i>
+            </div>
             <div>
                 <span>Total Karyawan</span>
                 <h3>{{ jumlah_karyawan }}</h3>
             </div>
         </div>
 
-        <div class="karyawan-summary-card">
-            <div class="summary-icon">🟢</div>
+        <div class="karyawan-summary-card aktif">
+            <div class="summary-icon">
+                <i class="bi bi-person-check-fill"></i>
+            </div>
             <div>
                 <span>Karyawan Aktif</span>
                 <h3>{{ jumlah_aktif }}</h3>
             </div>
         </div>
 
-        <div class="karyawan-summary-card">
-            <div class="summary-icon">⚪</div>
+        <div class="karyawan-summary-card nonaktif">
+            <div class="summary-icon">
+                <i class="bi bi-person-dash-fill"></i>
+            </div>
             <div>
                 <span>Karyawan Nonaktif</span>
                 <h3>{{ jumlah_nonaktif }}</h3>
@@ -72,7 +75,10 @@ Data Karyawan
     <div class="karyawan-panel">
 
         <div class="karyawan-panel-header">
-            <h3>Filter Data Karyawan</h3>
+            <h3>
+                <i class="bi bi-funnel-fill"></i>
+                Filter Data Karyawan
+            </h3>
         </div>
 
         <div class="karyawan-panel-body">
@@ -105,14 +111,10 @@ Data Karyawan
                     <label for="status">Status</label>
                     <select name="status" id="status">
                         <option value="">Semua Status</option>
-
-                        <option value="aktif"
-                            {% if status_filter == "aktif" %}selected{% endif %}>
+                        <option value="aktif" {% if status_filter == "aktif" %}selected{% endif %}>
                             Aktif
                         </option>
-
-                        <option value="nonaktif"
-                            {% if status_filter == "nonaktif" %}selected{% endif %}>
+                        <option value="nonaktif" {% if status_filter == "nonaktif" %}selected{% endif %}>
                             Nonaktif
                         </option>
                     </select>
@@ -120,10 +122,12 @@ Data Karyawan
 
                 <div class="filter-actions">
                     <button type="submit" class="btn-filter-karyawan">
+                        <i class="bi bi-search"></i>
                         Cari
                     </button>
 
                     <a href="{% url 'daftar_karyawan' %}" class="btn-reset-karyawan">
+                        <i class="bi bi-arrow-counterclockwise"></i>
                         Reset
                     </a>
                 </div>
@@ -137,7 +141,10 @@ Data Karyawan
     <div class="karyawan-panel">
 
         <div class="karyawan-panel-header">
-            <h3>Daftar Karyawan</h3>
+            <h3>
+                <i class="bi bi-card-list"></i>
+                Daftar Karyawan
+            </h3>
             <p>Informasi seluruh karyawan Resto D'Besto.</p>
         </div>
 
@@ -183,15 +190,23 @@ Data Karyawan
                             <strong>{{ item.nama }}</strong>
                         </td>
 
-                        <td>{{ item.jabatan }}</td>
+                        <td>
+                            <span class="jabatan-badge">{{ item.jabatan }}</span>
+                        </td>
 
                         <td>
-                            {{ item.nomor_telepon|default:"-" }}
+                            <span class="telepon-text">
+                                <i class="bi bi-telephone"></i>
+                                {{ item.nomor_telepon|default:"-" }}
+                            </span>
                         </td>
 
                         <td>
                             {% if item.user %}
-                                {{ item.user.username }}
+                                <span class="akun-badge">
+                                    <i class="bi bi-person-badge"></i>
+                                    {{ item.user.username }}
+                                </span>
                             {% else %}
                                 <span class="akun-kosong">Belum ada akun</span>
                             {% endif %}
@@ -199,13 +214,9 @@ Data Karyawan
 
                         <td>
                             {% if item.status_aktif %}
-                                <span class="status-karyawan aktif">
-                                    Aktif
-                                </span>
+                                <span class="status-karyawan aktif">Aktif</span>
                             {% else %}
-                                <span class="status-karyawan nonaktif">
-                                    Nonaktif
-                                </span>
+                                <span class="status-karyawan nonaktif">Nonaktif</span>
                             {% endif %}
                         </td>
 
@@ -216,6 +227,7 @@ Data Karyawan
                                     href="{% url 'detail_karyawan' item.id %}"
                                     class="btn-detail-karyawan"
                                 >
+                                    <i class="bi bi-eye"></i>
                                     Detail
                                 </a>
 
@@ -223,6 +235,7 @@ Data Karyawan
                                     href="{% url 'edit_karyawan' item.id %}"
                                     class="btn-edit-karyawan"
                                 >
+                                    <i class="bi bi-pencil-square"></i>
                                     Edit
                                 </a>
 
@@ -234,21 +247,16 @@ Data Karyawan
                                     {% csrf_token %}
 
                                     {% if item.status_aktif %}
-                                        <button
-                                            type="submit"
-                                            class="btn-nonaktif-karyawan"
-                                        >
+                                        <button type="submit" class="btn-nonaktif-karyawan">
+                                            <i class="bi bi-toggle-on"></i>
                                             Nonaktifkan
                                         </button>
                                     {% else %}
-                                        <button
-                                            type="submit"
-                                            class="btn-aktif-karyawan"
-                                        >
+                                        <button type="submit" class="btn-aktif-karyawan">
+                                            <i class="bi bi-toggle-off"></i>
                                             Aktifkan
                                         </button>
                                     {% endif %}
-
                                 </form>
 
                             </div>
@@ -260,7 +268,9 @@ Data Karyawan
                     <tr>
                         <td colspan="8">
                             <div class="karyawan-empty">
-                                <div class="empty-icon">👥</div>
+                                <div class="empty-icon">
+                                    <i class="bi bi-people"></i>
+                                </div>
                                 <h4>Data Karyawan Tidak Ditemukan</h4>
                                 <p>
                                     Belum ada data karyawan atau tidak ada
@@ -271,7 +281,8 @@ Data Karyawan
                                     href="{% url 'tambah_karyawan' %}"
                                     class="btn-tambah-karyawan"
                                 >
-                                    + Tambah Karyawan
+                                    <i class="bi bi-person-plus-fill"></i>
+                                    Tambah Karyawan
                                 </a>
                             </div>
                         </td>

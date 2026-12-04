@@ -1,0 +1,639 @@
+/* =========================================================
+   HALAMAN MONITORING PESANAN ADMIN (LAPTOP, TABLET & ANDROID)
+   File: static/orders/css/monitoring_pesanan.css
+   ========================================================= */
+
+.orders-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+   1. HEADER HALAMAN
+   ========================================================= */
+.orders-page .orders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-left: 5px solid var(--primary, #d62828);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.orders-page .orders-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  letter-spacing: -0.3px;
+}
+
+.orders-page .orders-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.orders-page .orders-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(214, 40, 40, 0.08);
+  border: 1px solid rgba(214, 40, 40, 0.22);
+  color: var(--primary, #d62828);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.orders-page .orders-live-badge i {
+  font-size: 14px;
+}
+
+/* =========================================================
+   2. KARTU RINGKASAN PESANAN (4 KPI CARDS)
+   ========================================================= */
+.orders-page .orders-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.orders-page .orders-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 20px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.orders-page .orders-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.orders-page .summary-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.orders-page .orders-summary-card.total .summary-icon {
+  background: rgba(24, 26, 31, 0.08);
+  color: #181a1f;
+}
+
+.orders-page .orders-summary-card.menunggu .summary-icon {
+  background: rgba(247, 184, 1, 0.22);
+  color: #b45309;
+}
+
+.orders-page .orders-summary-card.diproses .summary-icon {
+  background: rgba(214, 40, 40, 0.11);
+  color: var(--primary, #d62828);
+}
+
+.orders-page .orders-summary-card.selesai .summary-icon {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.orders-page .orders-summary-card span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #4b5563);
+}
+
+.orders-page .orders-summary-card h3 {
+  margin: 2px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   3. PANEL FILTER & PENCARIAN
+   ========================================================= */
+.orders-page .orders-panel {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.orders-page .orders-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  background: var(--bg-subtle, #f8f9fb);
+}
+
+.orders-page .orders-panel-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.orders-page .orders-panel-header h3 i {
+  color: var(--primary, #d62828);
+}
+
+.orders-page .orders-panel-header p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.orders-page .orders-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-page .orders-panel-body {
+  padding: 20px 24px;
+}
+
+.orders-page .orders-filter {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.8fr) minmax(180px, 1fr) auto;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.orders-page .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orders-page .filter-group label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main, #181a1f);
+}
+
+.orders-page .filter-group input[type="text"],
+.orders-page .filter-group select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(24, 26, 31, 0.14);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-main, #181a1f);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.orders-page .filter-group input[type="text"]:focus,
+.orders-page .filter-group select:focus {
+  border-color: var(--primary, #d62828);
+  box-shadow: 0 0 0 3.5px rgba(214, 40, 40, 0.12);
+  outline: none;
+}
+
+.orders-page .filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.orders-page .btn-filter-orders,
+.orders-page .btn-reset-orders {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.orders-page .btn-filter-orders {
+  border: none;
+  border-bottom: 3px solid var(--secondary, #f7b801);
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.22);
+}
+
+.orders-page .btn-filter-orders:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.orders-page .btn-reset-orders {
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.14);
+  color: var(--text-secondary, #4b5563) !important;
+}
+
+.orders-page .btn-reset-orders:hover {
+  background: rgba(24, 26, 31, 0.06);
+  color: var(--text-main, #181a1f) !important;
+}
+
+/* =========================================================
+   4. TABEL DATA PESANAN (9 KOLOM)
+   ========================================================= */
+.orders-page .orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.orders-page .orders-table {
+  width: 100%;
+  min-width: 1020px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+}
+
+.orders-page .orders-table thead {
+  background: linear-gradient(
+    90deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f7b801);
+}
+
+.orders-page .orders-table thead th {
+  padding: 14px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.orders-page .orders-table thead th:first-child {
+  width: 52px;
+  text-align: center;
+}
+
+.orders-page .orders-table thead th:nth-child(6) {
+  text-align: right;
+}
+
+.orders-page .orders-table thead th:last-child {
+  width: 110px;
+  text-align: center;
+}
+
+.orders-page .orders-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  transition: background 0.18s ease;
+}
+
+.orders-page .orders-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.orders-page .orders-table tbody tr:hover {
+  background: rgba(247, 184, 1, 0.07);
+}
+
+.orders-page .orders-table tbody td {
+  padding: 13px 15px;
+  font-size: 13.5px;
+  color: var(--text-main, #181a1f);
+  vertical-align: middle;
+}
+
+.orders-page .orders-table tbody td:first-child {
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-muted, #8a94a6);
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-page .orders-table tbody td:nth-child(6) {
+  text-align: right;
+}
+
+.orders-page .orders-table tbody td:last-child {
+  text-align: center;
+}
+
+/* Pill Kode Pesanan, Layanan, Meja & Harga */
+.orders-page .kode-pesanan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.12);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.orders-page .kode-pesanan-pill i {
+  color: var(--primary, #d62828);
+}
+
+.orders-page .layanan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.orders-page .layanan-badge.dine-in {
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+}
+
+.orders-page .layanan-badge.take-away {
+  background: rgba(24, 26, 31, 0.06);
+  border: 1px solid rgba(24, 26, 31, 0.14);
+  color: var(--text-main, #181a1f);
+}
+
+.orders-page .meja-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(247, 184, 1, 0.14);
+  border: 1px solid rgba(247, 184, 1, 0.38);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #181a1f;
+  white-space: nowrap;
+}
+
+.orders-page .meja-empty {
+  color: var(--text-muted, #8a94a6);
+  font-weight: 600;
+}
+
+.orders-page .harga-text {
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.orders-page .waktu-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary, #4b5563);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.orders-page .waktu-text i {
+  color: #b45309;
+}
+
+/* =========================================================
+   5. BADGE STATUS PESANAN & TOMBOL DETAIL
+   ========================================================= */
+.orders-page .status-pesanan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+}
+
+.orders-page .status-pesanan::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+/* Variasi Status Otomatis dari item.status_pesanan */
+.orders-page .status-pesanan.status-menunggu,
+.orders-page .status-pesanan.status-pending,
+.orders-page .status-pesanan.status-menunggu_konfirmasi {
+  background: rgba(247, 184, 1, 0.2);
+  border-color: rgba(247, 184, 1, 0.5);
+  color: #92400e;
+}
+
+.orders-page .status-pesanan.status-menunggu::before,
+.orders-page .status-pesanan.status-pending::before,
+.orders-page .status-pesanan.status-menunggu_konfirmasi::before {
+  background: #f59e0b;
+}
+
+.orders-page .status-pesanan.status-diproses,
+.orders-page .status-pesanan.status-dimasak,
+.orders-page .status-pesanan.status-sedang_diproses {
+  background: rgba(232, 111, 28, 0.14);
+  border-color: rgba(232, 111, 28, 0.35);
+  color: #c2410c;
+}
+
+.orders-page .status-pesanan.status-diproses::before,
+.orders-page .status-pesanan.status-dimasak::before,
+.orders-page .status-pesanan.status-sedang_diproses::before {
+  background: #ea580c;
+}
+
+.orders-page .status-pesanan.status-selesai,
+.orders-page .status-pesanan.status-siap {
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 163, 74, 0.28);
+  color: #15803d;
+}
+
+.orders-page .status-pesanan.status-selesai::before,
+.orders-page .status-pesanan.status-siap::before {
+  background: #16a34a;
+}
+
+.orders-page .status-pesanan.status-batal,
+.orders-page .status-pesanan.status-dibatalkan {
+  background: rgba(214, 40, 40, 0.1);
+  border-color: rgba(214, 40, 40, 0.25);
+  color: var(--primary-dark, #9d0208);
+}
+
+.orders-page .status-pesanan.status-batal::before,
+.orders-page .status-pesanan.status-dibatalkan::before {
+  background: var(--primary, #d62828);
+}
+
+/* Tombol Detail */
+.orders-page .btn-detail-orders {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: rgba(247, 184, 1, 0.2);
+  border: 1px solid rgba(247, 184, 1, 0.55);
+  color: #78350f !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.orders-page .btn-detail-orders:hover {
+  background: var(--secondary, #f7b801);
+  color: #181a1f !important;
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   6. EMPTY STATE
+   ========================================================= */
+.orders-page .orders-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 42px 20px;
+  background: var(--bg-subtle, #f8f9fb);
+  border-radius: 12px;
+}
+
+.orders-page .orders-empty .empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(214, 40, 40, 0.1);
+  color: var(--primary, #d62828);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.orders-page .orders-empty h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.orders-page .orders-empty p {
+  margin: 6px 0 0;
+  max-width: 390px;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+/* =========================================================
+   7. RESPONSIVE TABLET & ANDROID (<= 1024px & <= 768px)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .orders-page .orders-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .orders-page .orders-filter {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .orders-page .filter-actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .orders-page .orders-header {
+    padding: 18px;
+  }
+
+  .orders-page .orders-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-page .orders-panel-header,
+  .orders-page .orders-panel-body,
+  .orders-page .orders-table-wrapper {
+    padding: 16px;
+  }
+
+  .orders-page .orders-filter {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-page .btn-filter-orders,
+  .orders-page .btn-reset-orders {
+    flex: 1;
+  }
+}

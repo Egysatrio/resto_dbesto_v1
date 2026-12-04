@@ -1,345 +1,188 @@
-
-{% load static %}
-
+{% load static humanize %}
 <!DOCTYPE html>
 <html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Menu Take Away - D'Besto</title>
-
-    <!-- Bootstrap -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-
-    <!-- Bootstrap Icons -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    >
-
-    <!-- CSS Take Away -->
-    <link
-        rel="stylesheet"
-        href="{% static 'pelanggan/css/katalog_takeaway.css' %}"
-    >
-</head>
-
-<body
-    data-order-url="{% url 'buat_pesanan_takeaway_pelanggan' %}"
->
-
-<div class="customer-page">
-
-    <!-- HEADER -->
-    <header class="customer-header">
-
-        <div class="header-top">
-
-            <div class="brand">
-                <h2>D'BESTO</h2>
-                <small>Restaurant Atambua</small>
-            </div>
-
-            <div class="table-badge">
-                <i class="bi bi-bag"></i>
-                Take Away
-            </div>
-
-        </div>
-
-        <div class="welcome-section">
-            <h1>Mau makan apa hari ini?</h1>
-            <p>Pilih menu favoritmu dan pesan dengan mudah.</p>
-        </div>
-
-    </header>
-
-
-    <!-- KONTEN UTAMA -->
-    <main class="customer-content">
-
-        <!-- INFORMASI PELANGGAN -->
-        <section class="customer-form">
-
-            <label for="nama-pelanggan">
-                Nama Pemesan
-            </label>
-
-            <input
-                type="text"
-                id="nama-pelanggan"
-                placeholder="Masukkan nama kamu"
-                maxlength="100"
-                autocomplete="name"
-            >
-
-        </section>
-
-
-        <!-- FILTER KATEGORI -->
-        <section class="category-section">
-
-            <div class="section-heading">
-                <h3>Kategori Menu</h3>
-            </div>
-
-            <div class="category-list">
-
-                <button
-                    type="button"
-                    class="category-btn active"
-                    data-category="all"
-                >
-                    Semua
-                </button>
-
-                {% for item in kategori %}
-
-                    <button
-                        type="button"
-                        class="category-btn"
-                        data-category="{{ item.id }}"
-                    >
-                        {{ item.nama }}
-                    </button>
-
-                {% endfor %}
-
-            </div>
-
-        </section>
-
-
-        <!-- DAFTAR MENU -->
-        <section class="menu-section">
-
-            <div class="section-heading">
-                <h3>Daftar Menu</h3>
-                <span>Pilih menu favoritmu</span>
-            </div>
-
-            {% for kategori_item in kategori %}
-
-                <div
-                    class="menu-category"
-                    id="kategori-{{ kategori_item.id }}"
-                    data-category-group="{{ kategori_item.id }}"
-                >
-
-                    <h4 class="category-title">
-                        {{ kategori_item.nama }}
-                    </h4>
-
-                    <div class="menu-grid">
-
-                        {% for item in menu %}
-
-                            {% if item.kategori_id == kategori_item.id %}
-
-                                <article
-                                    class="menu-card"
-                                    data-menu-id="{{ item.id }}"
-                                    data-category="{{ kategori_item.id }}"
-                                >
-
-                                    <!-- FOTO MENU -->
-                                    <div class="menu-image">
-
-                                        {% if item.foto %}
-
-                                            <img
-                                                src="{{ item.foto.url }}"
-                                                alt="{{ item.nama }}"
-                                                loading="lazy"
-                                            >
-
-                                        {% else %}
-
-                                            <div class="no-image">
-                                                <i class="bi bi-egg-fried"></i>
-                                            </div>
-
-                                        {% endif %}
-
-                                    </div>
-
-
-                                    <!-- INFORMASI MENU -->
-                                    <div class="menu-info">
-
-                                        <h5>{{ item.nama }}</h5>
-
-                                        <p class="menu-description">
-                                            {{ item.deskripsi|default:"Menu pilihan D'Besto" }}
-                                        </p>
-
-                                        <div class="menu-price">
-                                            Rp {{ item.harga|floatformat:0 }}
-                                        </div>
-
-
-                                        <!-- JUMLAH MENU -->
-                                        <div class="quantity-control">
-
-                                            <button
-                                                type="button"
-                                                class="btn-quantity btn-minus"
-                                                data-action="minus"
-                                                aria-label="Kurangi {{ item.nama }}"
-                                            >
-                                                <i class="bi bi-dash"></i>
-                                            </button>
-
-                                            <span class="quantity-value">
-                                                0
-                                            </span>
-
-                                            <button
-                                                type="button"
-                                                class="btn-quantity btn-plus"
-                                                data-action="plus"
-                                                aria-label="Tambah {{ item.nama }}"
-                                            >
-                                                <i class="bi bi-plus"></i>
-                                            </button>
-
-                                        </div>
-
-                                    </div>
-
-                                </article>
-
-                            {% endif %}
-
-                        {% endfor %}
-
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Menu Take Away - D'Besto</title>
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+    <!-- Bootstrap Icons (WAJIB agar bi-plus, bi-dash, bi-basket2 muncul) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+        <!-- CSS Take Away -->
+        <link rel="stylesheet"
+              href="{% static 'pelanggan/css/katalog_takeaway.css' %}">
+        <!-- CSS Token Resto d'Besto -->
+        <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+    </head>
+    <body data-order-url="{% url 'buat_pesanan_takeaway_pelanggan' %}">
+        <div class="customer-page">
+            <!-- HEADER -->
+            <header class="customer-header">
+                <div class="header-top">
+                    <div class="brand">
+                        <h2>D'BESTO</h2>
+                        <small>Restaurant Atambua</small>
                     </div>
-
+                    <div class="table-badge">
+                        <i class="bi bi-bag"></i>
+                        Take Away
+                    </div>
                 </div>
-
-            {% empty %}
-
-                <div class="empty-menu">
-                    <i class="bi bi-emoji-frown"></i>
-                    <h4>Belum Ada Menu</h4>
-                    <p>Menu belum tersedia saat ini.</p>
+                <div class="welcome-section">
+                    <h1>Mau makan apa hari ini?</h1>
+                    <p>Pilih menu favoritmu dan pesan dengan mudah.</p>
                 </div>
-
-            {% endfor %}
-
-        </section>
-
-    </main>
-
-
-    <!-- KERANJANG BAGIAN BAWAH -->
-    <div class="cart-bottom">
-
-        <div class="cart-information">
-
-            <div class="cart-icon">
-                <i class="bi bi-basket2"></i>
-                <span id="cart-count">0</span>
+            </header>
+            <!-- KONTEN UTAMA -->
+            <main class="customer-content">
+                <!-- INFORMASI PELANGGAN -->
+                <section class="customer-form">
+                    <label for="nama-pelanggan">Nama Pemesan</label>
+                    <input type="text"
+                           id="nama-pelanggan"
+                           placeholder="Masukkan nama kamu"
+                           maxlength="100"
+                           autocomplete="name">
+                </section>
+                <!-- FILTER KATEGORI -->
+                <section class="category-section">
+                    <div class="section-heading">
+                        <h3>Kategori Menu</h3>
+                    </div>
+                    <div class="category-list">
+                        <button type="button" class="category-btn active" data-category="all">Semua</button>
+                        {% for item in kategori %}
+                            <button type="button" class="category-btn" data-category="{{ item.id }}">{{ item.nama }}</button>
+                        {% endfor %}
+                    </div>
+                </section>
+                <!-- DAFTAR MENU -->
+                <section class="menu-section">
+                    <div class="section-heading">
+                        <h3>Daftar Menu</h3>
+                        <span>Pilih menu favoritmu</span>
+                    </div>
+                    {% for kategori_item in kategori %}
+                        <div class="menu-category"
+                             id="kategori-{{ kategori_item.id }}"
+                             data-category-group="{{ kategori_item.id }}">
+                            <h4 class="category-title">{{ kategori_item.nama }}</h4>
+                            <div class="menu-grid">
+                                {% for item in menu %}
+                                    {% if item.kategori_id == kategori_item.id %}
+                                        <article class="menu-card"
+                                                 data-menu-id="{{ item.id }}"
+                                                 data-category="{{ kategori_item.id }}">
+                                            <!-- FOTO MENU -->
+                                            <div class="menu-image">
+                                                {% if item.foto %}
+                                                    <img src="{{ item.foto.url }}" alt="{{ item.nama }}" loading="lazy">
+                                                {% else %}
+                                                    <div class="no-image">
+                                                        <i class="bi bi-egg-fried"></i>
+                                                    </div>
+                                                {% endif %}
+                                            </div>
+                                            <!-- INFORMASI MENU -->
+                                            <div class="menu-info">
+                                                <h5>{{ item.nama }}</h5>
+                                                <p class="menu-description">{{ item.deskripsi|default:"Menu pilihan D'Besto" }}</p>
+                                                <div class="menu-price">Rp {{ item.harga|floatformat:0|intcomma }}</div>
+                                                <!-- JUMLAH MENU -->
+                                                <div class="quantity-control">
+                                                    <button type="button"
+                                                            class="btn-quantity btn-minus"
+                                                            data-action="minus"
+                                                            aria-label="Kurangi {{ item.nama }}">
+                                                        <i class="bi bi-dash"></i>
+                                                    </button>
+                                                    <span class="quantity-value">0</span>
+                                                    <button type="button"
+                                                            class="btn-quantity btn-plus"
+                                                            data-action="plus"
+                                                            aria-label="Tambah {{ item.nama }}">
+                                                        <i class="bi bi-plus"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="empty-menu">
+                            <i class="bi bi-emoji-frown"></i>
+                            <h4>Belum Ada Menu</h4>
+                            <p>Menu belum tersedia saat ini.</p>
+                        </div>
+                    {% endfor %}
+                </section>
+            </main>
+            <!-- KERANJANG BAGIAN BAWAH -->
+            <div class="cart-bottom">
+                <div class="cart-information">
+                    <div class="cart-icon">
+                        <i class="bi bi-basket2"></i>
+                        <span id="cart-count">0</span>
+                    </div>
+                    <div>
+                        <small>Total Pesanan</small>
+                        <h4 id="cart-total">Rp 0</h4>
+                    </div>
+                </div>
+                <button type="button" class="btn-view-cart" id="btn-view-cart">
+                    Lihat Keranjang
+                    <i class="bi bi-arrow-right"></i>
+                </button>
             </div>
-
-            <div>
-                <small>Total Pesanan</small>
-                <h4 id="cart-total">Rp 0</h4>
-            </div>
-
         </div>
-
-        <button
-            type="button"
-            class="btn-view-cart"
-            id="btn-view-cart"
-        >
-            Lihat Keranjang
-            <i class="bi bi-arrow-right"></i>
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- MODAL KERANJANG -->
-<div class="cart-overlay" id="cart-overlay">
-
-    <div class="cart-modal">
-
-        <!-- HEADER MODAL -->
-        <div class="cart-modal-header">
-
-            <div>
-                <h3>Keranjang Saya</h3>
-                <small>Periksa pesananmu sebelum dikirim.</small>
+        <!-- MODAL KERANJANG -->
+        <div class="cart-overlay" id="cart-overlay">
+            <div class="cart-modal">
+                <!-- HEADER MODAL -->
+                <div class="cart-modal-header">
+                    <div>
+                        <h3>Keranjang Saya</h3>
+                        <small>Periksa pesananmu sebelum dikirim.</small>
+                    </div>
+                    <button type="button"
+                            class="btn-close-cart"
+                            id="btn-close-cart"
+                            aria-label="Tutup keranjang">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <!-- DAFTAR ITEM KERANJANG -->
+                <div class="cart-modal-body" id="cart-items">
+                    <div class="cart-empty">
+                        <i class="bi bi-basket"></i>
+                        <p>Keranjang masih kosong.</p>
+                    </div>
+                </div>
+                <!-- FOOTER MODAL -->
+                <div class="cart-modal-footer">
+                    <div class="cart-total-row">
+                        <span>Total Pembayaran</span>
+                        <strong id="modal-cart-total">Rp 0</strong>
+                    </div>
+                    <button type="button" class="btn-submit-order" id="btn-submit-order" disabled>
+                        Kirim Pesanan
+                        <i class="bi bi-send"></i>
+                    </button>
+                </div>
             </div>
-
-            <button
-                type="button"
-                class="btn-close-cart"
-                id="btn-close-cart"
-                aria-label="Tutup keranjang"
-            >
-                <i class="bi bi-x-lg"></i>
-            </button>
-
         </div>
-
-
-        <!-- DAFTAR ITEM KERANJANG -->
-        <div class="cart-modal-body" id="cart-items">
-
-            <div class="cart-empty">
-                <i class="bi bi-basket"></i>
-                <p>Keranjang masih kosong.</p>
-            </div>
-
-        </div>
-
-
-        <!-- FOOTER MODAL -->
-        <div class="cart-modal-footer">
-
-            <div class="cart-total-row">
-                <span>Total Pembayaran</span>
-                <strong id="modal-cart-total">Rp 0</strong>
-            </div>
-
-            <button
-                type="button"
-                class="btn-submit-order"
-                id="btn-submit-order"
-                disabled
-            >
-                Kirim Pesanan
-                <i class="bi bi-send"></i>
-            </button>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- TOKEN CSRF DJANGO -->
-<form id="csrf-form" hidden>
-    {% csrf_token %}
-</form>
-
-
-<!-- JAVASCRIPT TAKE AWAY -->
-<script
-    src="{% static 'pelanggan/js/katalog_takeaway.js' %}"
-    defer
-></script>
-
-</body>
+        <!-- TOKEN CSRF DJANGO -->
+        <form id="csrf-form" hidden>
+            {% csrf_token %}
+        </form>
+        <!-- JAVASCRIPT TAKE AWAY -->
+        <script src="{% static 'pelanggan/js/katalog_takeaway.js' %}" defer></script>
+        <!-- SweetAlert2 -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </body>
 </html>

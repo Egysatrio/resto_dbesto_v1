@@ -1,5 +1,6 @@
 from pathlib import Path
-from decouple import config
+from typing import cast
+from decouple import Csv, config
 
 # ==========================================
 # BASE DIRECTORY
@@ -16,15 +17,41 @@ SECRET_KEY = config("DJANGO_SECRET_KEY")
 
 DEBUG = config("DEBUG", default=True, cast=bool)
 
-ALLOWED_HOSTS = [
-    "127.0.0.1",
-    "localhost",
-    "gangly-buggy-composer.ngrok-free.dev",
+SITE_BASE_URL = str(config("SITE_BASE_URL", default="")).rstrip("/")
+
+ALLOWED_HOSTS: list[str] = cast(
+    list[str],
+    config(
+        "ALLOWED_HOSTS",
+        default="127.0.0.1,localhost",
+        cast=Csv(),
+    ),
+)
+
+CSRF_TRUSTED_ORIGINS: list[str] = cast(
+    list[str],
+    config(
+        "CSRF_TRUSTED_ORIGINS",
+        default="",
+        cast=Csv(),
+    ),
+)
+
+# Dukungan domain publik (ngrok/tunnel/hosting) untuk pemesanan mandiri pelanggan
+NGROK_HOSTS: list[str] = [".ngrok-free.app", ".ngrok.io", ".ngrok-free.dev"]
+NGROK_CSRF_ORIGINS: list[str] = [
+    "https://*.ngrok-free.app",
+    "https://*.ngrok.io",
+    "https://*.ngrok-free.dev",
 ]
 
-CSRF_TRUSTED_ORIGINS = [
-    "https://gangly-buggy-composer.ngrok-free.dev",
-]
+if DEBUG:
+    for host in NGROK_HOSTS:
+        if host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(host)
+    for origin in NGROK_CSRF_ORIGINS:
+        if origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(origin)
 
 
 # ==========================================
@@ -34,6 +61,7 @@ CSRF_TRUSTED_ORIGINS = [
 MIDTRANS_SERVER_KEY = config("MIDTRANS_SERVER_KEY")
 MIDTRANS_SNAP_SERVER_KEY = config("MIDTRANS_SNAP_SERVER_KEY")
 MIDTRANS_CLIENT_KEY = config("MIDTRANS_CLIENT_KEY")
+MIDTRANS_SIGNATURE_KEY = config("MIDTRANS_SIGNATURE_KEY")
 MIDTRANS_IS_PRODUCTION = config(
     "MIDTRANS_IS_PRODUCTION",
     default=False,
@@ -53,6 +81,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.humanize",
     # Third-party Apps
     "django_extensions",
     # Resto D'Besto Apps
@@ -166,11 +195,17 @@ USE_TZ = True
 # STATIC FILES
 # ==========================================
 
-STATIC_URL = "static/"
+# ==========================================
+# STATIC FILES
+# ==========================================
+
+STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
 ]
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 
 # ==========================================

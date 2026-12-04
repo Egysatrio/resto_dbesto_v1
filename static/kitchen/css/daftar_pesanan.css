@@ -1,16 +1,40 @@
-/* =====================================================
-   KITCHEN - DAFTAR PESANAN MASUK
-===================================================== */
+/* =========================================================
+   KITCHEN - DAFTAR PESANAN MASUK (LAPTOP & TABLET)
+   File: static/dapur/css/pesanan_masuk.css
+   ========================================================= */
+
+:root {
+  --primary: #d62828;
+  --primary-dark: #9d0208;
+  --primary-soft: rgba(214, 40, 40, 0.1);
+  --secondary: #f7b801;
+  --secondary-soft: rgba(247, 184, 1, 0.16);
+  --orange-accent: #e86f1c;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8f9fa;
+  --text-main: #181a1f;
+  --text-muted: #6b7280;
+  --border-subtle: rgba(24, 26, 31, 0.08);
+  --radius-card: 18px;
+  --radius-control: 11px;
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.05);
+  --transition-smooth: all 0.2s ease;
+}
+
+.kitchen-orders-page,
+.kitchen-orders-page * {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
 
 .kitchen-orders-page {
   width: 100%;
   min-width: 0;
 }
 
-/* =====================================================
-   PAGE HEADER
-===================================================== */
-
+/* =========================================================
+   1. PAGE HEADER & COUNTER TOTAL PESANAN
+   ========================================================= */
 .orders-page-header {
   display: flex;
   justify-content: space-between;
@@ -20,224 +44,255 @@
 }
 
 .orders-page-header h3 {
-  color: #202936;
+  color: var(--text-main);
   font-size: 21px;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.orders-page-header h3::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--primary);
+  display: inline-block;
 }
 
 .orders-page-header p {
-  color: #7b8491;
+  color: var(--text-muted);
   font-size: 13px;
   margin: 0;
 }
 
 .orders-total {
-  min-width: 115px;
+  min-width: 120px;
   padding: 10px 18px;
-  background: #ffffff;
-  border: 1px solid #e8ebef;
-  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--secondary);
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
 }
 
 .orders-total span {
-  color: #7b8491;
-  font-size: 12px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
 }
 
 .orders-total strong {
-  color: #202936;
-  font-size: 23px;
-  font-weight: 700;
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
-/* =====================================================
-   ORDER GRID
-===================================================== */
-
+/* =========================================================
+   2. ORDER GRID (LAPTOP & TABLET)
+   ========================================================= */
 .orders-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
   align-items: start;
 }
 
-/* =====================================================
-   ORDER CARD
-===================================================== */
-
+/* =========================================================
+   3. KARTU PESANAN DAPUR
+   ========================================================= */
 .kitchen-order-card {
   min-width: 0;
-  background: #ffffff;
-  border: 1px solid #e8ebef;
-  border-radius: 12px;
-  padding: 17px;
-  box-shadow: 0 2px 8px rgba(32, 41, 54, 0.03);
-  transition:
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 5px solid var(--primary);
+  border-radius: var(--radius-card);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
 }
 
 .kitchen-order-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 5px 15px rgba(32, 41, 54, 0.07);
+  border-color: rgba(214, 40, 40, 0.35);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
 }
 
-/* =====================================================
-   CARD HEADER
-===================================================== */
-
+/* =========================================================
+   4. CARD HEADER
+   ========================================================= */
 .order-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   padding-bottom: 13px;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .order-code-label {
   display: block;
-  color: #89919c;
-  font-size: 11px;
-  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 3px;
 }
 
 .order-card-header h4 {
-  color: #202936;
-  font-size: 16px;
-  font-weight: 700;
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 800;
   margin: 0;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .order-status {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  padding: 6px 11px;
-  border-radius: 20px;
+  padding: 6px 12px;
+  border-radius: 999px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .order-status.waiting {
-  color: #b7791f;
-  background: #fff4df;
+  color: #92400e;
+  background: var(--secondary-soft);
 }
 
-/* =====================================================
-   CUSTOMER INFORMATION
-===================================================== */
+.order-status.processing {
+  color: #c2410c;
+  background: rgba(232, 111, 28, 0.14);
+}
 
+.order-status.done {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.12);
+}
+
+/* =========================================================
+   5. INFORMASI PELANGGAN
+   ========================================================= */
 .order-customer-info {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px 16px;
-  padding: 15px 0;
-  border-bottom: 1px solid #edf0f3;
+  gap: 12px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .order-info-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.order-info-item span {
-  color: #89919c;
-  font-size: 11px;
-}
-
-.order-info-item strong {
-  color: #303b49;
-  font-size: 13px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-/* =====================================================
-   MENU SUMMARY
-===================================================== */
-
-.order-menu-summary {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 13px 0;
-}
-
-.menu-summary-icon {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #eff6ff;
-  color: #2563eb;
-  border-radius: 8px;
-  font-size: 20px;
-}
-
-.order-menu-summary > div:nth-child(2) {
   display: flex;
   flex-direction: column;
   gap: 3px;
   min-width: 0;
 }
 
+.order-info-item span {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.order-info-item strong {
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   6. RINGKASAN MENU & TOMBOL DETAIL
+   ========================================================= */
+.order-menu-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.menu-summary-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--secondary-soft);
+  color: #92400e;
+  border-radius: 11px;
+  font-size: 19px;
+}
+
+.order-menu-summary > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .order-menu-summary > div:nth-child(2) span {
-  color: #89919c;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
 .order-menu-summary > div:nth-child(2) strong {
-  color: #303b49;
-  font-size: 12px;
-  font-weight: 600;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .btn-detail-order {
   margin-left: auto;
-  padding: 7px 11px;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  border-radius: 7px;
-  color: #2563eb;
-  font-size: 11px;
-  font-weight: 600;
+  min-height: 36px;
+  padding: 7px 13px;
+  background: var(--secondary-soft);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  border-radius: 10px;
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease;
+  touch-action: manipulation;
+  transition: var(--transition-smooth);
 }
 
 .btn-detail-order:hover {
-  background: #dbeafe;
+  background: var(--secondary);
+  color: #1f2937;
 }
 
-/* =====================================================
-   CARD FOOTER
-===================================================== */
-
+/* =========================================================
+   7. CARD FOOTER & TOMBOL PROSES PESANAN
+   ========================================================= */
 .order-card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding-top: 13px;
-  border-top: 1px solid #edf0f3;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .waiting-info {
-  color: #89919c;
-  font-size: 11px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
 }
 
 .order-card-footer form {
@@ -245,91 +300,100 @@
 }
 
 .btn-start-process {
-  padding: 9px 14px;
-  background: #2563eb;
+  min-height: 40px;
+  padding: 9px 16px;
+  background: var(--primary);
   color: #ffffff;
   border: none;
-  border-radius: 7px;
-  font-size: 12px;
+  border-radius: var(--radius-control);
+  font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease;
+  touch-action: manipulation;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.22);
+  transition: var(--transition-smooth);
 }
 
 .btn-start-process:hover {
-  background: #1d4ed8;
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-start-process:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-start-process:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-/* =====================================================
-   EMPTY STATE
-===================================================== */
-
+/* =========================================================
+   8. EMPTY STATE
+   ========================================================= */
 .empty-orders-state {
   grid-column: 1 / -1;
-  padding: 45px 20px;
-  background: #ffffff;
-  border: 1px dashed #d9dee5;
-  border-radius: 12px;
+  padding: 48px 20px;
+  background: var(--bg-surface);
+  border: 1.5px dashed rgba(214, 40, 40, 0.28);
+  border-radius: var(--radius-card);
   text-align: center;
 }
 
 .empty-orders-icon {
-  width: 55px;
-  height: 55px;
+  width: 58px;
+  height: 58px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto 13px;
-  background: #edf8f1;
-  color: #239653;
+  margin: 0 auto 14px;
+  background: var(--secondary-soft);
+  color: #92400e;
   border-radius: 50%;
-  font-size: 25px;
+  font-size: 26px;
 }
 
 .empty-orders-state h4 {
-  color: #303b49;
+  color: var(--text-main);
   font-size: 16px;
   font-weight: 700;
-  margin-bottom: 7px;
+  margin: 0 0 6px;
 }
 
 .empty-orders-state p {
-  color: #89919c;
-  font-size: 12px;
+  color: var(--text-muted);
+  font-size: 12.5px;
   margin: 0;
 }
 
-/* =====================================================
-   DETAIL MODAL
-===================================================== */
-
+/* =========================================================
+   9. MODAL DETAIL MENU PESANAN
+   ========================================================= */
 .order-detail-modal {
   border: none;
-  border-radius: 12px;
+  border-top: 5px solid var(--primary);
+  border-radius: var(--radius-card);
   overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
 
 .order-detail-modal .modal-header {
   padding: 18px 20px;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .order-detail-modal .modal-title {
-  color: #202936;
+  color: var(--primary);
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .order-detail-modal .modal-header small {
   display: block;
-  margin-top: 4px;
-  color: #89919c;
+  margin-top: 3px;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
@@ -340,38 +404,50 @@
 .modal-order-info {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #edf0f3;
+  gap: 14px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .modal-order-info div {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .modal-order-info span {
-  color: #89919c;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
 .modal-order-info strong {
-  color: #303b49;
+  color: var(--text-main);
   font-size: 13px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .modal-menu-section {
-  padding-top: 18px;
+  padding-top: 16px;
 }
 
 .modal-menu-section h6 {
-  color: #202936;
+  color: var(--text-main);
   font-size: 14px;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-menu-section h6::before {
+  content: "";
+  width: 4px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--secondary);
+  display: inline-block;
 }
 
 .modal-menu-item {
@@ -379,73 +455,83 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 11px 13px;
+  padding: 11px 14px;
   margin-bottom: 8px;
-  background: #f8f9fb;
-  border-radius: 7px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
 }
 
 .modal-menu-item span {
-  color: #424d5b;
+  color: var(--text-main);
   font-size: 13px;
+  font-weight: 500;
 }
 
 .modal-menu-item strong {
-  color: #202936;
+  color: var(--primary);
   font-size: 13px;
+  font-weight: 700;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .order-detail-modal .modal-footer {
   padding: 12px 20px;
-  border-top: 1px solid #edf0f3;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .btn-modal-close {
+  min-height: 38px;
   padding: 8px 18px;
-  color: #4b5563;
+  color: var(--text-main);
   background: #f3f4f6;
   border: none;
-  border-radius: 7px;
-  font-size: 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  transition: var(--transition-smooth);
 }
 
 .btn-modal-close:hover {
-  background: #e5e7eb;
+  background: var(--primary);
+  color: #ffffff;
 }
 
-/* =====================================================
-   LARGE SCREEN
-===================================================== */
-
+/* =========================================================
+   10. LARGE LAPTOP / MONITOR (>= 1400px)
+   ========================================================= */
 @media (min-width: 1400px) {
   .orders-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* =====================================================
-   TABLET
-===================================================== */
-
-@media (max-width: 991px) {
+/* =========================================================
+   11. TABLET LANDSCAPE & PORTRAIT (768px - 1024px)
+   ========================================================= */
+@media (max-width: 1024px) and (min-width: 680px) {
   .orders-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
+    gap: 14px;
   }
 
   .kitchen-order-card {
-    padding: 14px;
+    padding: 15px;
+  }
+
+  .btn-start-process {
+    padding: 9px 13px;
+    font-size: 12px;
   }
 }
 
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width: 576px) {
+/* =========================================================
+   12. TABLET PORTRAIT SEMPIT / MOBILE (<= 679px)
+   ========================================================= */
+@media (max-width: 679px) {
   .orders-page-header {
     align-items: flex-start;
   }
@@ -454,13 +540,9 @@
     font-size: 18px;
   }
 
-  .orders-page-header p {
-    font-size: 12px;
-  }
-
   .orders-total {
-    min-width: 85px;
-    padding: 9px 12px;
+    min-width: 90px;
+    padding: 8px 12px;
   }
 
   .orders-total strong {
@@ -469,7 +551,7 @@
 
   .orders-list {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
   .kitchen-order-card {
@@ -477,27 +559,15 @@
   }
 
   .order-card-header h4 {
-    font-size: 15px;
+    font-size: 15.5px;
   }
 
   .order-customer-info {
-    gap: 12px 10px;
-  }
-
-  .order-card-footer {
-    gap: 8px;
-  }
-
-  .waiting-info {
-    font-size: 10px;
+    gap: 10px 12px;
   }
 
   .btn-start-process {
-    padding: 9px 11px;
-    font-size: 11px;
-  }
-
-  .modal-order-info {
-    gap: 13px;
+    padding: 9px 12px;
+    font-size: 12px;
   }
 }

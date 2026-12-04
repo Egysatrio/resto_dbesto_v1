@@ -1,0 +1,353 @@
+/* ==========================================================================
+   RESTO D'BESTO — DESIGN TOKENS & INDUSTRIAL UI UTILITIES (60-30-10)
+   File: static/css/tokens.css
+   Standar: Ergonomi warna anti-eye strain, tabular-nums, & nol inline CSS
+   ========================================================================== */
+
+:root {
+  /* 1. 60% Dominant Neutral Surfaces (Anti-Eye Strain) */
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f3f5;
+  --border-subtle: rgba(24, 26, 31, 0.07);
+  --border-focus: rgba(217, 35, 46, 0.35);
+
+  /* 2. 30% Structural Dark & Typography (Dilarang #000000 murni) */
+  --bg-dark: #181a1f;
+  --bg-dark-elevated: #22252c;
+  --text-main: #1e2229;
+  --text-muted: #646d7a;
+  --text-on-dark: #f8f9fa;
+  --text-on-dark-muted: #9ba3b0;
+
+  /* 3. 10% Brand Accents (Resto d'Besto Official Palette) */
+  --dbesto-red: #d9232e;
+  --dbesto-red-hover: #b51a24;
+  --dbesto-red-soft: rgba(217, 35, 46, 0.1);
+
+  --dbesto-yellow: #f5b700;
+  --dbesto-yellow-hover: #dfa600;
+  --dbesto-yellow-soft: rgba(245, 183, 0, 0.15);
+  --dbesto-yellow-text: #8a6500;
+
+  --dbesto-orange: #e86f1c;
+  --dbesto-orange-hover: #cf5e11;
+  --dbesto-orange-soft: rgba(232, 111, 28, 0.12);
+
+  /* Semantic Status (Pastel Soft Tints) */
+  --status-success: #15803d;
+  --status-success-soft: rgba(21, 128, 61, 0.11);
+  --status-info: #0369a1;
+  --status-info-soft: rgba(3, 105, 161, 0.1);
+  --status-neutral: #475569;
+  --status-neutral-soft: rgba(71, 85, 105, 0.1);
+
+  /* Typography */
+  --font-sans:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-numeric: "Inter", "Plus Jakarta Sans", sans-serif;
+
+  /* Elevation & Shadows */
+  --shadow-card:
+    0 2px 8px rgba(24, 26, 31, 0.04), 0 1px 2px rgba(24, 26, 31, 0.02);
+  --shadow-elevated: 0 8px 24px rgba(24, 26, 31, 0.08);
+  --shadow-btn-red: 0 2px 6px rgba(217, 35, 46, 0.22);
+
+  /* Border Radius */
+  --radius-modal: 16px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --transition-smooth: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY & SURFACES
+   ========================================================================== */
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  color: var(--text-main);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.text-dbesto-muted {
+  color: var(--text-muted);
+}
+
+.text-dbesto-red {
+  color: var(--dbesto-red);
+}
+
+.bg-dbesto-canvas {
+  background-color: var(--bg-canvas);
+}
+
+.bg-dbesto-surface {
+  background-color: var(--bg-surface);
+}
+
+.bg-dbesto-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+/* Tabular Numbers untuk Harga, Stok, & Angka Tabel */
+.tabular-nums,
+.price-text,
+.stock-text,
+table td.num,
+table th.num {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-highlight {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--dbesto-red);
+}
+
+/* ==========================================================================
+   ELEVATED CARDS, MODALS & FORM CONTROLS
+   ========================================================================== */
+
+.card-dbesto {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+}
+
+.card-dbesto-lg,
+.modal-dbesto .modal-content {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-modal);
+  box-shadow: var(--shadow-elevated);
+}
+
+.card-dbesto-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(24, 26, 31, 0.14);
+}
+
+.form-control-dbesto,
+.form-select-dbesto {
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  padding: 0.55rem 0.85rem;
+  transition: var(--transition-smooth);
+}
+
+.form-control-dbesto:focus,
+.form-select-dbesto:focus {
+  border-color: var(--dbesto-red);
+  box-shadow: 0 0 0 3px var(--dbesto-red-soft);
+  outline: none;
+}
+
+/* ==========================================================================
+   BRAND BUTTONS (10% ACCENT & STRUCTURAL VARIANTS)
+   ========================================================================== */
+
+.btn-dbesto-primary,
+.btn-dbesto-red {
+  background-color: var(--dbesto-red);
+  border: 1px solid var(--dbesto-red);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius-control);
+  padding: 0.55rem 1.1rem;
+  box-shadow: var(--shadow-btn-red);
+  transition: var(--transition-smooth);
+}
+
+.btn-dbesto-primary:hover,
+.btn-dbesto-red:hover,
+.btn-dbesto-primary:focus,
+.btn-dbesto-red:focus {
+  background-color: var(--dbesto-red-hover);
+  border-color: var(--dbesto-red-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-dbesto-primary:active,
+.btn-dbesto-red:active {
+  transform: translateY(0);
+}
+
+.btn-dbesto-outline-red {
+  background-color: transparent;
+  border: 1px solid var(--dbesto-red);
+  color: var(--dbesto-red);
+  font-weight: 600;
+  border-radius: var(--radius-control);
+  padding: 0.5rem 1rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-dbesto-outline-red:hover {
+  background-color: var(--dbesto-red-soft);
+  color: var(--dbesto-red-hover);
+}
+
+.btn-dbesto-dark {
+  background-color: var(--bg-dark);
+  border: 1px solid var(--bg-dark);
+  color: var(--text-on-dark);
+  font-weight: 600;
+  border-radius: var(--radius-control);
+  padding: 0.55rem 1.1rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-dbesto-dark:hover {
+  background-color: var(--bg-dark-elevated);
+  border-color: var(--bg-dark-elevated);
+  color: #ffffff;
+}
+
+.btn-dbesto-subtle {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-weight: 500;
+  border-radius: var(--radius-control);
+  padding: 0.5rem 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-dbesto-subtle:hover {
+  background-color: var(--bg-surface-hover);
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   SOFT-TINT BADGES (DILARANG SOLID MERAH/KUNING MENCOLOK)
+   ========================================================================== */
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.01em;
+}
+
+/* Merah Soft: Batal, Ditolak, Gagal, Stok Habis */
+.badge-red-soft {
+  background-color: var(--dbesto-red-soft);
+  color: var(--dbesto-red);
+}
+
+/* Kuning Emas Soft: Menunggu Konfirmasi, Menunggu Pembayaran, Best Seller, Stok Menipis */
+.badge-yellow-soft {
+  background-color: var(--dbesto-yellow-soft);
+  color: var(--dbesto-yellow-text);
+}
+
+/* Oranye Hangat Soft: Sedang Dimasak / Diproses Dapur */
+.badge-orange-soft {
+  background-color: var(--dbesto-orange-soft);
+  color: var(--dbesto-orange);
+}
+
+/* Hijau Soft: Selesai, Lunas / Berhasil, Stok Aman */
+.badge-green-soft {
+  background-color: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+/* Biru Soft: Dikonfirmasi Kasir, Info */
+.badge-blue-soft {
+  background-color: var(--status-info-soft);
+  color: var(--status-info);
+}
+
+/* Netral Soft: Arsip, Nonaktif, Draft */
+.badge-neutral-soft {
+  background-color: var(--status-neutral-soft);
+  color: var(--status-neutral);
+}
+
+/* ==========================================================================
+   TABLE & EMPTY STATE HELPERS (PENGGANTI INLINE STYLE DJLINT)
+   ========================================================================== */
+
+.table-dbesto {
+  background-color: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-main);
+}
+
+.table-dbesto thead th {
+  background-color: var(--bg-canvas);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.85rem 1rem;
+}
+
+.table-dbesto tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.empty-state-box {
+  background-color: var(--bg-surface);
+  border: 1px dashed rgba(24, 26, 31, 0.14);
+  border-radius: var(--radius-card);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background-color: var(--dbesto-red-soft);
+  color: var(--dbesto-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 0.85rem;
+}

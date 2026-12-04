@@ -1,0 +1,233 @@
+/* =========================================================
+   HALAMAN FORM TAMBAH & EDIT SHIFT (LAPTOP, TABLET & ANDROID)
+   File: static/shift/css/form_shift.css
+   ========================================================= */
+
+.content > .container-fluid {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* =========================================================
+   1. HEADER HALAMAN FORM
+   ========================================================= */
+.content > .container-fluid > .mb-4 {
+  margin-bottom: 20px !important;
+  padding: 22px 26px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-left: 5px solid var(--primary, #d62828);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.content > .container-fluid > .mb-4 h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  letter-spacing: -0.3px;
+}
+
+.content > .container-fluid > .mb-4 p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+/* =========================================================
+   2. KARTU FORM SHIFT
+   ========================================================= */
+.content > .container-fluid > .card {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-top: 4px solid var(--secondary, #f7b801);
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04) !important;
+  overflow: hidden;
+}
+
+.content > .container-fluid > .card > .card-body {
+  padding: 28px 30px;
+}
+
+/* Alert Non-Field Errors */
+.content .card-body .alert-danger {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(214, 40, 40, 0.08);
+  border: 1px solid rgba(214, 40, 40, 0.25);
+  border-left: 4px solid var(--primary, #d62828);
+  color: var(--primary-dark, #9d0208);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.content .card-body .alert-danger ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* =========================================================
+   3. FIELD INPUT DJANGO FORM (TEXT, DATE, TIME, SELECT)
+   ========================================================= */
+.content .card-body .mb-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px !important;
+}
+
+.content .card-body .form-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main, #181a1f);
+}
+
+.content .card-body input[type="text"],
+.content .card-body input[type="date"],
+.content .card-body input[type="time"],
+.content .card-body input[type="number"],
+.content .card-body select,
+.content .card-body textarea,
+.content .card-body .form-control,
+.content .card-body .form-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(24, 26, 31, 0.14);
+  background-color: var(--bg-surface, #ffffff);
+  color: var(--text-main, #181a1f);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.18s ease;
+  box-shadow: none;
+}
+
+.content .card-body input[type="date"],
+.content .card-body input[type="time"] {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.content .card-body input:focus,
+.content .card-body select:focus,
+.content .card-body textarea:focus,
+.content .card-body .form-control:focus,
+.content .card-body .form-select:focus {
+  border-color: var(--primary, #d62828);
+  box-shadow: 0 0 0 3.5px rgba(214, 40, 40, 0.12);
+  outline: none;
+}
+
+/* Jika field status dirender sebagai checkbox */
+.content .card-body input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--primary, #d62828);
+  cursor: pointer;
+}
+
+/* Helper Text & Field Errors */
+.content .card-body small.text-muted {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary, #4b5563) !important;
+}
+
+.content .card-body .text-danger.small {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary, #d62828) !important;
+}
+
+/* =========================================================
+   4. TOMBOL SIMPAN & KEMBALI
+   ========================================================= */
+.content .card-body > form > .d-flex {
+  display: flex;
+  align-items: center;
+  gap: 12px !important;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+}
+
+.btn-dbesto-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: none;
+  border-bottom: 3px solid var(--secondary, #f7b801);
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(214, 40, 40, 0.22);
+  transition: all 0.2s ease;
+}
+
+.btn-dbesto-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(214, 40, 40, 0.3);
+  filter: brightness(1.04);
+}
+
+.btn-dbesto-subtle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 11px;
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.14);
+  color: var(--text-secondary, #4b5563) !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.btn-dbesto-subtle:hover {
+  background: rgba(24, 26, 31, 0.06);
+  color: var(--text-main, #181a1f) !important;
+}
+
+/* =========================================================
+   5. RESPONSIVE TABLET & ANDROID (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .content > .container-fluid > .mb-4 {
+    padding: 18px;
+  }
+
+  .content > .container-fluid > .card > .card-body {
+    padding: 20px 18px;
+  }
+
+  .content .card-body > form > .d-flex {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .btn-dbesto-primary,
+  .btn-dbesto-subtle {
+    width: 100%;
+  }
+}

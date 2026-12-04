@@ -1,16 +1,104 @@
-/* =========================================================
+/* ==========================================================================
    DATA PEMESANAN - RESTO D'BESTO
-   Clean, Modern & Responsive Design
-========================================================= */
+   Berkas: static/kasir/css/data_pemesanan.css
+   Struktur per komponen:
+1. Token & Variabel Tema
+2. Keyframe Animasi
+3. Page Header
+4. Kartu Statistik
+5. Panel Filter & Form
+6. Kartu Tabel & Header Tabel
+7. Konten Sel & Badge Status
+8. Tombol Aksi
+9. Empty State & Baris Filter Kosong
+10. Responsif & Preferensi Gerak
+   ========================================================================== */
 
-/* =========================================================
-   1. GLOBAL
-========================================================= */
+/* --------------------------------------------------------------------------
+1. TOKEN & VARIABEL TEMA
+   -------------------------------------------------------------------------- */
+:root {
+  --dp-red: var(--primary, var(--kasir-red, #d62828));
+  --dp-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
+  --dp-gold: var(--secondary, var(--kasir-gold, #f7b801));
+  --dp-amber: #854d0e;
+  --dp-green: #15803d;
+  --dp-green-dark: #166534;
+  --dp-warm: #c2410c;
+
+  --dp-bg: #f5f6f8;
+  --dp-surface: #ffffff;
+  --dp-surface-soft: #fafbfc;
+  --dp-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+  --dp-hero-grad: linear-gradient(
+    160deg,
+    var(--dp-red) 0%,
+    var(--dp-red-dark) 100%
+  );
+  --dp-btn-grad: linear-gradient(
+    135deg,
+    var(--dp-red) 0%,
+    var(--dp-red-dark) 100%
+  );
+
+  --dp-text: #181a1f;
+  --dp-text-body: #374151;
+  --dp-text-secondary: #4b5563;
+  --dp-text-muted: #6b7280;
+
+  --dp-border: rgba(24, 26, 31, 0.1);
+  --dp-border-strong: rgba(24, 26, 31, 0.16);
+  --dp-border-pop: rgba(255, 255, 255, 0.98);
+
+  --dp-radius-card: 18px;
+  --dp-radius-icon: 14px;
+  --dp-radius-control: 11px;
+
+  --dp-shadow-card:
+    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  --dp-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
+  --dp-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
+  --dp-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
+
+  --dp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dp-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --dp-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+2. KEYFRAME ANIMASI
+   -------------------------------------------------------------------------- */
+@keyframes dpCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dpSheen {
+  0% {
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
 
 .data-pemesanan-page {
   padding: 24px;
-  color: #263238;
-  font-family: inherit;
+  background-color: var(--dp-bg);
+  color: var(--dp-text-body);
+  font-family: "Poppins", inherit, sans-serif;
 }
 
 .data-pemesanan-page * {
@@ -18,13 +106,12 @@
 }
 
 .data-pemesanan-page .text-muted {
-  color: #89939f !important;
+  color: var(--dp-text-muted) !important;
 }
 
-/* =========================================================
-   2. PAGE HEADER
-========================================================= */
-
+/* --------------------------------------------------------------------------
+3. PAGE HEADER
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .page-header {
   display: flex;
   align-items: center;
@@ -33,41 +120,78 @@
 }
 
 .data-pemesanan-page .page-header h2 {
-  color: #202b38;
+  margin: 0;
+  color: var(--dp-text);
   font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
 }
 
-.data-pemesanan-page .page-header p {
+.data-pemesanan-page .page-header p,
+.data-pemesanan-page .page-header .text-muted {
+  color: var(--dp-text-secondary) !important;
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
-/* =========================================================
-   3. STATISTIC CARDS
-========================================================= */
-
+/* --------------------------------------------------------------------------
+4. KARTU STATISTIK
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .stat-card {
   position: relative;
   height: 100%;
   min-height: 118px;
   padding: 22px;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #edf0f3;
-  border-radius: 12px;
+  color: var(--dp-text);
+  background: var(--dp-surface-pop);
+  border: 1px solid var(--dp-border) !important;
+  border-radius: var(--dp-radius-card);
+  outline: 1.5px solid var(--dp-border-pop);
+  outline-offset: -1.5px;
+  box-shadow: var(--dp-shadow-card) !important;
+  animation: dpCardEnter 0.45s var(--dp-ease-out) both;
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.34s var(--dp-ease-out),
+    background 0.28s var(--dp-ease-out),
+    border-color 0.28s var(--dp-ease-out),
+    outline-color 0.24s var(--dp-ease-out),
+    color 0.24s var(--dp-ease-out),
+    box-shadow 0.34s var(--dp-ease-out);
 }
 
-.data-pemesanan-page .stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(30, 41, 59, 0.07);
+.data-pemesanan-page .stat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.data-pemesanan-page .row:nth-of-type(2) .col-xl-3:nth-child(2) .stat-card {
+  animation-delay: 0.05s;
+}
+
+.data-pemesanan-page .row:nth-of-type(2) .col-xl-3:nth-child(3) .stat-card {
+  animation-delay: 0.1s;
+}
+
+.data-pemesanan-page .row:nth-of-type(2) .col-xl-3:nth-child(4) .stat-card {
+  animation-delay: 0.15s;
 }
 
 .data-pemesanan-page .stat-card-content {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -75,64 +199,136 @@
 }
 
 .data-pemesanan-page .stat-label {
-  margin-bottom: 10px;
-  color: #84909d;
-  font-size: 12px;
+  margin-bottom: 8px;
+  color: var(--dp-text-secondary);
+  font-size: 12.5px;
   font-weight: 600;
+  transition: color 0.22s var(--dp-ease-out);
 }
 
 .data-pemesanan-page .stat-card h3 {
   margin: 0;
-  color: #263445;
-  font-size: 27px;
-  font-weight: 750;
-  line-height: 1;
+  color: var(--dp-text);
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  transition:
+    transform 0.3s var(--dp-ease-out),
+    color 0.22s var(--dp-ease-out);
 }
 
 .data-pemesanan-page .stat-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   flex-shrink: 0;
-  border-radius: 11px;
+  border-radius: var(--dp-radius-icon);
   font-size: 21px;
+  transition:
+    transform 0.36s var(--dp-ease-spring),
+    background-color 0.26s var(--dp-ease-out),
+    border-color 0.26s var(--dp-ease-out),
+    color 0.26s var(--dp-ease-out),
+    box-shadow 0.26s var(--dp-ease-out);
 }
 
-/* Total */
 .data-pemesanan-page .stat-total .stat-icon {
-  color: #2563eb;
-  background: #eff6ff;
+  color: var(--dp-red);
+  background: rgba(214, 40, 40, 0.1);
+  border: 1px solid rgba(214, 40, 40, 0.18);
 }
 
-/* Menunggu */
 .data-pemesanan-page .stat-menunggu .stat-icon {
-  color: #d97706;
-  background: #fffbeb;
+  color: var(--dp-amber);
+  background: rgba(247, 184, 1, 0.2);
+  border: 1px solid rgba(247, 184, 1, 0.42);
 }
 
-/* Diproses */
 .data-pemesanan-page .stat-proses .stat-icon {
-  color: #7c3aed;
-  background: #f5f3ff;
+  color: var(--dp-red-dark);
+  background: rgba(157, 2, 8, 0.1);
+  border: 1px solid rgba(157, 2, 8, 0.2);
 }
 
-/* Selesai */
 .data-pemesanan-page .stat-selesai .stat-icon {
-  color: #059669;
-  background: #ecfdf5;
+  color: var(--dp-green);
+  background: rgba(21, 128, 61, 0.12);
+  border: 1px solid rgba(21, 128, 61, 0.22);
 }
 
-/* =========================================================
-   4. FILTER CARD
-========================================================= */
+.data-pemesanan-page .stat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dp-gold) !important;
+  outline-color: transparent;
+  color: #ffffff;
+  background: var(--dp-hero-grad);
+  box-shadow: var(--dp-shadow-hover) !important;
+  transition:
+    transform 0.26s var(--dp-ease-out),
+    background 0.24s var(--dp-ease-out),
+    border-color 0.24s var(--dp-ease-out),
+    outline-color 0.2s var(--dp-ease-out),
+    color 0.2s var(--dp-ease-out),
+    box-shadow 0.28s var(--dp-ease-out);
+}
 
+.data-pemesanan-page .stat-card:hover::after {
+  animation: dpSheen 0.75s var(--dp-ease-out) forwards;
+}
+
+.data-pemesanan-page .stat-card:hover .stat-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.data-pemesanan-page .stat-card:hover h3 {
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.data-pemesanan-page .stat-card:hover .stat-icon {
+  transform: translateY(-2px) scale(1.06) rotate(-2deg);
+  color: var(--dp-red-dark);
+  border-color: var(--dp-gold);
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.data-pemesanan-page .stat-card:active {
+  transform: translateY(-2px) scale(0.985);
+  transition:
+    transform 0.1s var(--dp-ease-in),
+    box-shadow 0.12s var(--dp-ease-in);
+}
+
+/* --------------------------------------------------------------------------
+5. PANEL FILTER & FORM
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .filter-card {
-  background: #ffffff;
-  border: 1px solid #edf0f3;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+  position: relative;
+  overflow: hidden;
+  background: var(--dp-surface-pop);
+  border: 1px solid var(--dp-border) !important;
+  border-radius: var(--dp-radius-card);
+  outline: 1.5px solid var(--dp-border-pop);
+  outline-offset: -1.5px;
+  box-shadow: var(--dp-shadow-card) !important;
+  animation: dpCardEnter 0.48s var(--dp-ease-out) both;
+  animation-delay: 0.12s;
+  transition:
+    transform 0.3s var(--dp-ease-out),
+    border-color 0.26s var(--dp-ease-out),
+    box-shadow 0.3s var(--dp-ease-out);
+}
+
+.data-pemesanan-page .filter-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(247, 184, 1, 0.75) !important;
+  box-shadow:
+    0 14px 30px rgba(24, 26, 31, 0.1),
+    0 3px 10px rgba(157, 2, 8, 0.08) !important;
 }
 
 .data-pemesanan-page .filter-card .card-body {
@@ -140,40 +336,43 @@
 }
 
 .data-pemesanan-page .section-heading h5 {
-  color: #263445;
-  font-size: 15px;
+  margin: 0;
+  color: var(--dp-text);
+  font-size: 15.5px;
+  font-weight: 700;
 }
 
 .data-pemesanan-page .section-heading small {
+  color: var(--dp-text-muted);
   font-size: 12px;
 }
 
-/* =========================================================
-   5. FORM FILTER
-========================================================= */
-
 .data-pemesanan-page .form-label {
   display: block;
-  margin-bottom: 8px;
-  color: #485565;
+  margin-bottom: 7px;
+  color: var(--dp-text-body);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .data-pemesanan-page .form-control,
 .data-pemesanan-page .form-select,
 .data-pemesanan-page .input-group-text {
   min-height: 42px;
-  border-color: #e4e9ef;
-  font-size: 12px;
+  border-color: var(--dp-border-strong);
+  font-size: 12.5px;
 }
 
 .data-pemesanan-page .form-control,
 .data-pemesanan-page .form-select {
-  color: #344054;
-  border-radius: 7px;
-  background-color: #ffffff;
+  color: var(--dp-text);
+  border-radius: var(--dp-radius-control);
+  background-color: var(--dp-surface);
   box-shadow: none;
+  transition:
+    border-color 0.22s var(--dp-ease-out),
+    box-shadow 0.22s var(--dp-ease-out),
+    background-color 0.22s var(--dp-ease-out);
 }
 
 .data-pemesanan-page .input-group-text {
@@ -181,29 +380,44 @@
   align-items: center;
   justify-content: center;
   min-width: 42px;
-  color: #89939f;
-  background: #f8fafc;
-  border-radius: 7px 0 0 7px;
+  color: var(--dp-red);
+  background: rgba(214, 40, 40, 0.06);
+  border-radius: var(--dp-radius-control) 0 0 var(--dp-radius-control);
+  transition:
+    color 0.22s var(--dp-ease-out),
+    background-color 0.22s var(--dp-ease-out),
+    border-color 0.22s var(--dp-ease-out);
 }
 
 .data-pemesanan-page .input-group .form-control {
-  border-radius: 0 7px 7px 0;
+  border-radius: 0 var(--dp-radius-control) var(--dp-radius-control) 0;
+}
+
+.data-pemesanan-page .input-group:hover .input-group-text,
+.data-pemesanan-page .input-group:focus-within .input-group-text {
+  color: var(--dp-red-dark);
+  background: rgba(247, 184, 1, 0.2);
+  border-color: var(--dp-red);
+}
+
+.data-pemesanan-page .form-control:hover,
+.data-pemesanan-page .form-select:hover {
+  border-color: rgba(214, 40, 40, 0.45);
+  background-color: #fffdf9;
 }
 
 .data-pemesanan-page .form-control:focus,
 .data-pemesanan-page .form-select:focus {
-  border-color: #e5484d;
-  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.09);
+  border-color: var(--dp-red);
+  background-color: var(--dp-surface);
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
 }
 
 .data-pemesanan-page .form-control::placeholder {
-  color: #a8b0bb;
+  color: #9ca3af;
 }
 
-/* =========================================================
-   6. FILTER BUTTONS
-========================================================= */
-
+/* Tombol Filter */
 .data-pemesanan-page .filter-actions {
   display: flex;
   align-items: center;
@@ -215,53 +429,95 @@
   align-items: center;
   justify-content: center;
   min-height: 42px;
-  padding: 0 15px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  transition: all 0.2s ease;
+  padding: 0 16px;
+  border-radius: var(--dp-radius-control);
+  font-size: 12.5px;
+  font-weight: 700;
+  transition:
+    transform 0.22s var(--dp-ease-out),
+    background 0.22s var(--dp-ease-out),
+    background-color 0.22s var(--dp-ease-out),
+    border-color 0.22s var(--dp-ease-out),
+    color 0.22s var(--dp-ease-out),
+    box-shadow 0.22s var(--dp-ease-out);
 }
 
+.data-pemesanan-page .filter-actions .btn-dbesto-primary,
 .data-pemesanan-page .filter-actions .btn-danger {
   flex: 1;
-  background: #dc3545;
-  border-color: #dc3545;
+  border: none;
+  border-bottom: 3px solid var(--dp-gold);
+  color: #ffffff;
+  background: var(--dp-btn-grad);
+  box-shadow: var(--dp-shadow-btn);
 }
 
+.data-pemesanan-page .filter-actions .btn-dbesto-primary:hover,
 .data-pemesanan-page .filter-actions .btn-danger:hover {
-  background: #c92e3d;
-  border-color: #c92e3d;
+  transform: translateY(-2px);
+  border-bottom-color: rgba(24, 26, 31, 0.25);
+  color: var(--dp-text);
+  background: var(--dp-gold);
+  box-shadow: var(--dp-shadow-btn-hover);
+}
+
+.data-pemesanan-page .filter-actions .btn-dbesto-primary:active,
+.data-pemesanan-page .filter-actions .btn-danger:active {
+  transform: translateY(0) scale(0.985);
+  transition: transform 0.1s var(--dp-ease-in);
 }
 
 .data-pemesanan-page .filter-actions .btn-outline-secondary {
   width: 42px;
   padding: 0;
-  color: #64748b;
-  border-color: #dce2e9;
-  background: #ffffff;
+  color: var(--dp-red);
+  border: 1.5px solid rgba(214, 40, 40, 0.32);
+  background: rgba(214, 40, 40, 0.05);
 }
 
 .data-pemesanan-page .filter-actions .btn-outline-secondary:hover {
-  color: #334155;
-  background: #f1f5f9;
+  transform: translateY(-2px);
+  color: #ffffff;
+  border-color: var(--dp-red-dark);
+  background: var(--dp-hero-grad);
+  box-shadow: 0 6px 14px rgba(157, 2, 8, 0.2);
 }
 
-/* =========================================================
-   7. TABLE CARD
-========================================================= */
+.data-pemesanan-page .filter-actions .btn-outline-secondary:active {
+  transform: translateY(0) scale(0.985);
+  transition: transform 0.1s var(--dp-ease-in);
+}
 
+/* --------------------------------------------------------------------------
+6. KARTU TABEL & HEADER TABEL
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .table-card {
+  position: relative;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid #edf0f3;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+  background: var(--dp-surface-pop);
+  border: 1px solid var(--dp-border) !important;
+  border-radius: var(--dp-radius-card);
+  outline: 1.5px solid var(--dp-border-pop);
+  outline-offset: -1.5px;
+  box-shadow: var(--dp-shadow-card) !important;
+  animation: dpCardEnter 0.5s var(--dp-ease-out) both;
+  animation-delay: 0.18s;
+  transition:
+    border-color 0.26s var(--dp-ease-out),
+    box-shadow 0.3s var(--dp-ease-out);
+}
+
+.data-pemesanan-page .table-card:hover {
+  border-color: rgba(247, 184, 1, 0.75) !important;
+  box-shadow:
+    0 14px 32px rgba(24, 26, 31, 0.1),
+    0 4px 12px rgba(157, 2, 8, 0.08) !important;
 }
 
 .data-pemesanan-page .table-card .card-header {
-  padding: 19px 22px;
-  background: #ffffff;
-  border-bottom: 1px solid #edf0f3;
+  padding: 18px 22px;
+  background: var(--dp-surface);
+  border-bottom: 1px solid var(--dp-border);
 }
 
 .data-pemesanan-page .table-heading {
@@ -272,22 +528,33 @@
 }
 
 .data-pemesanan-page .table-heading h5 {
-  color: #263445;
-  font-size: 15px;
+  margin: 0;
+  color: var(--dp-text);
+  font-size: 15.5px;
+  font-weight: 700;
 }
 
 .data-pemesanan-page .data-count {
-  padding: 6px 10px;
-  color: #64748b;
-  background: #f1f5f9;
-  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--dp-red-dark);
+  background: rgba(247, 184, 1, 0.22);
+  border: 1px solid rgba(247, 184, 1, 0.5);
+  border-radius: 999px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    transform 0.22s var(--dp-ease-spring),
+    background-color 0.22s var(--dp-ease-out),
+    color 0.22s var(--dp-ease-out);
 }
 
-/* =========================================================
-   8. TABLE
-========================================================= */
+.data-pemesanan-page .table-card:hover .data-count {
+  transform: scale(1.03);
+  color: #ffffff;
+  background: var(--dp-btn-grad);
+  border-color: transparent;
+}
 
 .data-pemesanan-page .table-responsive {
   width: 100%;
@@ -302,21 +569,26 @@
 }
 
 .data-pemesanan-page #tabel-pesanan thead th {
-  padding: 15px 16px;
-  color: #64748b;
-  background: #f8fafc;
-  border-bottom: 1px solid #e9edf2;
+  padding: 14px 16px;
+  color: var(--dp-text-secondary);
+  background: var(--dp-surface-soft);
+  border-bottom: 1px solid var(--dp-border);
   font-size: 11px;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
   white-space: nowrap;
 }
 
 .data-pemesanan-page #tabel-pesanan tbody td {
-  padding: 15px 16px;
-  color: #475467;
-  border-bottom: 1px solid #f0f2f5;
-  font-size: 12px;
+  padding: 14px 16px;
+  color: var(--dp-text-body);
+  border-bottom: 1px solid rgba(24, 26, 31, 0.06);
+  font-size: 12.5px;
   vertical-align: middle;
+  transition:
+    color 0.18s var(--dp-ease-out),
+    background-color 0.18s var(--dp-ease-out);
 }
 
 .data-pemesanan-page #tabel-pesanan tbody tr:last-child td {
@@ -324,116 +596,133 @@
 }
 
 .data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan {
-  transition: background 0.2s ease;
+  transition:
+    background-color 0.2s var(--dp-ease-out),
+    box-shadow 0.2s var(--dp-ease-out);
 }
 
 .data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover {
-  background: #fafbfc;
+  background-color: rgba(247, 184, 1, 0.12);
+  box-shadow: inset 3px 0 0 var(--dp-red);
 }
 
-/* =========================================================
-   9. TABLE CONTENT
-========================================================= */
+.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover .kode-pesanan {
+  color: var(--dp-red-dark);
+}
 
+/* --------------------------------------------------------------------------
+7. KONTEN SEL & BADGE STATUS
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .kode-pesanan {
-  color: #344054;
-  font-size: 12px;
+  color: var(--dp-text);
+  font-size: 12.5px;
   font-weight: 700;
   white-space: nowrap;
+  transition: color 0.18s var(--dp-ease-out);
 }
 
 .data-pemesanan-page .nama-pelanggan {
-  color: #344054;
+  color: var(--dp-text);
   font-weight: 600;
 }
 
 .data-pemesanan-page .meja-label {
-  color: #64748b;
+  color: var(--dp-text-muted);
   font-size: 12px;
 }
 
 .data-pemesanan-page .total-harga {
-  color: #263445;
+  color: var(--dp-text);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .data-pemesanan-page .waktu-tanggal {
-  color: #475467;
+  color: var(--dp-text-body);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .data-pemesanan-page .waktu-jam {
   display: inline-block;
-  margin-top: 4px;
-  color: #98a2b3;
+  margin-top: 3px;
+  color: var(--dp-text-muted);
   font-size: 11px;
 }
-
-/* =========================================================
-   10. SERVICE BADGES
-========================================================= */
 
 .data-pemesanan-page .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 9px;
-  border-radius: 6px;
-  font-size: 10px;
-  font-weight: 650;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
   white-space: nowrap;
+  transition:
+    transform 0.2s var(--dp-ease-spring),
+    filter 0.2s var(--dp-ease-out),
+    box-shadow 0.2s var(--dp-ease-out);
 }
 
+.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover .badge {
+  transform: scale(1.03);
+}
+
+/* Layanan */
 .data-pemesanan-page .layanan-dinein {
-  color: #2563eb;
-  background: #eff6ff;
+  color: var(--dp-red-dark);
+  background: rgba(214, 40, 40, 0.1);
+  border: 1px solid rgba(214, 40, 40, 0.18);
 }
 
 .data-pemesanan-page .layanan-takeaway {
-  color: #7c3aed;
-  background: #f5f3ff;
+  color: var(--dp-amber);
+  background: rgba(247, 184, 1, 0.22);
+  border: 1px solid rgba(247, 184, 1, 0.42);
 }
 
-/* =========================================================
-   11. ORDER STATUS BADGES
-========================================================= */
-
+/* Status Pesanan */
 .data-pemesanan-page .status-menunggu {
-  color: #b45309;
-  background: #fffbeb;
+  color: var(--dp-amber);
+  background: rgba(247, 184, 1, 0.22);
+  border: 1px solid rgba(247, 184, 1, 0.42);
 }
 
 .data-pemesanan-page .status-dikonfirmasi {
-  color: #2563eb;
-  background: #eff6ff;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.11);
+  border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
 .data-pemesanan-page .status-diproses {
-  color: #7c3aed;
-  background: #f5f3ff;
+  color: var(--dp-warm);
+  background: rgba(194, 65, 12, 0.12);
+  border: 1px solid rgba(194, 65, 12, 0.22);
 }
 
 .data-pemesanan-page .status-selesai {
-  color: #047857;
-  background: #ecfdf5;
+  color: var(--dp-green);
+  background: rgba(21, 128, 61, 0.12);
+  border: 1px solid rgba(21, 128, 61, 0.22);
 }
 
 .data-pemesanan-page .status-dibatalkan {
-  color: #b42318;
-  background: #fef2f2;
+  color: var(--dp-red-dark);
+  background: rgba(214, 40, 40, 0.12);
+  border: 1px solid rgba(214, 40, 40, 0.22);
 }
 
 .data-pemesanan-page .status-lainnya {
-  color: #475467;
-  background: #f1f5f9;
+  color: var(--dp-text-body);
+  background: var(--dp-bg);
+  border: 1px solid var(--dp-border);
 }
 
-/* =========================================================
-   12. ACTION BUTTONS
-========================================================= */
-
+/* --------------------------------------------------------------------------
+8. TOMBOL AKSI
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .action-buttons {
   min-width: 180px;
   align-items: center;
@@ -450,99 +739,122 @@
   justify-content: center;
   gap: 5px;
   min-height: 31px;
-  padding: 5px 9px;
-  border-radius: 6px;
-  font-size: 10px;
-  font-weight: 650;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
   white-space: nowrap;
-  transition: all 0.2s ease;
+  transition:
+    transform 0.22s var(--dp-ease-out),
+    background 0.22s var(--dp-ease-out),
+    background-color 0.22s var(--dp-ease-out),
+    border-color 0.22s var(--dp-ease-out),
+    color 0.22s var(--dp-ease-out),
+    box-shadow 0.22s var(--dp-ease-out);
+}
+
+.data-pemesanan-page .action-buttons .btn:hover {
+  transform: translateY(-2px);
+}
+
+.data-pemesanan-page .action-buttons .btn:active {
+  transform: translateY(0) scale(0.975);
+  transition: transform 0.1s var(--dp-ease-in);
 }
 
 .data-pemesanan-page .action-buttons .btn i {
-  font-size: 11px;
+  font-size: 11.5px;
 }
 
 .data-pemesanan-page .action-buttons .btn-success {
-  background: #059669;
-  border-color: #059669;
+  background: var(--dp-green);
+  border-color: var(--dp-green);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(21, 128, 61, 0.16);
 }
 
 .data-pemesanan-page .action-buttons .btn-success:hover {
-  background: #047857;
-  border-color: #047857;
+  background: var(--dp-green-dark);
+  border-color: var(--dp-gold);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(21, 128, 61, 0.26);
 }
 
 .data-pemesanan-page .action-buttons .btn-primary {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: var(--dp-gold);
+  border-color: var(--dp-gold);
+  color: var(--dp-text);
+  box-shadow: 0 3px 8px rgba(247, 184, 1, 0.2);
 }
 
 .data-pemesanan-page .action-buttons .btn-primary:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: var(--dp-btn-grad);
+  border-color: var(--dp-red-dark);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(157, 2, 8, 0.24);
 }
 
 .data-pemesanan-page .action-buttons .btn-danger {
-  background: #dc3545;
-  border-color: #dc3545;
+  background: var(--dp-btn-grad);
+  border-color: var(--dp-red-dark);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(157, 2, 8, 0.18);
 }
 
 .data-pemesanan-page .action-buttons .btn-danger:hover {
-  background: #c92e3d;
-  border-color: #c92e3d;
+  background: var(--dp-gold);
+  border-color: var(--dp-gold);
+  color: var(--dp-text);
+  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.28);
 }
 
 .data-pemesanan-page .action-buttons .btn-outline-secondary {
-  color: #475467;
-  background: #ffffff;
-  border-color: #dce2e9;
+  color: var(--dp-red);
+  background: rgba(214, 40, 40, 0.05);
+  border: 1.5px solid rgba(214, 40, 40, 0.32);
 }
 
 .data-pemesanan-page .action-buttons .btn-outline-secondary:hover {
-  color: #344054;
-  background: #f1f5f9;
-  border-color: #cbd5e1;
+  color: var(--dp-text);
+  background: var(--dp-gold);
+  border-color: var(--dp-gold);
+  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.26);
 }
 
-/* =========================================================
-   13. EMPTY STATE
-========================================================= */
-
+/* --------------------------------------------------------------------------
+9. EMPTY STATE & BARIS FILTER KOSONG
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .empty-state {
-  padding: 55px 20px !important;
-  color: #94a3b8 !important;
+  padding: 52px 20px !important;
+  color: var(--dp-text-muted) !important;
   text-align: center;
 }
 
 .data-pemesanan-page .empty-icon {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: #cbd5e1;
   font-size: 38px;
 }
 
 .data-pemesanan-page .empty-state p {
-  color: #475467;
+  color: var(--dp-text-body);
   font-size: 13px;
+  font-weight: 600;
 }
 
 .data-pemesanan-page .empty-state small {
-  color: #98a2b3;
-  font-size: 11px;
+  color: var(--dp-text-muted);
+  font-size: 11.5px;
 }
-
-/* =========================================================
-   14. FILTER EMPTY ROW
-========================================================= */
 
 .data-pemesanan-page #filter-empty-row.d-none {
   display: none !important;
 }
 
-/* =========================================================
-   15. RESPONSIVE TABLET
-========================================================= */
-
+/* --------------------------------------------------------------------------
+10. RESPONSIF & PREFERENSI GERAK
+   -------------------------------------------------------------------------- */
 @media (max-width: 991.98px) {
   .data-pemesanan-page {
     padding: 18px;
@@ -553,18 +865,25 @@
     padding: 18px;
   }
 
-  .data-pemesanan-page .filter-card .card-body {
-    padding: 18px;
-  }
-
+  .data-pemesanan-page .filter-card .card-body,
   .data-pemesanan-page .table-card .card-header {
-    padding: 16px 18px;
+    padding: 18px;
   }
 }
 
-/* =========================================================
-   16. RESPONSIVE MOBILE
-========================================================= */
+@media (max-width: 767.98px) {
+  .data-pemesanan-page .stat-card {
+    min-height: 102px;
+    padding: 16px;
+  }
+
+  .data-pemesanan-page .stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+}
 
 @media (max-width: 575.98px) {
   .data-pemesanan-page {
@@ -580,17 +899,17 @@
   }
 
   .data-pemesanan-page .page-header p {
-    font-size: 11px;
+    font-size: 11.5px;
   }
 
   .data-pemesanan-page .stat-card {
-    min-height: 95px;
+    min-height: 96px;
     padding: 15px;
   }
 
   .data-pemesanan-page .stat-label {
-    margin-bottom: 8px;
-    font-size: 11px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
   }
 
   .data-pemesanan-page .stat-card h3 {
@@ -598,22 +917,19 @@
   }
 
   .data-pemesanan-page .stat-icon {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     font-size: 18px;
   }
 
-  .data-pemesanan-page .filter-card .card-body {
-    padding: 15px;
-  }
-
+  .data-pemesanan-page .filter-card .card-body,
   .data-pemesanan-page .table-card .card-header {
     padding: 15px;
   }
 
   .data-pemesanan-page .table-heading {
-    align-items: flex-start;
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
   }
 
@@ -621,11 +937,46 @@
     width: 100%;
   }
 
+  .data-pemesanan-page .filter-actions .btn-dbesto-primary,
   .data-pemesanan-page .filter-actions .btn-danger {
     flex: 1;
   }
 
   .data-pemesanan-page .action-buttons {
     min-width: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .data-pemesanan-page .stat-card,
+  .data-pemesanan-page .stat-card::after,
+  .data-pemesanan-page .stat-label,
+  .data-pemesanan-page .stat-card h3,
+  .data-pemesanan-page .stat-icon,
+  .data-pemesanan-page .filter-card,
+  .data-pemesanan-page .table-card,
+  .data-pemesanan-page .data-count,
+  .data-pemesanan-page .form-control,
+  .data-pemesanan-page .form-select,
+  .data-pemesanan-page .input-group-text,
+  .data-pemesanan-page .filter-actions .btn,
+  .data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan,
+  .data-pemesanan-page #tabel-pesanan tbody td,
+  .data-pemesanan-page .kode-pesanan,
+  .data-pemesanan-page .badge,
+  .data-pemesanan-page .action-buttons .btn {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .data-pemesanan-page .stat-card:hover,
+  .data-pemesanan-page .stat-card:hover h3,
+  .data-pemesanan-page .stat-card:hover .stat-icon,
+  .data-pemesanan-page .filter-card:hover,
+  .data-pemesanan-page .table-card:hover .data-count,
+  .data-pemesanan-page .filter-actions .btn:hover,
+  .data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover .badge,
+  .data-pemesanan-page .action-buttons .btn:hover {
+    transform: none;
   }
 }

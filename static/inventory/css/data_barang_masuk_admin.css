@@ -1,0 +1,472 @@
+/* =========================================================
+   HALAMAN DATA BARANG MASUK ADMIN (LAPTOP, TABLET & ANDROID)
+   File: static/inventory/css/data_barang_masuk_admin.css
+   ========================================================= */
+
+.barang-masuk-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+   1. HEADER HALAMAN
+   ========================================================= */
+.barang-masuk-page .barang-masuk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-left: 5px solid var(--primary, #d62828);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.barang-masuk-page .barang-masuk-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  letter-spacing: -0.3px;
+}
+
+.barang-masuk-page .barang-masuk-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.barang-masuk-page .barang-masuk-readonly-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.barang-masuk-page .barang-masuk-readonly-badge i {
+  color: var(--primary, #d62828);
+}
+
+/* =========================================================
+   2. KARTU RINGKASAN KPI
+   ========================================================= */
+.barang-masuk-page .barang-masuk-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.barang-masuk-page .barang-masuk-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.barang-masuk-page .barang-masuk-summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.barang-masuk-page .summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.barang-masuk-page .barang-masuk-summary-card.transaksi .summary-icon {
+  background: rgba(247, 184, 1, 0.22);
+  color: #b45309;
+}
+
+.barang-masuk-page .barang-masuk-summary-card.kuantitas .summary-icon {
+  background: rgba(22, 163, 74, 0.14);
+  color: #15803d;
+}
+
+.barang-masuk-page .barang-masuk-summary-card span {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #4b5563);
+}
+
+.barang-masuk-page .barang-masuk-summary-card h3 {
+  margin: 2px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   3. PANEL & FORM FILTER
+   ========================================================= */
+.barang-masuk-page .barang-masuk-panel {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.barang-masuk-page .barang-masuk-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  background: var(--bg-subtle, #f8f9fb);
+}
+
+.barang-masuk-page .barang-masuk-panel-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.barang-masuk-page .barang-masuk-panel-header h3 i {
+  color: var(--primary, #d62828);
+}
+
+.barang-masuk-page .barang-masuk-panel-header p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.barang-masuk-page .barang-masuk-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.barang-masuk-page .barang-masuk-panel-body {
+  padding: 20px 24px;
+}
+
+.barang-masuk-page .barang-masuk-filter {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.5fr) auto;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.barang-masuk-page .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barang-masuk-page .filter-group label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main, #181a1f);
+}
+
+.barang-masuk-page .filter-group input[type="date"],
+.barang-masuk-page .filter-group input[type="text"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(24, 26, 31, 0.14);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-main, #181a1f);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.18s ease;
+}
+
+.barang-masuk-page .filter-group input[type="date"]:focus,
+.barang-masuk-page .filter-group input[type="text"]:focus {
+  border-color: var(--primary, #d62828);
+  box-shadow: 0 0 0 3.5px rgba(214, 40, 40, 0.12);
+  outline: none;
+}
+
+.barang-masuk-page .filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.barang-masuk-page .btn-filter-masuk,
+.barang-masuk-page .btn-reset-masuk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.barang-masuk-page .btn-filter-masuk {
+  border: none;
+  border-bottom: 3px solid var(--secondary, #f7b801);
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(214, 40, 40, 0.22);
+}
+
+.barang-masuk-page .btn-filter-masuk:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.barang-masuk-page .btn-reset-masuk {
+  background: var(--bg-subtle, #f8f9fb);
+  border: 1px solid rgba(24, 26, 31, 0.14);
+  color: var(--text-secondary, #4b5563) !important;
+}
+
+.barang-masuk-page .btn-reset-masuk:hover {
+  background: rgba(24, 26, 31, 0.06);
+  color: var(--text-main, #181a1f) !important;
+}
+
+/* =========================================================
+   4. TABEL DATA BARANG MASUK (5 KOLOM)
+   ========================================================= */
+.barang-masuk-page .barang-masuk-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding: 20px;
+}
+
+.barang-masuk-page .barang-masuk-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+}
+
+.barang-masuk-page .barang-masuk-table thead {
+  background: linear-gradient(
+    90deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f7b801);
+}
+
+.barang-masuk-page .barang-masuk-table thead th {
+  padding: 14px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.barang-masuk-page .barang-masuk-table thead th:nth-child(3) {
+  text-align: right;
+}
+
+.barang-masuk-page .barang-masuk-table tbody tr {
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  transition: background 0.18s ease;
+}
+
+.barang-masuk-page .barang-masuk-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.barang-masuk-page .barang-masuk-table tbody tr:hover {
+  background: rgba(247, 184, 1, 0.07);
+}
+
+.barang-masuk-page .barang-masuk-table tbody td {
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: var(--text-main, #181a1f);
+  vertical-align: middle;
+}
+
+.barang-masuk-page .barang-masuk-table tbody td:nth-child(3) {
+  text-align: right;
+}
+
+.barang-masuk-page .tanggal-masuk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary, #4b5563);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barang-masuk-page .tanggal-masuk i {
+  color: #b45309;
+}
+
+.barang-masuk-page .jumlah-masuk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  color: #15803d;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.barang-masuk-page .satuan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(247, 184, 1, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.45);
+  color: #78350f;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.barang-masuk-page .keterangan-masuk {
+  color: var(--text-secondary, #4b5563);
+}
+
+/* =========================================================
+   5. EMPTY STATE
+   ========================================================= */
+.barang-masuk-page .barang-masuk-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 42px 20px;
+  background: var(--bg-subtle, #f8f9fb);
+  border-radius: 12px;
+}
+
+.barang-masuk-page .barang-masuk-empty .empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(214, 40, 40, 0.1);
+  color: var(--primary, #d62828);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.barang-masuk-page .barang-masuk-empty h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+}
+
+.barang-masuk-page .barang-masuk-empty p {
+  margin: 6px 0 0;
+  max-width: 390px;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+/* =========================================================
+   6. RESPONSIVE TABLET & ANDROID (<= 992px & <= 768px)
+   ========================================================= */
+@media (max-width: 992px) {
+  .barang-masuk-page .barang-masuk-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .barang-masuk-page .barang-masuk-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .barang-masuk-page .filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .barang-masuk-page .barang-masuk-header {
+    padding: 18px;
+  }
+
+  .barang-masuk-page .barang-masuk-panel-header,
+  .barang-masuk-page .barang-masuk-panel-body,
+  .barang-masuk-page .barang-masuk-table-wrapper {
+    padding: 16px;
+  }
+
+  .barang-masuk-page .barang-masuk-filter {
+    grid-template-columns: 1fr;
+  }
+
+  .barang-masuk-page .filter-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .barang-masuk-page .btn-filter-masuk,
+  .barang-masuk-page .btn-reset-masuk {
+    flex: 1;
+  }
+}

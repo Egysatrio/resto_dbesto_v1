@@ -1,16 +1,16 @@
 
 {% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
 
-{% block title %}
-Tambah Kategori - D'Besto
-{% endblock %}
+{% block title %}Kategori Menu - D'Besto{% endblock %}
 
-{% block page_title %}
-Tambah Kategori
+{% block page_title %}Kategori Menu{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'menus/css/tambah_kategori.css' %}">
 {% endblock %}
 
 {% block content %}
-
 <div class="header">
 
     <h1>Tambah Kategori</h1>
@@ -86,14 +86,14 @@ Tambah Kategori
 
             <button
                 type="submit"
-                class="btn btn-primary"
+                class="btn btn-dbesto-primary"
             >
                 Simpan Kategori
             </button>
 
             <a
                 href="{% url 'daftar_kategori' %}"
-                class="btn btn-secondary"
+                class="btn btn-dbesto-subtle"
             >
                 Batal
             </a>

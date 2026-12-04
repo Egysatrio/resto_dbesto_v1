@@ -1,0 +1,312 @@
+/* =========================================================
+   HALAMAN KATEGORI MENU ADMIN (LAPTOP, TABLET & ANDROID)
+   File: static/menus/css/daftar_kategori.css
+   ========================================================= */
+
+.menu-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+   1. HEADER HALAMAN & TOMBOL TAMBAH KATEGORI
+   ========================================================= */
+.menu-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 22px 26px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-left: 5px solid var(--primary, #d62828);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.menu-page-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main, #181a1f);
+  letter-spacing: -0.3px;
+}
+
+.menu-page-header p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-secondary, #4b5563);
+}
+
+.btn-tambah {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f7b801);
+  color: #ffffff !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(214, 40, 40, 0.22);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.btn-tambah:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(214, 40, 40, 0.3);
+  filter: brightness(1.04);
+}
+
+/* =========================================================
+   2. CARD & TABEL DATA KATEGORI (5 KOLOM)
+   ========================================================= */
+.menu-page .dashboard-card {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+}
+
+.menu-page .table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+}
+
+.menu-page table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background: var(--bg-surface, #ffffff);
+}
+
+.menu-page thead {
+  background: linear-gradient(
+    90deg,
+    var(--primary, #d62828) 0%,
+    var(--primary-dark, #9d0208) 100%
+  );
+  border-bottom: 3px solid var(--secondary, #f7b801);
+}
+
+.menu-page thead th {
+  padding: 14px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Lebar kolom proporsional untuk 5 kolom */
+.menu-page thead th:first-child {
+  width: 56px;
+  text-align: center;
+}
+
+.menu-page thead th:nth-child(2) {
+  width: 220px;
+}
+
+.menu-page thead th:nth-child(4) {
+  width: 145px;
+}
+
+.menu-page thead th:last-child {
+  width: 210px;
+  text-align: center;
+}
+
+.menu-page tbody tr {
+  border-bottom: 1px solid var(--border-subtle, rgba(24, 26, 31, 0.08));
+  transition: background 0.18s ease;
+}
+
+.menu-page tbody tr:last-child {
+  border-bottom: none;
+}
+
+.menu-page tbody tr:hover {
+  background: rgba(247, 184, 1, 0.07);
+}
+
+.menu-page tbody td {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--text-main, #181a1f);
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+/* Kolom No */
+.menu-page tbody td:first-child {
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-muted, #8a94a6);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kolom Nama Kategori */
+.menu-page tbody td:nth-child(2) strong {
+  font-weight: 700;
+  color: var(--text-main, #181a1f);
+}
+
+/* Kolom Deskripsi */
+.menu-page tbody td:nth-child(3) {
+  color: var(--text-secondary, #4b5563);
+  max-width: 420px;
+}
+
+/* =========================================================
+   3. BADGE STATUS KATEGORI
+   ========================================================= */
+.status-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-menu::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.status-menu.tersedia {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+
+.status-menu.tersedia::before {
+  background: #16a34a;
+}
+
+.status-menu.tidak-tersedia {
+  background: rgba(214, 40, 40, 0.1);
+  color: var(--primary-dark, #9d0208);
+  border: 1px solid rgba(214, 40, 40, 0.22);
+}
+
+.status-menu.tidak-tersedia::before {
+  background: var(--primary, #d62828);
+}
+
+/* =========================================================
+   4. TOMBOL AKSI (EDIT, NONAKTIFKAN, AKTIFKAN)
+   ========================================================= */
+.menu-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn-edit,
+.btn-nonaktif,
+.btn-aktif {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+/* Edit -> Emas Resto D'Besto */
+.btn-edit {
+  background: rgba(247, 184, 1, 0.2);
+  border: 1px solid rgba(247, 184, 1, 0.55);
+  color: #78350f !important;
+}
+
+.btn-edit:hover {
+  background: var(--secondary, #f7b801);
+  color: #181a1f !important;
+  transform: translateY(-1px);
+}
+
+/* Nonaktifkan -> Merah Soft -> Merah Penuh saat Hover */
+.btn-nonaktif {
+  background: rgba(214, 40, 40, 0.1);
+  border: 1px solid rgba(214, 40, 40, 0.25);
+  color: var(--primary, #d62828) !important;
+}
+
+.btn-nonaktif:hover {
+  background: var(--primary, #d62828);
+  border-color: var(--primary, #d62828);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Aktifkan -> Hijau Soft -> Hijau Penuh saat Hover */
+.btn-aktif {
+  background: rgba(22, 163, 74, 0.12);
+  border: 1px solid rgba(22, 163, 74, 0.28);
+  color: #15803d !important;
+}
+
+.btn-aktif:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* Empty State */
+.menu-page tbody td.empty {
+  padding: 36px 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted, #8a94a6);
+  background: var(--bg-subtle, #f8f9fb);
+}
+
+/* =========================================================
+   5. RESPONSIVE TABLET & ANDROID (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .menu-page-header {
+    padding: 18px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-tambah {
+    width: 100%;
+  }
+
+  .menu-page .dashboard-card {
+    padding: 14px;
+  }
+}

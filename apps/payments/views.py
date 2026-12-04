@@ -1,3 +1,4 @@
+from typing import Any  # Letakkan di bagian import paling atas file
 import hashlib
 import hmac
 import json
@@ -679,10 +680,30 @@ def pembayaran_qris(request, pesanan_id):
 
             print("=======================================\n")
 
-            messages.error(
-                request,
-                f"Gagal membuat transaksi QRIS: {str(error)}",
-            )
+            if (
+                "MidtransError" in type(error).__name__
+            ):
+                messages.error(
+                    request,
+                    f"Gagal terhubung ke Midtrans: {str(error)}. "
+                    "Periksa konfigurasi Server Key Midtrans (MIDTRANS_SERVER_KEY di .env) "
+                    "dan pastikan terhubung ke jaringan yang benar.",
+                )
+            elif (
+                "Connection" in str(error)
+                or "network" in str(error).lower()
+                or "timeout" in str(error).lower()
+            ):
+                messages.error(
+                    request,
+                    "Tidak dapat terhubung ke Midtrans. "
+                    "Periksa koneksi internet dan konfigurasi Server Key Midtrans.",
+                )
+            else:
+                messages.error(
+                    request,
+                    f"Gagal membuat transaksi QRIS: {str(error)}",
+                )
 
             return redirect(
                 "pembayaran_qris",
@@ -968,7 +989,8 @@ def midtrans_notification(request):
             )
 
         # 8. State machine, validasi snapshot, dan update database (CAS)
-        data_update = {
+        # 8. State machine, validasi snapshot, dan update database (CAS)
+        data_update: dict[str, Any] = {
             "status_pembayaran": status_baru,
         }
 
@@ -1352,10 +1374,30 @@ def pembayaran_snap_pelanggan(request, token):
         print("ERROR MESSAGE:", str(error))
         print("================================\n")
 
-        messages.error(
-            request,
-            "Gagal membuat pembayaran Midtrans. Silakan coba kembali.",
-        )
+        if (
+            "MidtransError" in type(error).__name__
+        ):
+            messages.error(
+                request,
+                f"Gagal terhubung ke Midtrans: {str(error)}. "
+                "Periksa konfigurasi Server Key Midtrans (MIDTRANS_SNAP_SERVER_KEY di .env) "
+                "dan pastikan terhubung ke jaringan yang benar.",
+            )
+        elif (
+            "Connection" in str(error)
+            or "network" in str(error).lower()
+            or "timeout" in str(error).lower()
+        ):
+            messages.error(
+                request,
+                "Tidak dapat terhubung ke Midtrans. "
+                "Periksa koneksi internet dan konfigurasi Server Key Midtrans.",
+            )
+        else:
+            messages.error(
+                request,
+                "Gagal membuat pembayaran Midtrans. Silakan coba kembali.",
+            )
 
         return redirect(
             "status_pesanan_pelanggan",

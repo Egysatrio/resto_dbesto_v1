@@ -1,71 +1,196 @@
 {% extends "admin_dashboard/base_admin.html" %}
-
-{% block title %}
-Laporan Stok - D'Besto
+{% load static humanize %}
+{% block title %}Laporan Stok - D'Besto{% endblock %}
+{% block page_title %}Laporan Stok{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'reports/css/laporan_stok.css' %}">
 {% endblock %}
-
-{% block page_title %}
-Laporan Stok
-{% endblock %}
-
 {% block content %}
-
-<div class="header">
-    <h1>Laporan Stok</h1>
-    <p>Monitoring stok barang Resto D'Besto</p>
-</div>
-
-<div class="dashboard-card">
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Nama Barang</th>
-                    <th>Satuan</th>
-                    <th>Stok</th>
-                    <th>Stok Minimum</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for data in stok %}
-
-                <tr>
-                    <td>{{ data.nama }}</td>
-                    <td>{{ data.satuan }}</td>
-                    <td>{{ data.stok }}</td>
-                    <td>{{ data.stok_minimum }}</td>
-
-                    <td>
-                        {% if data.stok_menipis %}
-                            Stok Menipis
-                        {% else %}
-                            Aman
-                        {% endif %}
-                    </td>
-                </tr>
-
-                {% empty %}
-
-                <tr>
-                    <td colspan="5" class="empty">
-                        Belum ada data stok.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
+    <div class="stock-page">
+        <!-- HEADER -->
+        <div class="stock-header">
+            <div>
+                <h1>Laporan Stok</h1>
+                <p>Monitoring dan rekapitulasi stok barang Resto D'Besto dengan filter dan export.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="?{{ request.GET.urlencode }}&export=pdf"
+                   class="btn btn-danger btn-sm">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> Export PDF
+                </a>
+                <a href="?{{ request.GET.urlencode }}&export=excel"
+                   class="btn btn-success btn-sm">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Export Excel
+                </a>
+            </div>
+        </div>
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="stock-panel mb-4">
+            <div class="stock-panel-header">
+                <h3>
+                    <i class="bi bi-funnel-fill"></i>
+                    Filter dan Pencarian Laporan Stok
+                </h3>
+            </div>
+            <div class="stock-panel-body">
+                <form method="get" class="stock-filter stock-filter-extended">
+                    <div class="filter-group">
+                        <label for="cari">Nama / Satuan Barang</label>
+                        <input type="text"
+                               name="cari"
+                               id="cari"
+                               placeholder="Cari nama barang atau satuan..."
+                               value="{{ pencarian }}">
+                    </div>
+                    <div class="filter-group">
+                        <label for="status">Status Stok</label>
+                        <select name="status" id="status">
+                            <option value="">Semua Status</option>
+                            <option value="MENIPIS" {% if status_filter == "MENIPIS" %}selected{% endif %}>
+                                Stok Menipis
+                            </option>
+                            <option value="AMAN" {% if status_filter == "AMAN" %}selected{% endif %}>
+                                Aman
+                            </option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter-stock">
+                            <i class="bi bi-search"></i>
+                            Cari
+                        </button>
+                        <a href="{% url 'laporan_stok' %}" class="btn-reset-stock">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- GRAFIK STATISTIK MODERN -->
+        <div class="stock-panel mb-4">
+            <div class="stock-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-bar-chart-fill"></i>
+                        Grafik Statistik Stok Barang
+                    </h3>
+                    <p>Distribusi status ketersediaan dan jumlah item per satuan sesuai filter aktif.</p>
+                </div>
+                <div class="chart-summary-pills">
+                    <span class="stock-count-pill">
+                        <i class="bi bi-box-seam-fill"></i>
+                        Total: {{ total_barang_filtered|intcomma }} Barang
+                    </span>
+                    <span class="stock-count-pill alert-pill">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        Menipis: {{ jumlah_menipis|intcomma }} Barang
+                    </span>
+                </div>
+            </div>
+            <div class="stock-panel-body">
+                <div class="charts-grid-two">
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Berdasarkan Status Stok</h4>
+                            <span>Stok Menipis &amp; Aman</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="stokStatusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-subcard">
+                        <div class="chart-subcard-header">
+                            <h4>Berdasarkan Satuan Barang</h4>
+                            <span>Jumlah jenis barang per satuan</span>
+                        </div>
+                        <div class="chart-panel">
+                            <canvas id="stokSatuanChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- TABEL REKAPITULASI STOK -->
+        <div class="stock-panel">
+            <div class="stock-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-file-text-fill"></i>
+                        Rekapitulasi Stok Barang
+                    </h3>
+                    <p>Data stok barang sesuai filter yang aktif.</p>
+                </div>
+                <span class="stock-count-pill">{{ stok|length }} barang</span>
+            </div>
+            <div class="stock-table-wrapper">
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Barang</th>
+                            <th>Satuan</th>
+                            <th>Stok</th>
+                            <th>Stok Minimum</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in stok %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <strong>{{ data.nama }}</strong>
+                                </td>
+                                <td>
+                                    <span class="satuan-badge">{{ data.satuan }}</span>
+                                </td>
+                                <td>
+                                    <span class="angka-stok">{{ data.stok|floatformat:"-2" }}</span>
+                                </td>
+                                <td>
+                                    <span class="angka-min">{{ data.stok_minimum|floatformat:"-2" }}</span>
+                                </td>
+                                <td>
+                                    {% if data.stok_menipis %}
+                                        <span class="status-stok status-menipis">
+                                            <i class="bi bi-exclamation-circle-fill"></i>
+                                            Stok Menipis
+                                        </span>
+                                    {% else %}
+                                        <span class="status-stok status-aman">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                            Aman
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="6">
+                                    <div class="stock-empty">
+                                        <div class="empty-icon">
+                                            <i class="bi bi-box-seam"></i>
+                                        </div>
+                                        <h4>Belum Ada Data Stok</h4>
+                                        <p>Tidak ada data barang yang cocok dengan filter yang dipilih.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-</div>
-
+{% endblock %}
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    {{ status_chart_labels|json_script:"stok-status-labels" }}
+    {{ status_chart_data|json_script:"stok-status-data" }}
+    {{ status_chart_colors|json_script:"stok-status-colors" }}
+    {{ satuan_chart_labels|json_script:"stok-satuan-labels" }}
+    {{ satuan_chart_data|json_script:"stok-satuan-data" }}
+    {{ satuan_chart_colors|json_script:"stok-satuan-colors" }}
+    <script src="{% static 'reports/js/laporan_stok.js' %}"></script>
 {% endblock %}

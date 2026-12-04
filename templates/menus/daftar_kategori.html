@@ -1,9 +1,14 @@
 
 {% extends "admin_dashboard/base_admin.html" %}
+{% load static %}
 
 {% block title %}Kategori Menu - D'Besto{% endblock %}
 
 {% block page_title %}Kategori Menu{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'menus/css/daftar_kategori.css' %}">
+{% endblock %}
 
 {% block content %}
 

@@ -1,316 +1,731 @@
-/* ==========================================
-   DATA PEMBAYARAN - D'BESTO
-========================================== */
+/* =========================================================
+   DATA PEMBAYARAN - KASIR (RESTO D'BESTO)
+   File: static/kasir/css/data_pembayaran.css
+   ========================================================= */
 
 .data-pembayaran-page {
-  padding-bottom: 30px;
+  --dp-red: var(--primary, var(--kasir-red, #d62828));
+  --dp-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
+  --dp-red-soft: rgba(214, 40, 40, 0.1);
+  --dp-red-border: rgba(214, 40, 40, 0.24);
+
+  --dp-gold: var(--secondary, var(--kasir-gold, #f7b801));
+  --dp-gold-soft: rgba(247, 184, 1, 0.22);
+  --dp-gold-border: rgba(247, 184, 1, 0.48);
+
+  --dp-success: #15803d;
+  --dp-success-dark: #166534;
+  --dp-success-soft: rgba(21, 128, 61, 0.12);
+  --dp-success-border: rgba(21, 128, 61, 0.24);
+
+  --dp-info: #c2410c;
+  --dp-info-dark: #9a3412;
+  --dp-info-soft: rgba(194, 65, 12, 0.12);
+  --dp-info-border: rgba(194, 65, 12, 0.24);
+
+  --dp-amber: #854d0e;
+  --dp-cream: #fffdf7;
+  --dp-surface: var(--kasir-bg-main, #ffffff);
+  --dp-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+  --dp-hero-grad: linear-gradient(
+    160deg,
+    var(--dp-red) 0%,
+    var(--dp-red-dark) 100%
+  );
+  --dp-btn-grad: linear-gradient(
+    135deg,
+    var(--dp-red) 0%,
+    var(--dp-red-dark) 100%
+  );
+  --dp-canvas: var(--kasir-bg-canvas, #f5f6f8);
+  --dp-text: var(--kasir-text-dark, #181a1f);
+  --dp-text-body: #374151;
+  --dp-text-secondary: var(--kasir-text-secondary, #4b5563);
+  --dp-text-muted: var(--kasir-text-muted, #6b7280);
+  --dp-border: var(--kasir-border, rgba(24, 26, 31, 0.1));
+  --dp-border-strong: rgba(24, 26, 31, 0.16);
+  --dp-border-pop: rgba(255, 255, 255, 0.98);
+
+  --dp-radius-card: 18px;
+  --dp-radius-icon: 14px;
+  --dp-radius: var(--kasir-radius-control, 11px);
+
+  --dp-shadow-card:
+    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  --dp-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
+  --dp-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
+  --dp-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
+
+  --dp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dp-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --dp-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dp-transition:
+    transform 0.24s var(--dp-ease-out), background 0.24s var(--dp-ease-out),
+    background-color 0.24s var(--dp-ease-out),
+    border-color 0.24s var(--dp-ease-out), color 0.24s var(--dp-ease-out),
+    box-shadow 0.24s var(--dp-ease-out);
 }
 
-/* HEADER */
+@keyframes dpCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
-.data-pembayaran-page .page-header {
+@keyframes dpSheen {
+  0% {
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* Header Halaman */
+.page-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-}
-
-.data-pembayaran-page .page-header h2 {
-  color: #252525;
-  font-size: 26px;
-}
-
-.data-pembayaran-page .page-header p {
-  font-size: 14px;
-}
-
-/* STATISTIK */
-
-.data-pembayaran-page .stat-card {
-  height: 100%;
-  padding: 22px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #eeeeee;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.data-pembayaran-page .stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-}
-
-.data-pembayaran-page .stat-card-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-}
-
-.data-pembayaran-page .stat-label {
-  color: #777777;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.data-pembayaran-page .stat-card h3 {
-  font-size: 27px;
-  font-weight: 700;
-  color: #252525;
-  margin-bottom: 0;
-}
-
-.data-pembayaran-page .stat-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 23px;
-}
-
-.data-pembayaran-page .stat-menunggu .stat-icon {
-  background: #fff3cd;
-  color: #d69e00;
-}
-
-.data-pembayaran-page .stat-selesai .stat-icon {
-  background: #d1e7dd;
-  color: #198754;
-}
-
-/* CARD */
-
-.data-pembayaran-page .table-card {
-  border: none;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.05);
-}
-
-.data-pembayaran-page .table-card .card-header {
-  background: #ffffff;
-  padding: 20px;
-  border-bottom: 1px solid #eeeeee;
-}
-
-.data-pembayaran-page .table-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
-.data-pembayaran-page .table-heading h5 {
-  color: #252525;
+.page-heading {
+  color: var(--dp-text);
+  font-weight: 800;
+  letter-spacing: -0.35px;
+}
+
+.page-subtitle {
+  color: var(--dp-text-secondary);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Kartu Statistik */
+.stat-card {
+  background: var(--dp-surface-pop);
+  color: var(--dp-text);
+  border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius-card);
+  outline: 1.5px solid var(--dp-border-pop);
+  outline-offset: -1.5px;
+  padding: 18px 20px;
+  box-shadow: var(--dp-shadow-card);
+  animation: dpCardEnter 0.45s var(--dp-ease-out) both;
+  transition: var(--dp-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--dp-gold);
+  outline-color: transparent;
+  color: #ffffff;
+  background: var(--dp-hero-grad);
+  box-shadow: var(--dp-shadow-hover);
+}
+
+.stat-card:hover::after {
+  animation: dpSheen 0.75s var(--dp-ease-out) forwards;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 1;
+}
+
+.stat-menunggu::before {
+  background: linear-gradient(90deg, var(--dp-red) 0%, var(--dp-gold) 100%);
+}
+
+.stat-selesai::before {
+  background: linear-gradient(90deg, var(--dp-gold) 0%, var(--dp-red) 100%);
+}
+
+.stat-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.stat-label {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dp-text-secondary);
+  transition: color 0.2s var(--dp-ease-out);
+}
+
+.stat-card:hover .stat-label {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dp-text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  transition: color 0.2s var(--dp-ease-out);
+}
+
+.stat-card:hover .stat-value {
+  color: #ffffff;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--dp-radius-icon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  transition:
+    transform 0.34s var(--dp-ease-spring),
+    background 0.24s var(--dp-ease-out),
+    color 0.24s var(--dp-ease-out),
+    box-shadow 0.24s var(--dp-ease-out);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.06) rotate(-2deg);
+  color: var(--dp-red-dark);
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--dp-gold);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.stat-menunggu .stat-icon {
+  background: var(--dp-gold-soft);
+  color: var(--dp-red-dark);
+  border: 1px solid var(--dp-gold-border);
+}
+
+.stat-selesai .stat-icon {
+  background: var(--dp-success-soft);
+  color: var(--dp-success);
+  border: 1px solid var(--dp-success-border);
+}
+
+/* Kartu Tabel & Header */
+.table-card {
+  position: relative;
+  background: var(--dp-surface-pop);
+  border: 1px solid var(--dp-border);
+  border-radius: var(--dp-radius-card);
+  outline: 1.5px solid var(--dp-border-pop);
+  outline-offset: -1.5px;
+  box-shadow: var(--dp-shadow-card);
+  animation: dpCardEnter 0.48s var(--dp-ease-out) both;
+  animation-delay: 0.08s;
+  transition:
+    transform 0.3s var(--dp-ease-out),
+    border-color 0.26s var(--dp-ease-out),
+    box-shadow 0.3s var(--dp-ease-out);
+  overflow: hidden;
+}
+
+.table-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(247, 184, 1, 0.75);
+  box-shadow:
+    0 14px 32px rgba(24, 26, 31, 0.1),
+    0 4px 12px rgba(157, 2, 8, 0.08);
+}
+
+.pembayaran-card-header {
+  background: var(--dp-surface);
+  border-bottom: 1px solid var(--dp-border);
+  padding: 18px 22px;
+}
+
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.table-title {
+  color: var(--dp-text);
   font-size: 16px;
+  font-weight: 700;
 }
 
-.data-pembayaran-page .table-heading small {
-  font-size: 12px;
+.table-subtitle {
+  color: var(--dp-text-secondary);
+  font-size: 12.5px;
 }
 
-.data-pembayaran-page .data-count {
-  background: #f1f1f1;
-  color: #555555;
-  padding: 6px 11px;
-  border-radius: 20px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-/* FORM PENCARIAN */
-
-.data-pembayaran-page .input-group-text {
-  background: #ffffff;
-  color: #777777;
-  border-color: #dee2e6;
-}
-
-.data-pembayaran-page .form-control {
-  min-height: 40px;
-  font-size: 13px;
-}
-
-.data-pembayaran-page .form-control:focus {
-  border-color: #dc3545;
-  box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.12);
-}
-
-.data-pembayaran-page .btn {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-/* TABEL */
-
-.data-pembayaran-page .table {
-  font-size: 13px;
-}
-
-.data-pembayaran-page .table thead th {
-  background: #f8f9fa;
-  color: #555555;
+.data-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  padding: 15px 14px;
+  background: var(--dp-gold-soft);
+  color: var(--dp-red-dark);
+  border: 1px solid var(--dp-gold-border);
+  font-variant-numeric: tabular-nums;
+  transition:
+    transform 0.22s var(--dp-ease-spring),
+    background 0.22s var(--dp-ease-out),
+    color 0.22s var(--dp-ease-out);
+}
+
+.table-card:hover .data-count {
+  transform: scale(1.03);
+  color: #ffffff;
+  background: var(--dp-btn-grad);
+  border-color: transparent;
+}
+
+/* Panel Pencarian & Tombol */
+.search-panel {
+  background: var(--dp-canvas);
+  border-bottom: 1px solid var(--dp-border);
+  padding: 14px 22px;
+}
+
+.pembayaran-search-group .input-group-text {
+  background: var(--dp-surface);
+  border: 1.5px solid var(--dp-border-strong);
+  border-right: none;
+  color: var(--dp-red);
+  border-top-left-radius: var(--dp-radius);
+  border-bottom-left-radius: var(--dp-radius);
+}
+
+.pembayaran-search-input {
+  background: var(--dp-surface);
+  border: 1.5px solid var(--dp-border-strong);
+  border-left: none;
+  color: var(--dp-text);
+  font-size: 13.5px;
+  border-top-right-radius: var(--dp-radius);
+  border-bottom-right-radius: var(--dp-radius);
+  transition:
+    border-color 0.22s var(--dp-ease-out),
+    box-shadow 0.22s var(--dp-ease-out),
+    background-color 0.22s var(--dp-ease-out);
+}
+
+.pembayaran-search-input::placeholder {
+  color: var(--dp-text-muted);
+}
+
+.pembayaran-search-input:hover {
+  border-color: rgba(214, 40, 40, 0.45);
+  background-color: #fffdf9;
+}
+
+.pembayaran-search-input:focus {
+  background: var(--dp-surface);
+  color: var(--dp-text);
+  border-color: var(--dp-red);
+  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
+}
+
+.btn-dbesto-primary {
+  background: var(--dp-btn-grad);
+  border: none;
+  border-bottom: 3px solid var(--dp-gold);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: var(--dp-radius);
+  padding: 8px 16px;
+  box-shadow: var(--dp-shadow-btn);
+  transition: var(--dp-transition);
+}
+
+.btn-dbesto-primary:hover,
+.btn-dbesto-primary:focus {
+  transform: translateY(-2px);
+  background: var(--dp-gold);
+  border-bottom-color: rgba(24, 26, 31, 0.25);
+  color: var(--dp-text);
+  box-shadow: var(--dp-shadow-btn-hover);
+}
+
+.btn-dbesto-primary:active {
+  transform: translateY(0) scale(0.98);
+  transition: transform 0.1s var(--dp-ease-in);
+}
+
+.btn-dbesto-reset {
+  background: var(--dp-surface-pop);
+  border: 1.5px solid rgba(214, 40, 40, 0.32);
+  color: var(--dp-red-dark);
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: var(--dp-radius);
+  padding: 8px 14px;
+  transition: var(--dp-transition);
+}
+
+.btn-dbesto-reset:hover {
+  transform: translateY(-2px);
+  background: var(--dp-gold);
+  border-color: var(--dp-gold);
+  color: var(--dp-text);
+  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.24);
+}
+
+.btn-dbesto-reset:active {
+  transform: translateY(0) scale(0.98);
+  transition: transform 0.1s var(--dp-ease-in);
+}
+
+/* Tabel Data */
+.pembayaran-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.pembayaran-table thead th {
+  background: var(--dp-hero-grad);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 13px 16px;
+  border-bottom: none;
   white-space: nowrap;
-  border-bottom: 1px solid #eeeeee;
 }
 
-.data-pembayaran-page .table tbody td {
-  padding: 15px 14px;
+.pembayaran-table tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(24, 26, 31, 0.06);
+  color: var(--dp-text-body);
+  font-size: 13.5px;
   vertical-align: middle;
-  color: #444444;
+  transition:
+    background-color 0.2s var(--dp-ease-out),
+    color 0.2s var(--dp-ease-out);
 }
 
-.data-pembayaran-page .table tbody tr:last-child td {
+.pembayaran-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-.data-pembayaran-page .table-hover tbody tr:hover {
-  background: #fffafa;
+.pembayaran-table tbody tr {
+  background: var(--dp-surface);
+  transition:
+    background-color 0.2s var(--dp-ease-out),
+    box-shadow 0.2s var(--dp-ease-out);
 }
 
-/* IDENTITAS PESANAN */
+.pembayaran-table tbody tr:hover {
+  background: rgba(247, 184, 1, 0.12);
+  box-shadow: inset 3px 0 0 var(--dp-red);
+}
 
-.data-pembayaran-page .kode-pesanan {
-  color: #dc3545;
+.kode-pesanan {
+  display: inline-block;
   font-weight: 700;
+  font-size: 12.5px;
+  color: var(--dp-red-dark);
+  background: var(--dp-red-soft);
+  border: 1px solid var(--dp-red-border);
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+  transition:
+    transform 0.2s var(--dp-ease-spring),
+    background 0.2s var(--dp-ease-out),
+    color 0.2s var(--dp-ease-out);
+}
+
+.pembayaran-table tbody tr:hover .kode-pesanan {
+  transform: scale(1.03);
+  color: #ffffff;
+  background: var(--dp-btn-grad);
+  border-color: transparent;
+}
+
+.nama-pelanggan {
+  font-weight: 600;
+  color: var(--dp-text);
+}
+
+.meja-label {
+  font-weight: 600;
+  color: var(--dp-text-secondary);
+}
+
+.total-harga {
+  font-weight: 800;
+  color: var(--dp-red-dark);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.data-pembayaran-page .nama-pelanggan {
+.waktu-tanggal {
   font-weight: 600;
-  color: #333333;
+  font-size: 13px;
+  color: var(--dp-text);
+  font-variant-numeric: tabular-nums;
 }
 
-.data-pembayaran-page .total-harga {
+.waktu-jam {
+  color: var(--dp-text-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-dash {
+  color: var(--dp-text-muted);
+  font-weight: 600;
+}
+
+/* Badge Layanan, Status & Metode Pembayaran (Kontras Terjamin) */
+.layanan-badge,
+.status-badge,
+.metode-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
   font-weight: 700;
-  color: #252525;
+  line-height: 1.2;
   white-space: nowrap;
+  transition: transform 0.2s var(--dp-ease-spring);
 }
 
-.data-pembayaran-page .meja-label {
-  font-weight: 500;
-  white-space: nowrap;
+.pembayaran-table tbody tr:hover .layanan-badge,
+.pembayaran-table tbody tr:hover .status-badge,
+.pembayaran-table tbody tr:hover .metode-badge {
+  transform: scale(1.03);
 }
 
-.data-pembayaran-page .waktu-tanggal {
-  font-weight: 600;
-  white-space: nowrap;
+.layanan-dinein {
+  background: var(--dp-gold-soft);
+  color: var(--dp-amber);
+  border: 1px solid var(--dp-gold-border);
 }
 
-.data-pembayaran-page .waktu-jam {
-  color: #888888;
-  font-size: 11px;
+.layanan-takeaway {
+  background: var(--dp-info-soft);
+  color: var(--dp-info-dark);
+  border: 1px solid var(--dp-info-border);
 }
 
-/* BADGE LAYANAN */
-
-.data-pembayaran-page .badge {
-  padding: 7px 10px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
+.status-dikonfirmasi {
+  background: var(--dp-gold-soft);
+  color: var(--dp-amber);
+  border: 1px solid var(--dp-gold-border);
 }
 
-.data-pembayaran-page .layanan-dinein {
-  background: #e7f1ff;
-  color: #0d6efd;
+.status-diproses {
+  background: var(--dp-red-soft);
+  color: var(--dp-red-dark);
+  border: 1px solid var(--dp-red-border);
 }
 
-.data-pembayaran-page .layanan-takeaway {
-  background: #fff0df;
-  color: #c56a00;
+.status-selesai {
+  background: var(--dp-success-soft);
+  color: var(--dp-success);
+  border: 1px solid var(--dp-success-border);
 }
 
-/* BADGE STATUS PESANAN */
-
-.data-pembayaran-page .status-dikonfirmasi {
-  background: #e7f1ff;
-  color: #0d6efd;
+.metode-tunai {
+  background: var(--dp-success-soft);
+  color: var(--dp-success);
+  border: 1px solid var(--dp-success-border);
 }
 
-.data-pembayaran-page .status-diproses {
-  background: #fff3cd;
-  color: #997404;
+.metode-qris {
+  background: var(--dp-info-soft);
+  color: var(--dp-info-dark);
+  border: 1px solid var(--dp-info-border);
 }
 
-.data-pembayaran-page .status-selesai {
-  background: #d1e7dd;
-  color: #146c43;
+.metode-lainnya {
+  background: #eef0f4;
+  color: var(--dp-text-secondary);
+  border: 1px solid rgba(24, 26, 31, 0.14);
 }
 
-/* METODE PEMBAYARAN */
-
-.data-pembayaran-page .metode-tunai {
-  background: #d1e7dd;
-  color: #146c43;
-}
-
-.data-pembayaran-page .metode-qris {
-  background: #e7e3ff;
-  color: #5941a9;
-}
-
-/* TOMBOL AKSI */
-
-.data-pembayaran-page .action-buttons {
-  min-width: 90px;
-}
-
-.data-pembayaran-page .action-buttons .btn {
-  white-space: nowrap;
-}
-
-/* DATA KOSONG */
-
-.data-pembayaran-page .empty-state {
-  text-align: center;
-  padding: 45px 15px !important;
-  color: #777777;
-}
-
-.data-pembayaran-page .empty-icon {
-  font-size: 38px;
-  color: #cccccc;
-}
-
-.data-pembayaran-page .empty-state p {
-  color: #444444;
-  font-size: 14px;
-}
-
-.data-pembayaran-page .empty-state small {
+/* Tombol Aksi di Baris Tabel */
+.action-buttons .btn {
+  border-radius: 9px;
+  font-weight: 700;
   font-size: 12px;
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: var(--dp-transition);
 }
 
-/* RESPONSIVE */
+.action-buttons .btn:active {
+  transform: translateY(0) scale(0.97);
+  transition: transform 0.1s var(--dp-ease-in);
+}
 
-@media (max-width: 768px) {
-  .data-pembayaran-page .page-header h2 {
-    font-size: 22px;
+.btn-aksi-tunai {
+  background: var(--dp-success);
+  border: 1px solid var(--dp-success-dark);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(21, 128, 61, 0.18);
+}
+
+.btn-aksi-tunai:hover,
+.btn-aksi-tunai:focus {
+  transform: translateY(-2px);
+  background: var(--dp-gold);
+  border-color: var(--dp-gold);
+  color: var(--dp-text);
+  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.25);
+}
+
+.btn-aksi-qris {
+  background: var(--dp-btn-grad);
+  border: none;
+  border-bottom: 2px solid var(--dp-gold);
+  color: #ffffff;
+  box-shadow: var(--dp-shadow-btn);
+}
+
+.btn-aksi-qris:hover,
+.btn-aksi-qris:focus {
+  transform: translateY(-2px);
+  background: var(--dp-gold);
+  border-bottom-color: rgba(24, 26, 31, 0.25);
+  color: var(--dp-text);
+  box-shadow: var(--dp-shadow-btn-hover);
+}
+
+.btn-aksi-detail {
+  background: var(--dp-surface-pop);
+  border: 1.5px solid rgba(214, 40, 40, 0.3);
+  color: var(--dp-red-dark);
+}
+
+.btn-aksi-detail:hover,
+.btn-aksi-detail:focus {
+  transform: translateY(-2px);
+  background: var(--dp-gold);
+  border-color: var(--dp-gold);
+  color: var(--dp-text);
+  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.24);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 44px 20px !important;
+  background: var(--dp-cream);
+}
+
+.empty-icon {
+  font-size: 34px;
+  color: var(--dp-red);
+}
+
+.empty-title {
+  color: var(--dp-text);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.empty-desc {
+  color: var(--dp-text-secondary);
+}
+
+@media (max-width: 767.98px) {
+  .pembayaran-card-header,
+  .search-panel {
+    padding: 14px 16px;
   }
 
-  .data-pembayaran-page .stat-card {
-    padding: 17px;
+  .pembayaran-table thead th,
+  .pembayaran-table tbody td {
+    padding: 11px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .stat-card::after,
+  .stat-label,
+  .stat-value,
+  .stat-icon,
+  .table-card,
+  .data-count,
+  .pembayaran-search-input,
+  .btn-dbesto-primary,
+  .btn-dbesto-reset,
+  .pembayaran-table tbody td,
+  .pembayaran-table tbody tr,
+  .kode-pesanan,
+  .layanan-badge,
+  .status-badge,
+  .metode-badge,
+  .action-buttons .btn {
+    animation: none !important;
+    transition: none !important;
   }
 
-  .data-pembayaran-page .stat-card h3 {
-    font-size: 23px;
-  }
-
-  .data-pembayaran-page .table-card .card-header {
-    padding: 16px;
-  }
-
-  .data-pembayaran-page .table-heading {
-    align-items: flex-start;
+  .stat-card:hover,
+  .stat-card:hover .stat-icon,
+  .table-card:hover,
+  .table-card:hover .data-count,
+  .btn-dbesto-primary:hover,
+  .btn-dbesto-reset:hover,
+  .pembayaran-table tbody tr:hover .kode-pesanan,
+  .pembayaran-table tbody tr:hover .layanan-badge,
+  .pembayaran-table tbody tr:hover .status-badge,
+  .pembayaran-table tbody tr:hover .metode-badge,
+  .btn-aksi-tunai:hover,
+  .btn-aksi-qris:hover,
+  .btn-aksi-detail:hover {
+    transform: none;
   }
 }

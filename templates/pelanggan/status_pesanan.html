@@ -1,272 +1,181 @@
-
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Status Pesanan - Resto D'Besto</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Status Pesanan - Resto D'Besto</title>
+        <link rel="stylesheet"
+              href="{% static 'pelanggan/css/status_pesanan.css' %}">
 
-    <link rel="stylesheet" href="{% static 'pelanggan/css/status_pesanan.css' %}">
-</head>
-<body>
-
-<div class="status-container">
-
-    <!-- HEADER -->
-    <header class="status-header">
-        <h1>Resto D'Besto</h1>
-        <p>Pantau status pesanan Anda</p>
-    </header>
-
-    <!-- INFORMASI PESANAN -->
-    <section class="order-card">
-
-        <div class="order-heading">
-            <div>
-                <span class="label">Kode Pesanan</span>
-                <h2>{{ pesanan.kode_pesanan }}</h2>
-            </div>
-
-            <span class="status-badge
-                {% if pesanan.status_pesanan == 'SELESAI' %}selesai
-                {% elif pesanan.status_pesanan == 'DIBATALKAN' %}dibatalkan
-                {% elif pesanan.status_pesanan == 'DIPROSES' %}diproses
-                {% elif pesanan.status_pesanan == 'DIKONFIRMASI' %}dikonfirmasi
-                {% else %}menunggu{% endif %}">
-                {{ pesanan.get_status_pesanan_display }}
-            </span>
-        </div>
-
-        <div class="customer-info">
-            <p><strong>Nama:</strong> {{ pesanan.nama_pelanggan }}</p>
-
-            {% if pesanan.meja %}
-                <p><strong>Meja:</strong> {{ pesanan.meja.nomor }}</p>
-            {% endif %}
-
-            <p>
-                <strong>Layanan:</strong>
-                {{ pesanan.get_jenis_layanan_display }}
-            </p>
-        </div>
-
-        <div class="divider"></div>
-
-        <h3>Detail Pesanan</h3>
-
-        <div class="order-items">
-            {% for detail in pesanan.detail_pesanan.all %}
-                <div class="item-row">
+          <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+        <!-- Bootstrap Icons (WAJIB agar bi-plus, bi-dash, bi-basket2 muncul) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+        <!-- CSS Token Resto d'Besto -->
+        <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+    </head>
+    <body>
+        <div class="status-container">
+            <!-- HEADER -->
+            <header class="status-header">
+                <h1>Resto D'Besto</h1>
+                <p>Pantau status pesanan Anda</p>
+            </header>
+            <!-- INFORMASI PESANAN -->
+            <section class="order-card">
+                <div class="order-heading">
                     <div>
-                        <strong>{{ detail.menu.nama }}</strong>
-                        <p>
-                            {{ detail.jumlah }} x
-                            Rp {{ detail.harga_satuan|floatformat:0 }}
+                        <span class="label">Kode Pesanan</span>
+                        <h2>{{ pesanan.kode_pesanan }}</h2>
+                    </div>
+                    <span class="status-badge {% if pesanan.status_pesanan == 'SELESAI' %}selesai {% elif pesanan.status_pesanan == 'DIBATALKAN' %}dibatalkan {% elif pesanan.status_pesanan == 'DIPROSES' %}diproses {% elif pesanan.status_pesanan == 'DIKONFIRMASI' %}dikonfirmasi {% else %}menunggu{% endif %}">
+                        {{ pesanan.get_status_pesanan_display }}
+                    </span>
+                </div>
+                <div class="customer-info">
+                    <p><strong>Nama:</strong> {{ pesanan.nama_pelanggan }}</p>
+                    {% if pesanan.meja %}
+                        <p><strong>Meja:</strong> {{ pesanan.meja.nomor }}</p>
+                    {% endif %}
+                    <p>
+                        <strong>Layanan:</strong>
+                        {{ pesanan.get_jenis_layanan_display }}
+                    </p>
+                </div>
+                <div class="divider"></div>
+                <h3>Detail Pesanan</h3>
+                <div class="order-items">
+                    {% for detail in pesanan.detail_pesanan.all %}
+                        <div class="item-row">
+                            <div>
+                                <strong>{{ detail.menu.nama }}</strong>
+                                <p>
+                                    {{ detail.jumlah }} x
+                                    Rp {{ detail.harga_satuan|floatformat:0 }}
+                                </p>
+                            </div>
+                            <strong>Rp {{ detail.subtotal|floatformat:0 }}</strong>
+                        </div>
+                    {% empty %}
+                        <p>Belum ada detail pesanan.</p>
+                    {% endfor %}
+                </div>
+                <div class="total-row">
+                    <span>Total Pembayaran</span>
+                    <strong>Rp {{ pesanan.total_harga|floatformat:0 }}</strong>
+                </div>
+            </section>
+            <!-- PILIHAN PEMBAYARAN -->
+            <section class="tracking-card payment-card">
+                <h3>Pembayaran Pesanan</h3>
+                {% if pesanan.status_pesanan == "DIBATALKAN" %}
+                    <div class="cancelled-message">Pesanan dibatalkan. Pembayaran tidak dapat dilakukan.</div>
+                {% elif pesanan.status_pesanan == "MENUNGGU_KONFIRMASI" %}
+                    <p>
+                        Pesanan sedang menunggu konfirmasi kasir.
+                        Silakan tunggu sebelum melakukan pembayaran.
+                    </p>
+                {% elif pesanan.pembayaran.status_pembayaran == "BERHASIL" %}
+                    <div class="payment-success">
+                        <strong>Pembayaran Berhasil</strong>
+                        <p>Pembayaran Anda sudah diterima. Terima kasih!</p>
+                    </div>
+                {% elif pesanan.pembayaran.status_pembayaran == "MENUNGGU" %}
+                    <p>Pembayaran Anda masih menunggu penyelesaian.</p>
+                    {% if pesanan.pembayaran.metode_pembayaran == "SNAP" %}
+                        <a href="{{ pesanan.pembayaran.url_pembayaran }}" class="payment-button">Lanjutkan Pembayaran</a>
+                        <p class="payment-note">
+                            Klik tombol di atas untuk melanjutkan pembayaran
+                            melalui Midtrans.
                         </p>
+                    {% else %}
+                        <div class="cashier-payment">
+                            <strong>Pembayaran Melalui Kasir</strong>
+                            <p>
+                                Silakan selesaikan pembayaran melalui kasir.
+                                Tunjukkan kode pesanan:
+                            </p>
+                            <strong>{{ pesanan.kode_pesanan }}</strong>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <p>Silakan pilih metode pembayaran yang Anda inginkan.</p>
+                    <div class="payment-options">
+                        <!-- PEMBAYARAN MANDIRI -->
+                        <div class="payment-option">
+                            <div class="payment-icon">QR</div>
+                            <h4>Bayar Sendiri</h4>
+                            <p>
+                                Lakukan pembayaran secara mandiri melalui
+                                halaman pembayaran Midtrans.
+                            </p>
+                            <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}"
+                               class="payment-button">Bayar Sekarang</a>
+                        </div>
+                        <!-- PEMBAYARAN KASIR -->
+                        <div class="payment-option cashier-option">
+                            <div class="payment-icon">Rp</div>
+                            <h4>Bayar melalui Kasir</h4>
+                            <p>
+                                Datang ke kasir dan tunjukkan kode pesanan
+                                untuk melakukan pembayaran.
+                            </p>
+                            <div class="cashier-payment">
+                                <strong>Kode Pesanan</strong>
+                                <p>{{ pesanan.kode_pesanan }}</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <strong>
-                        Rp {{ detail.subtotal|floatformat:0 }}
-                    </strong>
-                </div>
-            {% empty %}
-                <p>Belum ada detail pesanan.</p>
-            {% endfor %}
-        </div>
-
-        <div class="total-row">
-            <span>Total Pembayaran</span>
-            <strong>Rp {{ pesanan.total_harga|floatformat:0 }}</strong>
-        </div>
-
-    </section>
-
-    <!-- PILIHAN PEMBAYARAN -->
-    <section class="tracking-card payment-card">
-
-        <h3>Pembayaran Pesanan</h3>
-
-        {% if pesanan.status_pesanan == "DIBATALKAN" %}
-
-            <div class="cancelled-message">
-                Pesanan dibatalkan. Pembayaran tidak dapat dilakukan.
-            </div>
-
-        {% elif pesanan.status_pesanan == "MENUNGGU_KONFIRMASI" %}
-
-            <p>
-                Pesanan sedang menunggu konfirmasi kasir.
-                Silakan tunggu sebelum melakukan pembayaran.
-            </p>
-
-        {% elif pesanan.pembayaran.status_pembayaran == "BERHASIL" %}
-
-            <div class="payment-success">
-                <strong>Pembayaran Berhasil</strong>
-                <p>
-                    Pembayaran Anda sudah diterima. Terima kasih!
-                </p>
-            </div>
-
-        {% elif pesanan.pembayaran.status_pembayaran == "MENUNGGU" %}
-
-            <p>
-                Pembayaran Anda masih menunggu penyelesaian.
-            </p>
-
-            {% if pesanan.pembayaran.metode_pembayaran == "SNAP" %}
-
-                <a
-                    href="{{ pesanan.pembayaran.url_pembayaran }}"
-                    class="payment-button"
-                >
-                    Lanjutkan Pembayaran
-                </a>
-
-                <p class="payment-note">
-                    Klik tombol di atas untuk melanjutkan pembayaran
-                    melalui Midtrans.
-                </p>
-
-            {% else %}
-
-                <div class="cashier-payment">
-                    <strong>Pembayaran Melalui Kasir</strong>
-                    <p>
-                        Silakan selesaikan pembayaran melalui kasir.
-                        Tunjukkan kode pesanan:
-                    </p>
-                    <strong>{{ pesanan.kode_pesanan }}</strong>
-                </div>
-
-            {% endif %}
-
-        {% else %}
-
-            <p>
-                Silakan pilih metode pembayaran yang Anda inginkan.
-            </p>
-
-            <div class="payment-options">
-
-                <!-- PEMBAYARAN MANDIRI -->
-                <div class="payment-option">
-                    <div class="payment-icon">QR</div>
-
-                    <h4>Bayar Sendiri</h4>
-
-                    <p>
-                        Lakukan pembayaran secara mandiri melalui
-                        halaman pembayaran Midtrans.
-                    </p>
-
-                    <a
-                        href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}"
-                        class="payment-button"
-                    >
-                        Bayar Sekarang
-                    </a>
-                </div>
-
-                <!-- PEMBAYARAN KASIR -->
-                <div class="payment-option cashier-option">
-                    <div class="payment-icon">Rp</div>
-
-                    <h4>Bayar melalui Kasir</h4>
-
-                    <p>
-                        Datang ke kasir dan tunjukkan kode pesanan
-                        untuk melakukan pembayaran.
-                    </p>
-
-                    <div class="cashier-payment">
-                        <strong>Kode Pesanan</strong>
-                        <p>{{ pesanan.kode_pesanan }}</p>
+                {% endif %}
+            </section>
+            <!-- PELACAKAN PESANAN -->
+            <section class="tracking-card">
+                <h3>Perjalanan Pesanan</h3>
+                {% if pesanan.status_pesanan == "DIBATALKAN" %}
+                    <div class="cancelled-message">
+                        Pesanan ini telah dibatalkan. Silakan hubungi kasir
+                        jika membutuhkan informasi lebih lanjut.
                     </div>
-                </div>
-
-            </div>
-
-        {% endif %}
-
-    </section>
-
-    <!-- PELACAKAN PESANAN -->
-    <section class="tracking-card">
-
-        <h3>Perjalanan Pesanan</h3>
-
-        {% if pesanan.status_pesanan == "DIBATALKAN" %}
-
-            <div class="cancelled-message">
-                Pesanan ini telah dibatalkan. Silakan hubungi kasir
-                jika membutuhkan informasi lebih lanjut.
-            </div>
-
-        {% else %}
-
-            <div class="tracking-step
-                {% if pesanan.status_pesanan == 'MENUNGGU_KONFIRMASI' %}active{% endif %}
-                {% if pesanan.status_pesanan == 'DIKONFIRMASI' or pesanan.status_pesanan == 'DIPROSES' or pesanan.status_pesanan == 'SELESAI' %}done{% endif %}">
-
-                <span class="step-number">1</span>
-
-                <div>
-                    <strong>Menunggu Konfirmasi</strong>
-                    <p>Pesanan sedang menunggu konfirmasi kasir.</p>
-                </div>
-            </div>
-
-            <div class="tracking-step
-                {% if pesanan.status_pesanan == 'DIKONFIRMASI' %}active{% endif %}
-                {% if pesanan.status_pesanan == 'DIPROSES' or pesanan.status_pesanan == 'SELESAI' %}done{% endif %}">
-
-                <span class="step-number">2</span>
-
-                <div>
-                    <strong>Dikonfirmasi</strong>
-                    <p>Pesanan sudah dikonfirmasi oleh kasir.</p>
-                </div>
-            </div>
-
-            <div class="tracking-step
-                {% if pesanan.status_pesanan == 'DIPROSES' %}active{% endif %}
-                {% if pesanan.status_pesanan == 'SELESAI' %}done{% endif %}">
-
-                <span class="step-number">3</span>
-
-                <div>
-                    <strong>Sedang Diproses</strong>
-                    <p>Pesanan sedang disiapkan oleh dapur.</p>
-                </div>
-            </div>
-
-            <div class="tracking-step
-                {% if pesanan.status_pesanan == 'SELESAI' %}active done{% endif %}">
-
-                <span class="step-number">4</span>
-
-                <div>
-                    <strong>Selesai</strong>
-                    <p>Pesanan Anda sudah selesai disiapkan.</p>
-                </div>
-            </div>
-
-        {% endif %}
-
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="status-footer">
-        <p>Terima kasih telah memesan di Resto D'Besto.</p>
-        <small>Status pesanan diperbarui otomatis setiap 5 detik.</small>
-    </footer>
-
-</div>
-
-<script src="{% static 'pelanggan/js/status_pesanan.js' %}"></script>
-
-</body>
+                {% else %}
+                    <div class="tracking-step {% if pesanan.status_pesanan == 'MENUNGGU_KONFIRMASI' %}active{% endif %} {% if pesanan.status_pesanan == 'DIKONFIRMASI' or pesanan.status_pesanan == 'DIPROSES' or pesanan.status_pesanan == 'SELESAI' %}done{% endif %}">
+                        <span class="step-number">1</span>
+                        <div>
+                            <strong>Menunggu Konfirmasi</strong>
+                            <p>Pesanan sedang menunggu konfirmasi kasir.</p>
+                        </div>
+                    </div>
+                    <div class="tracking-step {% if pesanan.status_pesanan == 'DIKONFIRMASI' %}active{% endif %} {% if pesanan.status_pesanan == 'DIPROSES' or pesanan.status_pesanan == 'SELESAI' %}done{% endif %}">
+                        <span class="step-number">2</span>
+                        <div>
+                            <strong>Dikonfirmasi</strong>
+                            <p>Pesanan sudah dikonfirmasi oleh kasir.</p>
+                        </div>
+                    </div>
+                    <div class="tracking-step {% if pesanan.status_pesanan == 'DIPROSES' %}active{% endif %} {% if pesanan.status_pesanan == 'SELESAI' %}done{% endif %}">
+                        <span class="step-number">3</span>
+                        <div>
+                            <strong>Sedang Diproses</strong>
+                            <p>Pesanan sedang disiapkan oleh dapur.</p>
+                        </div>
+                    </div>
+                    <div class="tracking-step {% if pesanan.status_pesanan == 'SELESAI' %}active done{% endif %}">
+                        <span class="step-number">4</span>
+                        <div>
+                            <strong>Selesai</strong>
+                            <p>Pesanan Anda sudah selesai disiapkan.</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </section>
+            <!-- FOOTER -->
+            <footer class="status-footer">
+                <p>Terima kasih telah memesan di Resto D'Besto.</p>
+                <small>Status pesanan diperbarui otomatis setiap 5 detik.</small>
+            </footer>
+        </div>
+        <script src="{% static 'pelanggan/js/status_pesanan.js' %}"></script>
+    </body>
 </html>

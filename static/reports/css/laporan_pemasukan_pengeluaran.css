@@ -1,0 +1,373 @@
+.cashflow-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cashflow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cashflow-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary, #181a1f);
+}
+
+.cashflow-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.cashflow-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.cashflow-kpi-card {
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cashflow-kpi-card .kpi-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #4b5563;
+}
+
+.cashflow-kpi-card .kpi-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary, #181a1f);
+}
+
+.cashflow-kpi-card small {
+  font-size: 0.75rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.cashflow-kpi-card.kpi-income {
+  border-left: 4px solid #16a34a;
+}
+
+.cashflow-kpi-card.kpi-income .kpi-label,
+.cashflow-kpi-card.kpi-income .kpi-value {
+  color: #15803d;
+}
+
+.cashflow-kpi-card.kpi-expense {
+  border-left: 4px solid var(--brand-red, #d9232e);
+}
+
+.cashflow-kpi-card.kpi-expense .kpi-label,
+.cashflow-kpi-card.kpi-expense .kpi-value {
+  color: var(--brand-red, #d9232e);
+}
+
+.cashflow-kpi-card.kpi-balance-positive {
+  border-left: 4px solid #2563eb;
+}
+
+.cashflow-kpi-card.kpi-balance-positive .kpi-label,
+.cashflow-kpi-card.kpi-balance-positive .kpi-value {
+  color: #1d4ed8;
+}
+
+.cashflow-kpi-card.kpi-balance-negative {
+  border-left: 4px solid #e86f1c;
+}
+
+.cashflow-kpi-card.kpi-balance-negative .kpi-label,
+.cashflow-kpi-card.kpi-balance-negative .kpi-value {
+  color: #c25910;
+}
+
+.cashflow-panel {
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.cashflow-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle, #eef0f4);
+  background: #fcfcfd;
+}
+
+.cashflow-panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary, #181a1f);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cashflow-panel-header h3 i {
+  color: var(--brand-red, #d9232e);
+}
+
+.cashflow-panel-header p {
+  margin: 0.2rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.cashflow-panel-body {
+  padding: 1.25rem;
+}
+
+.cashflow-filter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.filter-group label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary, #374151);
+}
+
+.filter-group input,
+.filter-group select {
+  height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border-input, #d1d5db);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--text-primary, #181a1f);
+  background: #ffffff;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: var(--brand-red, #d9232e);
+  box-shadow: 0 0 0 3px rgba(217, 35, 46, 0.12);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-filter-cashflow,
+.btn-reset-cashflow {
+  height: 40px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-filter-cashflow {
+  background: var(--brand-red, #d9232e);
+  color: #ffffff;
+}
+
+.btn-filter-cashflow:hover {
+  background: #b91c26;
+}
+
+.btn-reset-cashflow {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.btn-reset-cashflow:hover {
+  background: #e5e7eb;
+}
+
+.cashflow-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: rgba(217, 35, 46, 0.1);
+  color: var(--brand-red, #d9232e);
+  font-variant-numeric: tabular-nums;
+}
+
+.charts-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.chart-subcard {
+  border: 1px solid var(--border-subtle, #eef0f4);
+  border-radius: 12px;
+  padding: 1rem;
+  background: #ffffff;
+}
+
+.chart-subcard-header {
+  margin-bottom: 0.75rem;
+}
+
+.chart-subcard-header h4 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary, #181a1f);
+}
+
+.chart-subcard-header span {
+  font-size: 0.75rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.chart-panel {
+  position: relative;
+  height: 260px;
+}
+
+.cashflow-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cashflow-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.cashflow-table th,
+.cashflow-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-subtle, #eef0f4);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.cashflow-table thead th {
+  background: #f8f9fb;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.cashflow-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.waktu-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #4b5563;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mutasi-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.mutasi-badge.badge-income {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+}
+
+.mutasi-badge.badge-expense {
+  background: rgba(217, 35, 46, 0.12);
+  color: var(--brand-red, #d9232e);
+}
+
+.nominal-income,
+.nominal-expense {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nominal-income {
+  color: #15803d;
+}
+
+.nominal-expense {
+  color: var(--brand-red, #d9232e);
+}
+
+.cashflow-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.cashflow-empty .empty-icon {
+  font-size: 2rem;
+  color: #9ca3af;
+  margin-bottom: 0.5rem;
+}
+
+.cashflow-empty h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.cashflow-empty p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+@media (max-width: 992px) {
+  .cashflow-kpi-grid,
+  .cashflow-filter,
+  .charts-grid-two {
+    grid-template-columns: 1fr;
+  }
+}
