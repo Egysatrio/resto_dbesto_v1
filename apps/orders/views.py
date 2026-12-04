@@ -1964,20 +1964,26 @@ def status_pesanan_pelanggan(request, token):
     pembayaran = Pembayaran.objects.filter(pesanan=pesanan).first()
     if pembayaran and pembayaran.metode_pembayaran == "SNAP" and pembayaran.status_pembayaran == "MENUNGGU":
         try:
-            from apps.payments.midtrans_service import get_midtrans_snap_client
+            from apps.payments.views import _status_midtrans_terverifikasi
 
-            status_midtrans = get_midtrans_snap_client().transactions.status(pesanan.kode_pesanan)
-            transaction_status = status_midtrans.get("transaction_status", "")
-            if transaction_status in ("settlement", "capture"):
-                Pembayaran.objects.filter(id=pembayaran.id, status_pembayaran="MENUNGGU").update(
+            status_midtrans = _status_midtrans_terverifikasi(pembayaran, pesanan)
+            if status_midtrans and status_midtrans.lower() in {"settlement", "capture"}:
+                Pembayaran.objects.filter(id=pembayaran.id).update(
                     status_pembayaran="BERHASIL",
                     waktu_pembayaran=timezone.now(),
                     catatan="Pembayaran Midtrans berhasil diverifikasi (status pelanggan).",
                 )
                 pembayaran.refresh_from_db(fields=["status_pembayaran"])
-        except Exception:
+        except Exception as error:
             # Jika Midtrans tidak dapat dihubungi, tetap kembalikan status dari DB
-            pass
+            # Log error untuk debugging (tidak menghentikan alur pengguna)
+            import logging
+            logger = logging.getLogger(__name__)
+            logger.error(
+                "Gagal verifikasi Midtrans status pelanggan %s: %s",
+                pesanan.kode_pesanan,
+                str(error),
+            )
 
     # Pastikan relasi pembayaran terbaru tersedia untuk template
     pesanan = Pesanan.objects.prefetch_related("detail_pesanan__menu").select_related("meja", "pembayaran").get(id=pesanan.id)
