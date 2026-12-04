@@ -97,7 +97,7 @@
 
                     </div>
 
-                    <form method="post">
+                    <form method="post" data-confirm="Apakah Anda yakin ingin mengakhiri shift?" data-confirm-title="Konfirmasi Selesai Shift" data-confirm-ok="Ya, Selesai" data-confirm-ok-color="#b71c1c">
 
                         {% csrf_token %}
 
@@ -133,6 +133,8 @@
 
 </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{% static 'js/sweetalert_confirm.js' %}"></script>
 </body>
 
 </html>

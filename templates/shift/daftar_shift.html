@@ -188,7 +188,7 @@
                                         method="post"
                                         action="{% url 'ubah_status_shift' item.id %}"
                                         class="form-status-shift"
-                                    >
+                                     data-confirm="Ubah status aktif shift ini?" data-confirm-title="Konfirmasi Status Shift" data-confirm-ok="Ya, Ubah" data-confirm-ok-color="#b71c1c">
                                         {% csrf_token %}
 
                                         {% if item.status_aktif %}

@@ -2042,3 +2042,35 @@ class PembayaranSnapPelangganTests(TestCase):
                     sebelum,
                 )
                 list(get_messages(response.wsgi_request))
+class StatusPesananPelangganSnapTests(TestCase):
+
+    def setUp(self):
+        self.pesanan = Pesanan.objects.create(
+            kode_pesanan="ORD-STATUS-001",
+            nama_pelanggan="Budi",
+            jenis_layanan="DINE_IN",
+            sumber_pesanan="PELANGGAN",
+            status_pesanan="DIKONFIRMASI",
+            total_harga=Decimal("15000"),
+        )
+        self.pembayaran = Pembayaran.objects.create(
+            pesanan=self.pesanan,
+            metode_pembayaran="SNAP",
+            status_pembayaran="BERHASIL",
+            jumlah_bayar=Decimal("15000"),
+            referensi_transaksi="token-snap-status-001",
+            url_pembayaran="",
+            waktu_pembayaran=timezone.now(),
+        )
+        self.url_status = reverse(
+            "status_pesanan_pelanggan",
+            kwargs={"token": self.pesanan.token_pelanggan},
+        )
+
+    def test_status_page_shows_berhasil_and_no_buttons(self):
+        response = self.client.get(self.url_status)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Pembayaran Berhasil")
+        self.assertNotContains(response, "Bayar Sekarang")
+        self.assertNotContains(response, "Lanjutkan Pembayaran")

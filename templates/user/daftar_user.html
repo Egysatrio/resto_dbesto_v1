@@ -209,7 +209,7 @@
                                     method="post"
                                     action="{% url 'ubah_status_user' akun.id %}"
                                     class="form-status-user"
-                                >
+                                 data-confirm="Ubah status aktif user ini?" data-confirm-title="Konfirmasi Status User" data-confirm-ok="Ya, Ubah" data-confirm-ok-color="#b71c1c">
                                     {% csrf_token %}
 
                                     <button

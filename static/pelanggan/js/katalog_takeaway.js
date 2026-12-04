@@ -251,30 +251,66 @@ document.addEventListener("DOMContentLoaded", function () {
   // KIRIM PESANAN TAKE AWAY KE DJANGO
   // =====================================
 
+  function showSwal(options, fallbackMessage) {
+    if (window.Swal && typeof window.Swal.fire === "function") {
+      return window.Swal.fire(options);
+    }
+    if (fallbackMessage) alert(fallbackMessage);
+    return Promise.resolve({ isConfirmed: true });
+  }
+
   btnSubmitOrder.addEventListener("click", async function () {
     if (sedangMengirim) return;
 
     const nama = namaPelanggan.value.trim();
 
     if (!nama) {
-      alert("Silakan masukkan nama pemesan.");
+      await showSwal({
+        icon: "warning",
+        title: "Nama pemesan belum diisi",
+        text: "Silakan masukkan nama pemesan.",
+        confirmButtonColor: "#d62828",
+      }, "Silakan masukkan nama pemesan.");
 
       cartOverlay.classList.remove("show");
-
       namaPelanggan.focus();
 
       return;
     }
 
     if (!Object.keys(cart).length) {
-      alert("Keranjang masih kosong.");
-
+      await showSwal({
+        icon: "warning",
+        title: "Keranjang kosong",
+        text: "Pilih menu terlebih dahulu.",
+        confirmButtonColor: "#d62828",
+      }, "Keranjang masih kosong.");
       return;
     }
 
     if (!orderUrl || !csrfToken) {
-      alert("Informasi pesanan tidak lengkap. Silakan muat ulang halaman.");
+      await showSwal({
+        icon: "error",
+        title: "Data tidak lengkap",
+        text: "Informasi pesanan tidak lengkap. Silakan muat ulang halaman.",
+        confirmButtonColor: "#d62828",
+      }, "Informasi pesanan tidak lengkap. Silakan muat ulang halaman.");
+      return;
+    }
 
+    const konfirmasi = await showSwal({
+      icon: "question",
+      title: "Kirim Pesanan?",
+      text: "Pastikan pesanan Anda sudah benar sebelum dikirim.",
+      showCancelButton: true,
+      confirmButtonText: "Ya, Kirim",
+      cancelButtonText: "Periksa Lagi",
+      confirmButtonColor: "#d62828",
+      cancelButtonColor: "#6c757d",
+      reverseButtons: true,
+    }, null);
+
+    if (!konfirmasi || !konfirmasi.isConfirmed) {
       return;
     }
 
@@ -326,9 +362,22 @@ document.addEventListener("DOMContentLoaded", function () {
         );
       }
 
+      await showSwal({
+        icon: "success",
+        title: "Pesanan Berhasil",
+        text: "Pesanan Anda berhasil dikirim. Mengarahkan ke halaman status...",
+        timer: 1200,
+        showConfirmButton: false,
+      }, null);
+
       window.location.href = result.status_url;
     } catch (error) {
-      alert(error.message || "Terjadi kesalahan saat mengirim pesanan.");
+      await showSwal({
+        icon: "error",
+        title: "Gagal Mengirim",
+        text: error.message || "Terjadi kesalahan saat mengirim pesanan.",
+        confirmButtonColor: "#d62828",
+      }, error.message || "Terjadi kesalahan saat mengirim pesanan.");
 
       sedangMengirim = false;
 

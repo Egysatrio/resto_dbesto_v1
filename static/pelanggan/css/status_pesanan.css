@@ -350,6 +350,15 @@ body {
   transform: scale(0.98);
 }
 
+.payment-button-secondary {
+  background: #6c757d;
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.22);
+}
+
+.payment-button-secondary:active {
+  background: #5a6268;
+}
+
 .payment-note {
   margin: 8px 0 0;
   font-size: 11px;

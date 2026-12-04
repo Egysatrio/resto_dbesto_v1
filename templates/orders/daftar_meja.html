@@ -158,7 +158,7 @@ Daftar Meja
                                 method="post"
                                 action="{% url 'ubah_status_meja' data.id %}"
                                 class="meja-status-form"
-                            >
+                             data-confirm="Ubah status meja ini?" data-confirm-title="Konfirmasi Status Meja" data-confirm-ok="Ya, Ubah" data-confirm-ok-color="#b71c1c">
 
                                 {% csrf_token %}
 

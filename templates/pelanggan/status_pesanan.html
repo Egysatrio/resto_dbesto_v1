@@ -77,7 +77,7 @@
             <!-- PILIHAN PEMBAYARAN -->
             <section class="tracking-card payment-card">
                 <h3>Pembayaran Pesanan</h3>
-                {% if pesanan.pembayaran_id and pesanan.pembayaran.status_pembayaran == "BERHASIL" %}
+                {% if pesanan.pembayaran and pesanan.pembayaran.status_pembayaran == "BERHASIL" %}
                     <div class="payment-success">
                         <strong>Pembayaran Berhasil</strong>
                         <p>Pembayaran Anda sudah diterima. Terima kasih!</p>
@@ -89,15 +89,15 @@
                         Pesanan sedang menunggu konfirmasi kasir.
                         Silakan tunggu sebelum melakukan pembayaran.
                     </p>
-                {% elif pesanan.pembayaran_id and pesanan.pembayaran.status_pembayaran == "MENUNGGU" %}
+                {% elif pesanan.pembayaran and pesanan.pembayaran.status_pembayaran == "MENUNGGU" %}
                     <p>Pembayaran Anda masih menunggu penyelesaian.</p>
                     {% if pesanan.pembayaran.metode_pembayaran == "SNAP" %}
                         {% if pesanan.pembayaran.url_pembayaran %}
                             <a href="{{ pesanan.pembayaran.url_pembayaran }}" class="payment-button mb-2">Lanjutkan Pembayaran</a>
-                            <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}" class="payment-button btn-secondary" style="background:#6c757d;">Buat Ulang Pembayaran</a>
+                            <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}" class="payment-button payment-button-secondary">Buat Ulang Pembayaran</a>
                         {% else %}
                             <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}" class="payment-button mb-2">Lanjutkan Pembayaran</a>
-                            <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}" class="payment-button btn-secondary" style="background:#6c757d;">Buat Ulang Pembayaran</a>
+                            <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}" class="payment-button payment-button-secondary">Buat Ulang Pembayaran</a>
                         {% endif %}
                         <p class="payment-note">
                             Jika halaman pembayaran kadaluarsa atau tidak ditemukan, klik "Buat Ulang Pembayaran".
@@ -125,7 +125,7 @@
                             </p>
                             <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}"
                                class="payment-button">Bayar Sekarang</a>
-                            {% if pesanan.pembayaran_id and pesanan.pembayaran.metode_pembayaran == "SNAP" and pesanan.pembayaran.status_pembayaran in "GAGAL DIBATALKAN KADALUARSA" %}
+                            {% if pesanan.pembayaran and pesanan.pembayaran.metode_pembayaran == "SNAP" and pesanan.pembayaran.status_pembayaran in "GAGAL DIBATALKAN KADALUARSA" %}
                                 <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}"
                                    class="payment-button" style="background:#6c757d;margin-top:8px;">Buat Ulang Pembayaran</a>
                             {% endif %}

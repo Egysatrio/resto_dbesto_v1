@@ -516,24 +516,23 @@ def detail_pesanan(request, id):
 
     shift_aktif = get_shift_aktif(request)
 
-    if not shift_aktif or not shift_aktif.jadwal_shift:
-
-        messages.error(
-            request,
-            "Anda tidak memiliki shift aktif.",
-        )
-
-        return redirect("daftar_pesanan")
-
     pesanan = get_object_or_404(
-        Pesanan.objects.select_related(
-            "meja",
-            "shift_kasir",
-            "pembayaran",
-        ),
+        Pesanan.objects.select_related("meja", "shift_kasir", "pembayaran"),
         id=id,
-        shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
     )
+
+    # Pesanan kasir: wajib shift aktif dan milik jadwal shift yang sama.
+    # Pesanan mandiri pelanggan: tetap bisa dibuka tanpa shift aktif.
+    if pesanan.sumber_pesanan == "KASIR":
+        if not shift_aktif or not shift_aktif.jadwal_shift:
+            messages.error(request, "Anda tidak memiliki shift aktif.")
+            return redirect("daftar_pesanan")
+        if (
+            pesanan.shift_kasir_id is None
+            or pesanan.shift_kasir.jadwal_shift_id != shift_aktif.jadwal_shift_id
+        ):
+            messages.error(request, "Pesanan tidak ditemukan pada shift aktif Anda.")
+            return redirect("daftar_pesanan")
 
     detail = DetailPesanan.objects.filter(pesanan=pesanan).select_related("menu")
 
@@ -1188,25 +1187,30 @@ def edit_pesanan(request, id):
 
     shift_aktif = get_shift_aktif(request)
 
-    # Pastikan kasir memiliki shift aktif
-    if not shift_aktif or not shift_aktif.jadwal_shift:
-
-        messages.error(
-            request,
-            "Anda tidak memiliki shift aktif.",
-        )
-
-        return redirect("daftar_pesanan")
-
-    # Ambil pesanan berdasarkan jadwal shift kasir
     pesanan = get_object_or_404(
-        Pesanan.objects.select_related(
-            "meja",
-            "shift_kasir",
-        ),
+        Pesanan.objects.select_related("meja", "shift_kasir"),
         id=id,
-        shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
     )
+
+    # Pesanan kasir: wajib shift aktif dan harus milik jadwal shift yang sama.
+    # Pesanan mandiri pelanggan: tidak terikat shift_kasir, kasir tetap bisa edit saat status masih menunggu konfirmasi.
+    if pesanan.sumber_pesanan == "KASIR":
+        if not shift_aktif or not shift_aktif.jadwal_shift:
+            messages.error(
+                request,
+                "Anda tidak memiliki shift aktif.",
+            )
+            return redirect("daftar_pesanan")
+
+        if (
+            pesanan.shift_kasir_id is None
+            or pesanan.shift_kasir.jadwal_shift_id != shift_aktif.jadwal_shift_id
+        ):
+            messages.error(
+                request,
+                "Pesanan tidak ditemukan pada shift aktif Anda.",
+            )
+            return redirect("daftar_pesanan")
 
     # Hanya pesanan yang belum dikonfirmasi yang boleh diedit
     if pesanan.status_pesanan != "MENUNGGU_KONFIRMASI":
@@ -1396,10 +1400,19 @@ def edit_pesanan(request, id):
             with transaction.atomic():
 
                 # Kunci data pesanan agar tidak diedit bersamaan
-                pesanan = Pesanan.objects.select_for_update().get(
-                    id=id,
-                    shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
-                )
+                if shift_aktif and shift_aktif.jadwal_shift:
+                    pesanan = Pesanan.objects.select_for_update().get(id=id)
+                    if pesanan.sumber_pesanan == "KASIR":
+                        if (
+                            pesanan.shift_kasir_id is None
+                            or pesanan.shift_kasir.jadwal_shift_id != shift_aktif.jadwal_shift_id
+                        ):
+                            raise ValueError("Pesanan tidak ditemukan pada shift aktif Anda.")
+                else:
+                    pesanan = Pesanan.objects.select_for_update().get(
+                        id=id,
+                        sumber_pesanan="PELANGGAN",
+                    )
 
                 # Periksa ulang status sebelum menyimpan
                 if pesanan.status_pesanan != "MENUNGGU_KONFIRMASI":

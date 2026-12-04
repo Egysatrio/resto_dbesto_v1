@@ -233,7 +233,11 @@
                                                 <!-- KONFIRMASI -->
                                                 <form method="post"
                                                       action="{% url 'konfirmasi_pesanan' item.id %}"
-                                                      class="form-konfirmasi-pesanan">
+                                                      class="form-konfirmasi-pesanan"
+                                                      data-confirm="Konfirmasi pesanan ini dan teruskan ke dapur?"
+                                                      data-confirm-title="Konfirmasi Pesanan"
+                                                      data-confirm-ok="Ya, Konfirmasi"
+                                                      data-confirm-ok-color="#198754">
                                                     {% csrf_token %}
                                                     <button type="submit"
                                                             class="btn btn-sm btn-success"
@@ -252,7 +256,11 @@
                                                 <!-- BATALKAN -->
                                                 <form method="post"
                                                       action="{% url 'batalkan_pesanan' item.id %}"
-                                                      class="form-batalkan-pesanan">
+                                                      class="form-batalkan-pesanan"
+                                                      data-confirm="Batalkan pesanan ini? Aksi ini tidak dapat dibatalkan."
+                                                      data-confirm-title="Batalkan Pesanan"
+                                                      data-confirm-ok="Ya, Batalkan"
+                                                      data-confirm-ok-color="#dc3545">
                                                     {% csrf_token %}
                                                     <button type="submit"
                                                             class="btn btn-sm btn-danger"

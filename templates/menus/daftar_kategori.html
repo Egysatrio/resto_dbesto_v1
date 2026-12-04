@@ -88,7 +88,7 @@
                             {% if data.status_aktif %}
 
                                 <a
-                                    href="{% url 'ubah_status_kategori' data.id %}"
+                                    data-confirm="Ubah status item ini?" data-confirm-title="Konfirmasi Status" data-confirm-ok="Ya, Ubah" data-confirm-ok-color="#b71c1c" href="{% url 'ubah_status_kategori' data.id %}"
                                     class="btn-nonaktif"
                                 >
                                     Nonaktifkan
@@ -97,7 +97,7 @@
                             {% else %}
 
                                 <a
-                                    href="{% url 'ubah_status_kategori' data.id %}"
+                                    data-confirm="Ubah status item ini?" data-confirm-title="Konfirmasi Status" data-confirm-ok="Ya, Ubah" data-confirm-ok-color="#b71c1c" href="{% url 'ubah_status_kategori' data.id %}"
                                     class="btn-aktif"
                                 >
                                     Aktifkan

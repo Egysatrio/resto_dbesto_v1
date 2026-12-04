@@ -110,7 +110,10 @@ Pesanan Masuk
                 <form
                     method="post"
                     action="{% url 'ubah_status_dapur' data.id %}"
-                    onsubmit="return confirm('Mulai proses pesanan {{ data.pesanan.kode_pesanan }}?');"
+                    data-confirm="Mulai proses pesanan {{ data.pesanan.kode_pesanan }}?"
+                    data-confirm-title="Mulai Proses"
+                    data-confirm-ok="Ya, Mulai"
+                    data-confirm-ok-color="#b71c1c"
                 >
                     {% csrf_token %}
 
