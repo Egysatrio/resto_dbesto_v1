@@ -1,4 +1,4 @@
-{% load static %}
+{% load static humanize %}
 <!DOCTYPE html>
 <html lang="id">
     <head>
@@ -100,7 +100,7 @@
                                             <div class="menu-info">
                                                 <h5>{{ item.nama }}</h5>
                                                 <p class="menu-description">{{ item.deskripsi|default:"Menu pilihan D'Besto" }}</p>
-                                                <div class="menu-price tabular-num">Rp {{ item.harga|floatformat:0 }}</div>
+                                                <div class="menu-price tabular-num">Rp {{ item.harga|floatformat:0|intcomma }}</div>
 
                                                 <!-- JUMLAH MENU -->
                                                 <div class="quantity-control">

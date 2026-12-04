@@ -1,5 +1,5 @@
 {% extends "admin_dashboard/base_admin.html" %}
-{% load static %}
+{% load static humanize %}
 
 {% block title %}Monitoring Pesanan - D'Besto{% endblock %}
 
@@ -229,7 +229,7 @@
 
                             <td>
                                 <span class="harga-text">
-                                    Rp {{ item.total_harga|floatformat:0 }}
+                                    Rp {{ item.total_harga|floatformat:0|intcomma }}
                                 </span>
                             </td>
 

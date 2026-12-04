@@ -1,5 +1,5 @@
 {% extends "kasir/base_kasir.html" %}
-{% load static %}
+{% load static humanize %}
 {% block title %}
     Edit Pesanan - D'Besto POS
 {% endblock %}
@@ -96,7 +96,7 @@
                             <!-- NAMA MENU -->
                             <h4>{{ item.nama }}</h4>
                             <!-- HARGA MENU -->
-                            <p>Rp {{ item.harga|floatformat:0 }}</p>
+                            <p>Rp {{ item.harga|floatformat:0|intcomma }}</p>
                             {% if not item.status_tersedia %}
                                 <span class="edit-menu-unavailable">Tidak tersedia</span>
                             {% endif %}

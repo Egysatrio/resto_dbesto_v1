@@ -1,4 +1,5 @@
 {% extends "admin_dashboard/base_admin.html" %}
+{% load static humanize %}
 
 {% block title %}
 Detail Pesanan - D'Besto
@@ -111,11 +112,11 @@ Detail Pesanan
                     </td>
 
                     <td>
-                        Rp {{ data.harga_satuan }}
+                        Rp {{ data.harga_satuan|floatformat:0|intcomma }}
                     </td>
 
                     <td>
-                        Rp {{ data.subtotal }}
+                        Rp {{ data.subtotal|floatformat:0|intcomma }}
                     </td>
 
                 </tr>
@@ -146,7 +147,7 @@ Detail Pesanan
         <strong>Total Pesanan</strong>
 
         <strong>
-            Rp {{ pesanan.total_harga }}
+            Rp {{ pesanan.total_harga|floatformat:0|intcomma }}
         </strong>
 
     </div>

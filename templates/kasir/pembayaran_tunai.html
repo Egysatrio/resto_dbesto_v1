@@ -1,5 +1,5 @@
 {% extends "kasir/base_kasir.html" %}
-{% load static %}
+{% load static humanize %}
 
 {% block title %}Pembayaran Tunai - D'Besto POS{% endblock %}
 
@@ -75,7 +75,7 @@
                                         <tr>
                                             <td>{{ detail.menu.nama }}</td>
                                             <td class="text-center tabular-num">{{ detail.jumlah }}</td>
-                                            <td class="text-end tabular-num">Rp {{ detail.subtotal|floatformat:0 }}</td>
+                                            <td class="text-end tabular-num">Rp {{ detail.subtotal|floatformat:0|intcomma }}</td>
                                         </tr>
                                     {% empty %}
                                         <tr>
@@ -90,7 +90,7 @@
 
                         <div class="total-tagihan mt-auto">
                             <span>Total Tagihan</span>
-                            <h3 class="tabular-num mb-0">Rp {{ pesanan.total_harga|floatformat:0 }}</h3>
+                            <h3 class="tabular-num mb-0">Rp {{ pesanan.total_harga|floatformat:0|intcomma }}</h3>
                         </div>
                     </div>
                 </div>

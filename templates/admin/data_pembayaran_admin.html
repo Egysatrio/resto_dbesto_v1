@@ -1,5 +1,5 @@
 {% extends "admin_dashboard/base_admin.html" %}
-{% load static %}
+{% load static humanize %}
 
 {% block title %}Data Pembayaran Admin | Admin D'Besto{% endblock %}
 
@@ -222,7 +222,7 @@
             </td>
 
             <td>
-              <span class="nominal-bayar">Rp {{ pembayaran.jumlah_bayar }}</span>
+              <span class="nominal-bayar">Rp {{ pembayaran.jumlah_bayar|floatformat:0|intcomma }}</span>
             </td>
 
             <td>

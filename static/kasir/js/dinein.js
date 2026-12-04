@@ -60,11 +60,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ===================================================== */
 
   function formatRupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-      style: "currency",
-      currency: "IDR",
-      maximumFractionDigits: 0,
-    }).format(value);
+    return "Rp " + Number(value || 0).toLocaleString("en-US");
   }
 
   /* =====================================================

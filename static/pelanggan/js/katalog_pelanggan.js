@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // =====================================
 
   function formatRupiah(angka) {
-    return "Rp " + Number(angka).toLocaleString("id-ID");
+    return "Rp " + Number(angka).toLocaleString("en-US");
   }
 
   // =====================================

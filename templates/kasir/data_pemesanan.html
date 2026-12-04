@@ -1,5 +1,5 @@
 {% extends "kasir/base_kasir.html" %}
-{% load static %}
+{% load static humanize %}
 {% block title %}
     Data Pemesanan
 {% endblock %}
@@ -203,7 +203,7 @@
                                     </td>
                                     <!-- TOTAL HARGA -->
                                     <td>
-                                        <span class="total-harga">Rp {{ item.total_harga|floatformat:0 }}</span>
+                                        <span class="total-harga">Rp {{ item.total_harga|floatformat:0|intcomma }}</span>
                                     </td>
                                     <!-- STATUS PESANAN -->
                                     <td>

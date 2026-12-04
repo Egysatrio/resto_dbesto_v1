@@ -1,8 +1,6 @@
 
 {% extends "admin_dashboard/base_admin.html" %}
-
-{% block title %}
-Detail Pesanan - D'Besto
+{% load static humanize %}
 {% endblock %}
 
 {% block page_title %}
@@ -92,9 +90,9 @@ Detail Pesanan
                 <tr>
                     <td>{{ forloop.counter }}</td>
                     <td>{{ detail.menu.nama }}</td>
-                    <td>Rp {{ detail.harga_satuan|floatformat:0 }}</td>
+                    <td>Rp {{ detail.harga_satuan|floatformat:0|intcomma }}</td>
                     <td>{{ detail.jumlah }}</td>
-                    <td>Rp {{ detail.subtotal|floatformat:0 }}</td>
+                    <td>Rp {{ detail.subtotal|floatformat:0|intcomma }}</td>
                 </tr>
 
                 {% empty %}
@@ -115,7 +113,7 @@ Detail Pesanan
                         Total Pesanan
                     </th>
                     <th>
-                        Rp {{ pesanan.total_harga|floatformat:0 }}
+                        Rp {{ pesanan.total_harga|floatformat:0|intcomma }}
                     </th>
                 </tr>
             </tfoot>

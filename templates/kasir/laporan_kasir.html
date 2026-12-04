@@ -1,5 +1,5 @@
 {% extends "kasir/base_kasir.html" %}
-{% load static %}
+{% load static humanize %}
 
 {% block title %}Laporan Kasir - D'Besto{% endblock %}
 {% block page_title %}Laporan Kasir{% endblock %}
@@ -91,7 +91,7 @@
                     <div class="d-flex align-items-center justify-content-between gap-3">
                         <div>
                             <p class="stat-label mb-1">Total Pendapatan</p>
-                            <strong class="text-dbesto-main fs-4 text-dbesto-numeric">Rp {{ total_pendapatan|floatformat:0 }}</strong>
+                            <strong class="text-dbesto-main fs-4 text-dbesto-numeric">Rp {{ total_pendapatan|floatformat:0|intcomma }}</strong>
                         </div>
                         <div class="laporan-icon-box">
                             <img src="{% static 'icon/tunai.png' %}" alt="Total Pendapatan" class="laporan-icon-img">
@@ -145,7 +145,7 @@
                                                 <span class="badge badge-dbesto-aktif">{{ pembayaran.metode_pembayaran }}</span>
                                             </td>
                                             <td class="text-end text-dbesto-numeric">
-                                                <strong>Rp {{ pembayaran.jumlah_bayar|floatformat:0 }}</strong>
+                                                <strong>Rp {{ pembayaran.jumlah_bayar|floatformat:0|intcomma }}</strong>
                                             </td>
                                             <td>
                                                 <span class="badge badge-dbesto-lunas">
@@ -205,7 +205,7 @@
                                         </td>
                                         <td>{{ pesanan.nama_pelanggan }}</td>
                                         <td class="text-end text-dbesto-numeric">
-                                            <strong>Rp {{ pesanan.total_harga|floatformat:0 }}</strong>
+                                            <strong>Rp {{ pesanan.total_harga|floatformat:0|intcomma }}</strong>
                                         </td>
                                         <td>
                                             {% if pesanan.status_pesanan == "SELESAI" %}

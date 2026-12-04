@@ -1,6 +1,6 @@
 
 {% extends "admin_dashboard/base_admin.html" %}
-{% load static %}
+{% load static humanize %}
 
 {% block title %}
 Dashboard Admin - D'Besto
@@ -76,7 +76,7 @@ Dashboard Admin
                 <p>Pendapatan Hari Ini</p>
 
                 <h3>
-                    Rp {{ pendapatan_hari_ini }}
+                    Rp {{ pendapatan_hari_ini|floatformat:0|intcomma }}
                 </h3>
             </div>
 
@@ -276,7 +276,7 @@ Dashboard Admin
 
                         <td>
                             <strong class="order-total">
-                                Rp {{ pesanan.total_harga }}
+                                Rp {{ pesanan.total_harga|floatformat:0|intcomma }}
                             </strong>
                         </td>
 

@@ -1,4 +1,5 @@
 {% extends "inventory/base_inventory.html" %}
+{% load static humanize %}
 
 {% block title %}
 Barang Masuk - D'Besto
@@ -87,7 +88,7 @@ Barang Masuk
                     </td>
 
                     <td>
-                        Rp {{ data.harga_beli }}
+                        Rp {{ data.harga_beli|floatformat:0|intcomma }}
                     </td>
 
                     <td>

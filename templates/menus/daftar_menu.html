@@ -1,6 +1,5 @@
 {% extends "admin_dashboard/base_admin.html" %}
-{% load static %}
-
+{% load static humanize %}
 {% block title %}Daftar Menu - D'Besto{% endblock %}
 
 {% block page_title %}Daftar Menu{% endblock %}
@@ -69,7 +68,7 @@
                         <td>{{ data.kategori.nama }}</td>
 
                         <td>
-                            Rp {{ data.harga|floatformat:0 }}
+                            Rp {{ data.harga|floatformat:0|intcomma }}
                         </td>
 
                         <td>

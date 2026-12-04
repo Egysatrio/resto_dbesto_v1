@@ -1,4 +1,4 @@
-{% load static %}
+{% load static humanize %}
 <!DOCTYPE html>
 <html lang="id">
     <head>
@@ -60,10 +60,10 @@
                                 <strong>{{ detail.menu.nama }}</strong>
                                 <p>
                                     {{ detail.jumlah }} x
-                                    Rp {{ detail.harga_satuan|floatformat:0 }}
+                                    Rp {{ detail.harga_satuan|floatformat:0|intcomma }}
                                 </p>
                             </div>
-                            <strong>Rp {{ detail.subtotal|floatformat:0 }}</strong>
+                            <strong>Rp {{ detail.subtotal|floatformat:0|intcomma }}</strong>
                         </div>
                     {% empty %}
                         <p>Belum ada detail pesanan.</p>
@@ -71,7 +71,7 @@
                 </div>
                 <div class="total-row">
                     <span>Total Pembayaran</span>
-                    <strong>Rp {{ pesanan.total_harga|floatformat:0 }}</strong>
+                    <strong>Rp {{ pesanan.total_harga|floatformat:0|intcomma }}</strong>
                 </div>
             </section>
             <!-- PILIHAN PEMBAYARAN -->

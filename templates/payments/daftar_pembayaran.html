@@ -1,4 +1,5 @@
 {% extends "admin_dashboard/base_admin.html" %}
+{% load static humanize %}
 
 {% block title %}
 Daftar Pembayaran - D'Besto
@@ -67,7 +68,7 @@ Daftar Pembayaran
                     </td>
 
                     <td>
-                        Rp {{ data.jumlah_bayar }}
+                        Rp {{ data.jumlah_bayar|floatformat:0|intcomma }}
                     </td>
 
                     <td class="payment-status">
