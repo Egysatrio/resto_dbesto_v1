@@ -1,982 +1,506 @@
 /* ==========================================================================
-   DATA PEMESANAN - RESTO D'BESTO
+   DATA PEMESANAN KASIR - D'BESTO POS
    Berkas: static/kasir/css/data_pemesanan.css
-   Struktur per komponen:
-1. Token & Variabel Tema
-2. Keyframe Animasi
-3. Page Header
-4. Kartu Statistik
-5. Panel Filter & Form
-6. Kartu Tabel & Header Tabel
-7. Konten Sel & Badge Status
-8. Tombol Aksi
-9. Empty State & Baris Filter Kosong
-10. Responsif & Preferensi Gerak
+   Tema: Latar Hitam Charcoal (#181a1f) + Kartu Merah D'Besto + Aksen Emas (#f7b801)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-1. TOKEN & VARIABEL TEMA
-   -------------------------------------------------------------------------- */
 :root {
   --dp-red: var(--primary, var(--kasir-red, #d62828));
   --dp-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
   --dp-gold: var(--secondary, var(--kasir-gold, #f7b801));
-  --dp-amber: #854d0e;
-  --dp-green: #15803d;
-  --dp-green-dark: #166534;
-  --dp-warm: #c2410c;
+  --dp-gold-bright: #ffca28;
 
-  --dp-bg: #f5f6f8;
-  --dp-surface: #ffffff;
-  --dp-surface-soft: #fafbfc;
-  --dp-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
-  --dp-hero-grad: linear-gradient(
+  --dp-icon-surface: #fffdf9;
+  --dp-dark-card: #1d2027;
+  --dp-dark-elevated: #252932;
+  --dp-dark-row-hover: rgba(247, 184, 1, 0.08);
+  --dp-text-light: #ffffff;
+  --dp-text-soft: rgba(255, 255, 255, 0.78);
+  --dp-text-dark: #181a1f;
+
+  --dp-grad-red: linear-gradient(
     160deg,
     var(--dp-red) 0%,
     var(--dp-red-dark) 100%
   );
-  --dp-btn-grad: linear-gradient(
-    135deg,
-    var(--dp-red) 0%,
-    var(--dp-red-dark) 100%
-  );
-
-  --dp-text: #181a1f;
-  --dp-text-body: #374151;
-  --dp-text-secondary: #4b5563;
-  --dp-text-muted: #6b7280;
-
-  --dp-border: rgba(24, 26, 31, 0.1);
-  --dp-border-strong: rgba(24, 26, 31, 0.16);
-  --dp-border-pop: rgba(255, 255, 255, 0.98);
+  --dp-grad-red-hover: linear-gradient(160deg, #e03131 0%, #a9040a 100%);
 
   --dp-radius-card: 18px;
-  --dp-radius-icon: 14px;
+  --dp-radius-icon: 15px;
   --dp-radius-control: 11px;
 
   --dp-shadow-card:
-    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  --dp-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
-  --dp-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
-  --dp-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
+    0 12px 28px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(214, 40, 40, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --dp-shadow-hover:
+    0 18px 36px rgba(0, 0, 0, 0.56), 0 6px 18px rgba(247, 184, 1, 0.22);
 
   --dp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dp-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
   --dp-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
 /* --------------------------------------------------------------------------
-2. KEYFRAME ANIMASI
+   1. HEADER HALAMAN
    -------------------------------------------------------------------------- */
-@keyframes dpCardEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.988);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes dpSheen {
-  0% {
-    transform: translateX(-135%) skewX(-18deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.28;
-  }
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-.data-pemesanan-page {
-  padding: 24px;
-  background-color: var(--dp-bg);
-  color: var(--dp-text-body);
-  font-family: "Poppins", inherit, sans-serif;
-}
-
-.data-pemesanan-page * {
-  box-sizing: border-box;
-}
-
-.data-pemesanan-page .text-muted {
-  color: var(--dp-text-muted) !important;
-}
-
-/* --------------------------------------------------------------------------
-3. PAGE HEADER
-   -------------------------------------------------------------------------- */
-.data-pemesanan-page .page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
 .data-pemesanan-page .page-header h2 {
-  margin: 0;
-  color: var(--dp-text);
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
+  color: var(--dp-text-light);
+  letter-spacing: -0.3px;
 }
 
-.data-pemesanan-page .page-header p,
 .data-pemesanan-page .page-header .text-muted {
-  color: var(--dp-text-secondary) !important;
-  font-size: 13px;
-  line-height: 1.55;
+  color: var(--dp-text-soft) !important;
+  font-size: 13.5px;
 }
 
 /* --------------------------------------------------------------------------
-4. KARTU STATISTIK
+   2. KARTU STATISTIK (GAYA MERAH DINE IN + IKON PUTIH HANGAT)
    -------------------------------------------------------------------------- */
 .data-pemesanan-page .stat-card {
   position: relative;
-  height: 100%;
-  min-height: 118px;
-  padding: 22px;
   overflow: hidden;
-  color: var(--dp-text);
-  background: var(--dp-surface-pop);
-  border: 1px solid var(--dp-border) !important;
+  padding: 20px 22px;
   border-radius: var(--dp-radius-card);
-  outline: 1.5px solid var(--dp-border-pop);
-  outline-offset: -1.5px;
-  box-shadow: var(--dp-shadow-card) !important;
-  animation: dpCardEnter 0.45s var(--dp-ease-out) both;
+  border: 1.5px solid rgba(247, 184, 1, 0.48);
+  border-top: 4px solid var(--dp-gold);
+  color: var(--dp-text-light);
+  background: var(--dp-grad-red);
+  box-shadow: var(--dp-shadow-card);
   transition:
-    transform 0.34s var(--dp-ease-out),
-    background 0.28s var(--dp-ease-out),
-    border-color 0.28s var(--dp-ease-out),
-    outline-color 0.24s var(--dp-ease-out),
-    color 0.24s var(--dp-ease-out),
-    box-shadow 0.34s var(--dp-ease-out);
+    transform 0.28s var(--dp-ease-out),
+    background 0.24s var(--dp-ease-out),
+    border-color 0.24s var(--dp-ease-out),
+    box-shadow 0.28s var(--dp-ease-out);
 }
 
-.data-pemesanan-page .stat-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.26) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  opacity: 0;
-}
-
-.data-pemesanan-page .row:nth-of-type(2) .col-xl-3:nth-child(2) .stat-card {
-  animation-delay: 0.05s;
-}
-
-.data-pemesanan-page .row:nth-of-type(2) .col-xl-3:nth-child(3) .stat-card {
-  animation-delay: 0.1s;
-}
-
-.data-pemesanan-page .row:nth-of-type(2) .col-xl-3:nth-child(4) .stat-card {
-  animation-delay: 0.15s;
+.data-pemesanan-page .stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--dp-gold-bright);
+  background: var(--dp-grad-red-hover);
+  box-shadow: var(--dp-shadow-hover);
 }
 
 .data-pemesanan-page .stat-card-content {
-  position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .data-pemesanan-page .stat-label {
-  margin-bottom: 8px;
-  color: var(--dp-text-secondary);
+  margin: 0 0 6px;
   font-size: 12.5px;
-  font-weight: 600;
-  transition: color 0.22s var(--dp-ease-out);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .data-pemesanan-page .stat-card h3 {
   margin: 0;
-  color: var(--dp-text);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1.05;
-  transition:
-    transform 0.3s var(--dp-ease-out),
-    color 0.22s var(--dp-ease-out);
+  color: var(--dp-text-light);
 }
 
 .data-pemesanan-page .stat-icon {
+  width: 56px;
+  height: 56px;
+  padding: 10px;
+  border-radius: var(--dp-radius-icon);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
-  height: 50px;
   flex-shrink: 0;
-  border-radius: var(--dp-radius-icon);
-  font-size: 21px;
-  transition:
-    transform 0.36s var(--dp-ease-spring),
-    background-color 0.26s var(--dp-ease-out),
-    border-color 0.26s var(--dp-ease-out),
-    color 0.26s var(--dp-ease-out),
-    box-shadow 0.26s var(--dp-ease-out);
-}
-
-.data-pemesanan-page .stat-total .stat-icon {
-  color: var(--dp-red);
-  background: rgba(214, 40, 40, 0.1);
-  border: 1px solid rgba(214, 40, 40, 0.18);
-}
-
-.data-pemesanan-page .stat-menunggu .stat-icon {
-  color: var(--dp-amber);
-  background: rgba(247, 184, 1, 0.2);
-  border: 1px solid rgba(247, 184, 1, 0.42);
-}
-
-.data-pemesanan-page .stat-proses .stat-icon {
-  color: var(--dp-red-dark);
-  background: rgba(157, 2, 8, 0.1);
-  border: 1px solid rgba(157, 2, 8, 0.2);
-}
-
-.data-pemesanan-page .stat-selesai .stat-icon {
-  color: var(--dp-green);
-  background: rgba(21, 128, 61, 0.12);
-  border: 1px solid rgba(21, 128, 61, 0.22);
-}
-
-.data-pemesanan-page .stat-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--dp-gold) !important;
-  outline-color: transparent;
-  color: #ffffff;
-  background: var(--dp-hero-grad);
-  box-shadow: var(--dp-shadow-hover) !important;
-  transition:
-    transform 0.26s var(--dp-ease-out),
-    background 0.24s var(--dp-ease-out),
-    border-color 0.24s var(--dp-ease-out),
-    outline-color 0.2s var(--dp-ease-out),
-    color 0.2s var(--dp-ease-out),
-    box-shadow 0.28s var(--dp-ease-out);
-}
-
-.data-pemesanan-page .stat-card:hover::after {
-  animation: dpSheen 0.75s var(--dp-ease-out) forwards;
-}
-
-.data-pemesanan-page .stat-card:hover .stat-label {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.data-pemesanan-page .stat-card:hover h3 {
-  transform: translateY(-1px);
-  color: #ffffff;
+  background-color: var(--dp-icon-surface);
+  border: 2px solid var(--dp-gold);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.32s var(--dp-ease-spring);
 }
 
 .data-pemesanan-page .stat-card:hover .stat-icon {
-  transform: translateY(-2px) scale(1.06) rotate(-2deg);
-  color: var(--dp-red-dark);
-  border-color: var(--dp-gold);
-  background-color: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  transform: scale(1.07) rotate(-2deg);
+  background-color: #ffffff;
 }
 
-.data-pemesanan-page .stat-card:active {
-  transform: translateY(-2px) scale(0.985);
-  transition:
-    transform 0.1s var(--dp-ease-in),
-    box-shadow 0.12s var(--dp-ease-in);
+.data-pemesanan-page .stat-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
-5. PANEL FILTER & FORM
+   3. KARTU FILTER & PENCARIAN
    -------------------------------------------------------------------------- */
 .data-pemesanan-page .filter-card {
-  position: relative;
-  overflow: hidden;
-  background: var(--dp-surface-pop);
-  border: 1px solid var(--dp-border) !important;
   border-radius: var(--dp-radius-card);
-  outline: 1.5px solid var(--dp-border-pop);
-  outline-offset: -1.5px;
-  box-shadow: var(--dp-shadow-card) !important;
-  animation: dpCardEnter 0.48s var(--dp-ease-out) both;
-  animation-delay: 0.12s;
-  transition:
-    transform 0.3s var(--dp-ease-out),
-    border-color 0.26s var(--dp-ease-out),
-    box-shadow 0.3s var(--dp-ease-out);
-}
-
-.data-pemesanan-page .filter-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.75) !important;
-  box-shadow:
-    0 14px 30px rgba(24, 26, 31, 0.1),
-    0 3px 10px rgba(157, 2, 8, 0.08) !important;
+  border: 1.5px solid rgba(247, 184, 1, 0.32);
+  background-color: var(--dp-dark-card);
+  box-shadow: var(--dp-shadow-card);
+  color: var(--dp-text-light);
 }
 
 .data-pemesanan-page .filter-card .card-body {
-  padding: 22px;
+  padding: 22px 24px;
 }
 
 .data-pemesanan-page .section-heading h5 {
-  margin: 0;
-  color: var(--dp-text);
-  font-size: 15.5px;
-  font-weight: 700;
+  color: var(--dp-text-light);
 }
 
-.data-pemesanan-page .section-heading small {
-  color: var(--dp-text-muted);
-  font-size: 12px;
+.data-pemesanan-page .section-heading .text-muted {
+  color: var(--dp-text-soft) !important;
 }
 
 .data-pemesanan-page .form-label {
-  display: block;
-  margin-bottom: 7px;
-  color: var(--dp-text-body);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 6px;
 }
 
-.data-pemesanan-page .form-control,
-.data-pemesanan-page .form-select,
 .data-pemesanan-page .input-group-text {
-  min-height: 42px;
-  border-color: var(--dp-border-strong);
-  font-size: 12.5px;
+  background-color: var(--dp-icon-surface);
+  border: 1.5px solid rgba(247, 184, 1, 0.45);
+  border-right: none;
+  border-radius: var(--dp-radius-control) 0 0 var(--dp-radius-control);
+  padding: 0 12px;
+}
+
+.data-pemesanan-page .input-icon-img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
 .data-pemesanan-page .form-control,
 .data-pemesanan-page .form-select {
-  color: var(--dp-text);
+  min-height: 42px;
   border-radius: var(--dp-radius-control);
-  background-color: var(--dp-surface);
-  box-shadow: none;
-  transition:
-    border-color 0.22s var(--dp-ease-out),
-    box-shadow 0.22s var(--dp-ease-out),
-    background-color 0.22s var(--dp-ease-out);
-}
-
-.data-pemesanan-page .input-group-text {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 42px;
-  color: var(--dp-red);
-  background: rgba(214, 40, 40, 0.06);
-  border-radius: var(--dp-radius-control) 0 0 var(--dp-radius-control);
-  transition:
-    color 0.22s var(--dp-ease-out),
-    background-color 0.22s var(--dp-ease-out),
-    border-color 0.22s var(--dp-ease-out);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background-color: var(--dp-dark-elevated);
+  color: var(--dp-text-light);
+  font-size: 13.5px;
 }
 
 .data-pemesanan-page .input-group .form-control {
-  border-radius: 0 var(--dp-radius-control) var(--dp-radius-control) 0;
+  border-left: none;
 }
 
-.data-pemesanan-page .input-group:hover .input-group-text,
-.data-pemesanan-page .input-group:focus-within .input-group-text {
-  color: var(--dp-red-dark);
-  background: rgba(247, 184, 1, 0.2);
-  border-color: var(--dp-red);
-}
-
-.data-pemesanan-page .form-control:hover,
-.data-pemesanan-page .form-select:hover {
-  border-color: rgba(214, 40, 40, 0.45);
-  background-color: #fffdf9;
+.data-pemesanan-page .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .data-pemesanan-page .form-control:focus,
 .data-pemesanan-page .form-select:focus {
-  border-color: var(--dp-red);
-  background-color: var(--dp-surface);
-  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
+  border-color: var(--dp-gold);
+  background-color: var(--dp-dark-elevated);
+  color: var(--dp-text-light);
+  box-shadow: 0 0 0 0.2rem rgba(247, 184, 1, 0.2);
 }
 
-.data-pemesanan-page .form-control::placeholder {
-  color: #9ca3af;
-}
-
-/* Tombol Filter */
 .data-pemesanan-page .filter-actions {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.data-pemesanan-page .filter-actions .btn {
+.data-pemesanan-page .filter-actions .btn-dbesto-primary {
+  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   min-height: 42px;
-  padding: 0 16px;
+  padding: 8px 16px;
   border-radius: var(--dp-radius-control);
-  font-size: 12.5px;
-  font-weight: 700;
-  transition:
-    transform 0.22s var(--dp-ease-out),
-    background 0.22s var(--dp-ease-out),
-    background-color 0.22s var(--dp-ease-out),
-    border-color 0.22s var(--dp-ease-out),
-    color 0.22s var(--dp-ease-out),
-    box-shadow 0.22s var(--dp-ease-out);
-}
-
-.data-pemesanan-page .filter-actions .btn-dbesto-primary,
-.data-pemesanan-page .filter-actions .btn-danger {
-  flex: 1;
   border: none;
-  border-bottom: 3px solid var(--dp-gold);
-  color: #ffffff;
-  background: var(--dp-btn-grad);
-  box-shadow: var(--dp-shadow-btn);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.24);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--dp-text-dark);
+  background-color: var(--dp-gold);
+  transition:
+    transform 0.2s var(--dp-ease-out),
+    background-color 0.2s;
 }
 
-.data-pemesanan-page .filter-actions .btn-dbesto-primary:hover,
-.data-pemesanan-page .filter-actions .btn-danger:hover {
+.data-pemesanan-page .filter-actions .btn-dbesto-primary:hover {
   transform: translateY(-2px);
-  border-bottom-color: rgba(24, 26, 31, 0.25);
-  color: var(--dp-text);
-  background: var(--dp-gold);
-  box-shadow: var(--dp-shadow-btn-hover);
-}
-
-.data-pemesanan-page .filter-actions .btn-dbesto-primary:active,
-.data-pemesanan-page .filter-actions .btn-danger:active {
-  transform: translateY(0) scale(0.985);
-  transition: transform 0.1s var(--dp-ease-in);
+  background-color: var(--dp-gold-bright);
+  color: var(--dp-text-dark);
 }
 
 .data-pemesanan-page .filter-actions .btn-outline-secondary {
   width: 42px;
+  height: 42px;
   padding: 0;
-  color: var(--dp-red);
-  border: 1.5px solid rgba(214, 40, 40, 0.32);
-  background: rgba(214, 40, 40, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--dp-radius-control);
+  border: 1.5px solid var(--dp-gold);
+  background-color: var(--dp-icon-surface);
+  transition:
+    transform 0.2s var(--dp-ease-out),
+    background-color 0.2s;
 }
 
 .data-pemesanan-page .filter-actions .btn-outline-secondary:hover {
   transform: translateY(-2px);
-  color: #ffffff;
-  border-color: var(--dp-red-dark);
-  background: var(--dp-hero-grad);
-  box-shadow: 0 6px 14px rgba(157, 2, 8, 0.2);
+  background-color: #ffffff;
 }
 
-.data-pemesanan-page .filter-actions .btn-outline-secondary:active {
-  transform: translateY(0) scale(0.985);
-  transition: transform 0.1s var(--dp-ease-in);
+.data-pemesanan-page .btn-icon-img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
 }
 
 /* --------------------------------------------------------------------------
-6. KARTU TABEL & HEADER TABEL
+   4. TABEL DATA PESANAN
    -------------------------------------------------------------------------- */
 .data-pemesanan-page .table-card {
-  position: relative;
   overflow: hidden;
-  background: var(--dp-surface-pop);
-  border: 1px solid var(--dp-border) !important;
   border-radius: var(--dp-radius-card);
-  outline: 1.5px solid var(--dp-border-pop);
-  outline-offset: -1.5px;
-  box-shadow: var(--dp-shadow-card) !important;
-  animation: dpCardEnter 0.5s var(--dp-ease-out) both;
-  animation-delay: 0.18s;
-  transition:
-    border-color 0.26s var(--dp-ease-out),
-    box-shadow 0.3s var(--dp-ease-out);
-}
-
-.data-pemesanan-page .table-card:hover {
-  border-color: rgba(247, 184, 1, 0.75) !important;
-  box-shadow:
-    0 14px 32px rgba(24, 26, 31, 0.1),
-    0 4px 12px rgba(157, 2, 8, 0.08) !important;
+  border: 1.5px solid rgba(247, 184, 1, 0.36);
+  background-color: var(--dp-dark-card);
+  box-shadow: var(--dp-shadow-card);
 }
 
 .data-pemesanan-page .table-card .card-header {
-  padding: 18px 22px;
-  background: var(--dp-surface);
-  border-bottom: 1px solid var(--dp-border);
+  padding: 18px 24px;
+  background: var(--dp-grad-red);
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.5);
 }
 
 .data-pemesanan-page .table-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .data-pemesanan-page .table-heading h5 {
-  margin: 0;
-  color: var(--dp-text);
-  font-size: 15.5px;
-  font-weight: 700;
+  color: var(--dp-text-light);
 }
 
 .data-pemesanan-page .data-count {
-  padding: 6px 12px;
-  color: var(--dp-red-dark);
-  background: rgba(247, 184, 1, 0.22);
-  border: 1px solid rgba(247, 184, 1, 0.5);
+  padding: 4px 12px;
   border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  transition:
-    transform 0.22s var(--dp-ease-spring),
-    background-color 0.22s var(--dp-ease-out),
-    color 0.22s var(--dp-ease-out);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--dp-text-dark);
+  background-color: var(--dp-gold);
 }
 
-.data-pemesanan-page .table-card:hover .data-count {
-  transform: scale(1.03);
-  color: #ffffff;
-  background: var(--dp-btn-grad);
-  border-color: transparent;
+.data-pemesanan-page .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #ffffff;
+  --bs-table-hover-bg: var(--dp-dark-row-hover);
+  --bs-table-hover-color: #ffffff;
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+  color: var(--dp-text-light);
 }
 
-.data-pemesanan-page .table-responsive {
-  width: 100%;
-}
-
-.data-pemesanan-page #tabel-pesanan {
-  width: 100%;
-  min-width: 1050px;
-  margin-bottom: 0;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.data-pemesanan-page #tabel-pesanan thead th {
+.data-pemesanan-page .table thead th {
   padding: 14px 16px;
-  color: var(--dp-text-secondary);
-  background: var(--dp-surface-soft);
-  border-bottom: 1px solid var(--dp-border);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.6px;
+  color: var(--dp-gold);
+  background-color: var(--dp-dark-elevated);
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.3);
   white-space: nowrap;
 }
 
-.data-pemesanan-page #tabel-pesanan tbody td {
+.data-pemesanan-page .table tbody td {
   padding: 14px 16px;
-  color: var(--dp-text-body);
-  border-bottom: 1px solid rgba(24, 26, 31, 0.06);
-  font-size: 12.5px;
+  font-size: 13.5px;
   vertical-align: middle;
-  transition:
-    color 0.18s var(--dp-ease-out),
-    background-color 0.18s var(--dp-ease-out);
 }
 
-.data-pemesanan-page #tabel-pesanan tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan {
-  transition:
-    background-color 0.2s var(--dp-ease-out),
-    box-shadow 0.2s var(--dp-ease-out);
-}
-
-.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover {
-  background-color: rgba(247, 184, 1, 0.12);
-  box-shadow: inset 3px 0 0 var(--dp-red);
-}
-
-.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover .kode-pesanan {
-  color: var(--dp-red-dark);
-}
-
-/* --------------------------------------------------------------------------
-7. KONTEN SEL & BADGE STATUS
-   -------------------------------------------------------------------------- */
 .data-pemesanan-page .kode-pesanan {
-  color: var(--dp-text);
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: color 0.18s var(--dp-ease-out);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--dp-gold);
 }
 
 .data-pemesanan-page .nama-pelanggan {
-  color: var(--dp-text);
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--dp-text-light);
 }
 
 .data-pemesanan-page .meja-label {
-  color: var(--dp-text-muted);
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
   font-size: 12px;
+  font-weight: 700;
+  color: var(--dp-text-light);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .data-pemesanan-page .total-harga {
-  color: var(--dp-text);
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  color: #ffffff;
 }
 
 .data-pemesanan-page .waktu-tanggal {
-  color: var(--dp-text-body);
-  font-weight: 600;
-  white-space: nowrap;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--dp-text-light);
 }
 
 .data-pemesanan-page .waktu-jam {
-  display: inline-block;
-  margin-top: 3px;
-  color: var(--dp-text-muted);
-  font-size: 11px;
+  color: var(--dp-text-soft);
+  font-variant-numeric: tabular-nums;
 }
 
+/* --------------------------------------------------------------------------
+   5. BADGE LAYANAN & STATUS PESANAN
+   -------------------------------------------------------------------------- */
 .data-pemesanan-page .badge {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    transform 0.2s var(--dp-ease-spring),
-    filter 0.2s var(--dp-ease-out),
-    box-shadow 0.2s var(--dp-ease-out);
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
 }
 
-.data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover .badge {
-  transform: scale(1.03);
+.data-pemesanan-page .badge-icon-img {
+  width: 15px;
+  height: 15px;
+  padding: 1px;
+  border-radius: 4px;
+  object-fit: contain;
+  background-color: var(--dp-icon-surface);
 }
 
-/* Layanan */
 .data-pemesanan-page .layanan-dinein {
-  color: var(--dp-red-dark);
-  background: rgba(214, 40, 40, 0.1);
-  border: 1px solid rgba(214, 40, 40, 0.18);
+  color: #ffffff;
+  background-color: rgba(214, 40, 40, 0.35);
+  border: 1px solid rgba(214, 40, 40, 0.7);
 }
 
 .data-pemesanan-page .layanan-takeaway {
-  color: var(--dp-amber);
-  background: rgba(247, 184, 1, 0.22);
-  border: 1px solid rgba(247, 184, 1, 0.42);
+  color: var(--dp-gold);
+  background-color: rgba(247, 184, 1, 0.16);
+  border: 1px solid rgba(247, 184, 1, 0.5);
 }
 
-/* Status Pesanan */
 .data-pemesanan-page .status-menunggu {
-  color: var(--dp-amber);
-  background: rgba(247, 184, 1, 0.22);
-  border: 1px solid rgba(247, 184, 1, 0.42);
+  color: var(--dp-text-dark);
+  background-color: var(--dp-gold);
 }
 
 .data-pemesanan-page .status-dikonfirmasi {
-  color: #1d4ed8;
-  background: rgba(37, 99, 235, 0.11);
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #93c5fd;
+  background-color: rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.45);
 }
 
 .data-pemesanan-page .status-diproses {
-  color: var(--dp-warm);
-  background: rgba(194, 65, 12, 0.12);
-  border: 1px solid rgba(194, 65, 12, 0.22);
+  color: #fdba74;
+  background-color: rgba(249, 115, 22, 0.2);
+  border: 1px solid rgba(249, 115, 22, 0.45);
 }
 
 .data-pemesanan-page .status-selesai {
-  color: var(--dp-green);
-  background: rgba(21, 128, 61, 0.12);
-  border: 1px solid rgba(21, 128, 61, 0.22);
+  color: #86efac;
+  background-color: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.45);
 }
 
 .data-pemesanan-page .status-dibatalkan {
-  color: var(--dp-red-dark);
-  background: rgba(214, 40, 40, 0.12);
-  border: 1px solid rgba(214, 40, 40, 0.22);
+  color: #fca5a5;
+  background-color: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(239, 68, 68, 0.5);
 }
 
 .data-pemesanan-page .status-lainnya {
-  color: var(--dp-text-body);
-  background: var(--dp-bg);
-  border: 1px solid var(--dp-border);
+  color: #e5e7eb;
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 /* --------------------------------------------------------------------------
-8. TOMBOL AKSI
+   6. TOMBOL AKSI TABEL & EMPTY STATE
    -------------------------------------------------------------------------- */
-.data-pemesanan-page .action-buttons {
-  min-width: 180px;
-  align-items: center;
-}
-
-.data-pemesanan-page .action-buttons form {
-  display: inline-flex;
-  margin: 0;
-}
-
 .data-pemesanan-page .action-buttons .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 5px;
-  min-height: 31px;
   padding: 5px 10px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    transform 0.22s var(--dp-ease-out),
-    background 0.22s var(--dp-ease-out),
-    background-color 0.22s var(--dp-ease-out),
-    border-color 0.22s var(--dp-ease-out),
-    color 0.22s var(--dp-ease-out),
-    box-shadow 0.22s var(--dp-ease-out);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-.data-pemesanan-page .action-buttons .btn:hover {
-  transform: translateY(-2px);
-}
-
-.data-pemesanan-page .action-buttons .btn:active {
-  transform: translateY(0) scale(0.975);
-  transition: transform 0.1s var(--dp-ease-in);
-}
-
-.data-pemesanan-page .action-buttons .btn i {
-  font-size: 11.5px;
-}
-
-.data-pemesanan-page .action-buttons .btn-success {
-  background: var(--dp-green);
-  border-color: var(--dp-green);
-  color: #ffffff;
-  box-shadow: 0 3px 8px rgba(21, 128, 61, 0.16);
-}
-
-.data-pemesanan-page .action-buttons .btn-success:hover {
-  background: var(--dp-green-dark);
-  border-color: var(--dp-gold);
-  color: #ffffff;
-  box-shadow: 0 6px 14px rgba(21, 128, 61, 0.26);
-}
-
-.data-pemesanan-page .action-buttons .btn-primary {
-  background: var(--dp-gold);
-  border-color: var(--dp-gold);
-  color: var(--dp-text);
-  box-shadow: 0 3px 8px rgba(247, 184, 1, 0.2);
-}
-
-.data-pemesanan-page .action-buttons .btn-primary:hover {
-  background: var(--dp-btn-grad);
-  border-color: var(--dp-red-dark);
-  color: #ffffff;
-  box-shadow: 0 6px 14px rgba(157, 2, 8, 0.24);
-}
-
-.data-pemesanan-page .action-buttons .btn-danger {
-  background: var(--dp-btn-grad);
-  border-color: var(--dp-red-dark);
-  color: #ffffff;
-  box-shadow: 0 3px 8px rgba(157, 2, 8, 0.18);
-}
-
-.data-pemesanan-page .action-buttons .btn-danger:hover {
-  background: var(--dp-gold);
-  border-color: var(--dp-gold);
-  color: var(--dp-text);
-  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.28);
+.data-pemesanan-page .btn-icon-sm {
+  width: 15px;
+  height: 15px;
+  padding: 1px;
+  border-radius: 4px;
+  object-fit: contain;
+  background-color: var(--dp-icon-surface);
 }
 
 .data-pemesanan-page .action-buttons .btn-outline-secondary {
-  color: var(--dp-red);
-  background: rgba(214, 40, 40, 0.05);
-  border: 1.5px solid rgba(214, 40, 40, 0.32);
+  border: 1.5px solid var(--dp-gold);
+  color: var(--dp-text-dark);
+  background-color: var(--dp-icon-surface);
 }
 
 .data-pemesanan-page .action-buttons .btn-outline-secondary:hover {
-  color: var(--dp-text);
-  background: var(--dp-gold);
-  border-color: var(--dp-gold);
-  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.26);
+  background-color: var(--dp-gold);
+  color: var(--dp-text-dark);
 }
 
-/* --------------------------------------------------------------------------
-9. EMPTY STATE & BARIS FILTER KOSONG
-   -------------------------------------------------------------------------- */
 .data-pemesanan-page .empty-state {
-  padding: 52px 20px !important;
-  color: var(--dp-text-muted) !important;
+  padding: 48px 20px !important;
   text-align: center;
+  color: var(--dp-text-soft);
 }
 
-.data-pemesanan-page .empty-icon {
-  display: block;
-  margin-bottom: 10px;
-  color: #cbd5e1;
-  font-size: 38px;
+.data-pemesanan-page .empty-icon-wrap {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dp-icon-surface);
+  border: 2px solid var(--dp-gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.data-pemesanan-page .empty-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .data-pemesanan-page .empty-state p {
-  color: var(--dp-text-body);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.data-pemesanan-page .empty-state small {
-  color: var(--dp-text-muted);
-  font-size: 11.5px;
-}
-
-.data-pemesanan-page #filter-empty-row.d-none {
-  display: none !important;
+  color: var(--dp-text-light);
+  font-size: 15px;
 }
 
 /* --------------------------------------------------------------------------
-10. RESPONSIF & PREFERENSI GERAK
+   7. RESPONSIF
    -------------------------------------------------------------------------- */
-@media (max-width: 991.98px) {
-  .data-pemesanan-page {
-    padding: 18px;
-  }
-
-  .data-pemesanan-page .stat-card {
-    min-height: 108px;
-    padding: 18px;
-  }
-
-  .data-pemesanan-page .filter-card .card-body,
-  .data-pemesanan-page .table-card .card-header {
-    padding: 18px;
-  }
-}
-
 @media (max-width: 767.98px) {
-  .data-pemesanan-page .stat-card {
-    min-height: 102px;
-    padding: 16px;
+  .data-pemesanan-page .filter-card .card-body {
+    padding: 18px 16px;
   }
 
-  .data-pemesanan-page .stat-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    font-size: 19px;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .data-pemesanan-page {
-    padding: 12px;
-  }
-
-  .data-pemesanan-page .page-header {
-    align-items: flex-start;
-  }
-
-  .data-pemesanan-page .page-header h2 {
-    font-size: 21px;
-  }
-
-  .data-pemesanan-page .page-header p {
-    font-size: 11.5px;
-  }
-
-  .data-pemesanan-page .stat-card {
-    min-height: 96px;
-    padding: 15px;
-  }
-
-  .data-pemesanan-page .stat-label {
-    margin-bottom: 6px;
-    font-size: 11.5px;
-  }
-
-  .data-pemesanan-page .stat-card h3 {
-    font-size: 23px;
-  }
-
-  .data-pemesanan-page .stat-icon {
-    width: 42px;
-    height: 42px;
-    font-size: 18px;
-  }
-
-  .data-pemesanan-page .filter-card .card-body,
   .data-pemesanan-page .table-card .card-header {
-    padding: 15px;
-  }
-
-  .data-pemesanan-page .table-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .data-pemesanan-page .filter-actions {
-    width: 100%;
-  }
-
-  .data-pemesanan-page .filter-actions .btn-dbesto-primary,
-  .data-pemesanan-page .filter-actions .btn-danger {
-    flex: 1;
-  }
-
-  .data-pemesanan-page .action-buttons {
-    min-width: 180px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .data-pemesanan-page .stat-card,
-  .data-pemesanan-page .stat-card::after,
-  .data-pemesanan-page .stat-label,
-  .data-pemesanan-page .stat-card h3,
-  .data-pemesanan-page .stat-icon,
-  .data-pemesanan-page .filter-card,
-  .data-pemesanan-page .table-card,
-  .data-pemesanan-page .data-count,
-  .data-pemesanan-page .form-control,
-  .data-pemesanan-page .form-select,
-  .data-pemesanan-page .input-group-text,
-  .data-pemesanan-page .filter-actions .btn,
-  .data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan,
-  .data-pemesanan-page #tabel-pesanan tbody td,
-  .data-pemesanan-page .kode-pesanan,
-  .data-pemesanan-page .badge,
-  .data-pemesanan-page .action-buttons .btn {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .data-pemesanan-page .stat-card:hover,
-  .data-pemesanan-page .stat-card:hover h3,
-  .data-pemesanan-page .stat-card:hover .stat-icon,
-  .data-pemesanan-page .filter-card:hover,
-  .data-pemesanan-page .table-card:hover .data-count,
-  .data-pemesanan-page .filter-actions .btn:hover,
-  .data-pemesanan-page #tabel-pesanan tbody tr.data-pesanan:hover .badge,
-  .data-pemesanan-page .action-buttons .btn:hover {
-    transform: none;
+    padding: 16px;
   }
 }

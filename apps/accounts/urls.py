@@ -5,6 +5,7 @@ from .views import (
     logout_view,
     mulai_shift,
     selesai_shift,
+    ganti_shift,
     daftar_shift,
     tambah_shift,
     edit_shift,
@@ -37,6 +38,7 @@ urlpatterns = [
     # SHIFT KASIR
     path("mulai-shift/", mulai_shift, name="mulai_shift"),
     path("selesai-shift/", selesai_shift, name="selesai_shift"),
+    path("ganti-shift/", ganti_shift, name="ganti_shift"),
     # MANAJEMEN DATA KARYAWAN ADMIN
     path(
         "karyawan/",

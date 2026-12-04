@@ -1,297 +1,310 @@
-/* =========================================================
-   PEMBAYARAN QRIS - RESTO D'BESTO
-   ========================================================= */
+/* ==========================================================================
+   PEMBAYARAN QRIS KASIR - D'BESTO POS
+   Berkas: static/kasir/css/pembayaran_qris.css
+   Tema: Latar Hitam Charcoal (#181a1f) + Kartu Merah D'Besto + Aksen Emas (#f7b801)
+   ========================================================================== */
 
 :root {
   --qr-red: var(--primary, var(--kasir-red, #d62828));
   --qr-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
   --qr-gold: var(--secondary, var(--kasir-gold, #f7b801));
-  --qr-amber: #854d0e;
+  --qr-gold-bright: #ffca28;
 
-  --qr-surface: #ffffff;
-  --qr-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
-  --qr-hero-grad: linear-gradient(
+  --qr-icon-surface: #fffdf9;
+  --qr-dark-card: #1d2027;
+  --qr-dark-elevated: #252932;
+  --qr-text-light: #ffffff;
+  --qr-text-soft: rgba(255, 255, 255, 0.78);
+  --qr-text-dark: #181a1f;
+
+  --qr-grad-red: linear-gradient(
     160deg,
     var(--qr-red) 0%,
     var(--qr-red-dark) 100%
   );
-  --qr-btn-grad: linear-gradient(
-    135deg,
-    var(--qr-red) 0%,
-    var(--qr-red-dark) 100%
-  );
-  --qr-cream: #fffdf7;
-
-  --qr-text: #181a1f;
-  --qr-text-secondary: #4b5563;
-  --qr-text-muted: #6b7280;
-
-  --qr-border: rgba(24, 26, 31, 0.1);
-  --qr-border-pop: rgba(255, 255, 255, 0.98);
 
   --qr-radius-card: 18px;
-  --qr-radius-icon: 14px;
+  --qr-radius-box: 13px;
   --qr-radius-control: 11px;
 
   --qr-shadow-card:
-    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  --qr-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
+    0 12px 28px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(214, 40, 40, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 
   --qr-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --qr-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
-  --qr-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
-@keyframes qrCardEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.988);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes qrSheen {
-  0% {
-    transform: translateX(-135%) skewX(-18deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.28;
-  }
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-    opacity: 0;
-  }
-}
-
-@keyframes qrPulseDot {
+@keyframes qrisPulse {
   0%,
   100% {
     transform: scale(1);
     opacity: 1;
   }
   50% {
-    transform: scale(1.25);
-    opacity: 0.65;
+    transform: scale(1.35);
+    opacity: 0.55;
   }
 }
 
-.pembayaran-qris-page {
-  padding-bottom: 30px;
-  color: var(--qr-text);
-  font-family: "Poppins", inherit, sans-serif;
-}
-
-.pembayaran-qris-page * {
-  box-sizing: border-box;
-}
-
-.pembayaran-qris-page .page-header h2 {
-  color: var(--qr-text);
-  font-weight: 800;
-  letter-spacing: -0.3px;
-}
-
-.qris-card {
-  position: relative;
-  overflow: hidden;
-  color: var(--qr-text);
-  background: var(--qr-surface-pop) !important;
-  border: 1px solid var(--qr-border) !important;
-  border-top: 5px solid var(--qr-red) !important;
-  border-radius: var(--qr-radius-card) !important;
-  outline: 1.5px solid var(--qr-border-pop);
-  outline-offset: -1.5px;
-  box-shadow: var(--qr-shadow-card) !important;
-  animation: qrCardEnter 0.48s var(--qr-ease-out) both;
-  transition:
-    transform 0.3s var(--qr-ease-out),
-    border-color 0.26s var(--qr-ease-out),
-    box-shadow 0.3s var(--qr-ease-out);
-}
-
-.qris-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.24) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  opacity: 0;
-}
-
-.qris-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(247, 184, 1, 0.75) !important;
-  box-shadow: var(--qr-shadow-hover) !important;
-}
-
-.qris-card:hover::after {
-  animation: qrSheen 0.75s var(--qr-ease-out) forwards;
-}
-
-.qris-card .card-header {
-  background: var(--qr-surface) !important;
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--qr-border) !important;
-}
-
-.qris-card .card-body {
-  padding: 25px;
-}
-
-.qris-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 78px;
-  height: 78px;
-  border-radius: 20px;
-  font-size: 46px;
-  color: var(--qr-red-dark);
-  background: rgba(247, 184, 1, 0.2);
-  border: 1.5px solid rgba(247, 184, 1, 0.5);
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.16);
-  transition:
-    transform 0.34s var(--qr-ease-spring),
-    background 0.24s var(--qr-ease-out),
-    color 0.24s var(--qr-ease-out),
-    box-shadow 0.24s var(--qr-ease-out);
-}
-
-.qris-card:hover .qris-icon {
-  transform: scale(1.06) rotate(-2deg);
-  color: #ffffff;
-  background: var(--qr-btn-grad);
-  border-color: var(--qr-gold);
-  box-shadow: 0 10px 20px rgba(157, 2, 8, 0.24);
-}
-
-.qris-image-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.qris-image {
-  width: 260px;
-  max-width: 100%;
-  height: auto;
-  padding: 12px;
-  background: var(--qr-surface);
-  border: 1.5px solid rgba(247, 184, 1, 0.55);
-  border-radius: var(--qr-radius-card);
-  box-shadow: 0 8px 22px rgba(24, 26, 31, 0.08);
-  transition:
-    transform 0.34s var(--qr-ease-spring),
-    border-color 0.24s var(--qr-ease-out),
-    box-shadow 0.24s var(--qr-ease-out);
-}
-
-.qris-image:hover {
-  transform: translateY(-3px) scale(1.02);
-  border-color: var(--qr-red);
-  box-shadow: 0 14px 26px rgba(157, 2, 8, 0.16);
-}
-
-.qris-amount {
-  padding: 18px;
-  background: var(--qr-cream);
-  border: 1.5px solid rgba(247, 184, 1, 0.5);
-  border-left: 5px solid var(--qr-red);
-  border-radius: var(--qr-radius-icon);
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.14);
-  transition:
-    transform 0.24s var(--qr-ease-out),
-    border-color 0.24s var(--qr-ease-out),
-    box-shadow 0.24s var(--qr-ease-out);
-}
-
-.qris-amount:hover {
-  transform: translateY(-2px);
-  border-color: var(--qr-gold);
-  box-shadow: 0 10px 22px rgba(247, 184, 1, 0.22);
-}
-
-.qris-amount h2 {
-  margin-top: 8px;
-  margin-bottom: 0;
-  color: var(--qr-red-dark);
-  font-weight: 800;
+.pembayaran-qris-page .tabular-num {
   font-variant-numeric: tabular-nums;
 }
 
-.qris-status {
+/* --------------------------------------------------------------------------
+   1. HEADER & TOMBOL KEMBALI
+   -------------------------------------------------------------------------- */
+.pembayaran-qris-page .qris-header h2 {
+  color: var(--qr-text-light);
+  letter-spacing: -0.3px;
+}
+
+.pembayaran-qris-page .qris-header p {
+  color: var(--qr-text-soft);
+  font-size: 13.5px;
+}
+
+.pembayaran-qris-page .btn-kembali-qris {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: var(--qr-radius-control);
+  border: 1.5px solid var(--qr-gold);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.18);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--qr-red-dark);
+  background-color: var(--qr-icon-surface);
+  text-decoration: none;
+  transition:
+    transform 0.2s var(--qr-ease-out),
+    background-color 0.2s;
+}
+
+.pembayaran-qris-page .btn-kembali-qris:hover {
+  transform: translateY(-2px);
+  background-color: #ffffff;
+  color: var(--qr-text-dark);
+}
+
+.pembayaran-qris-page .btn-icon-img {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   2. KARTU RINGKASAN & QRIS
+   -------------------------------------------------------------------------- */
+.pembayaran-qris-page .qris-card {
+  overflow: hidden;
+  border-radius: var(--qr-radius-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.36);
+  background-color: var(--qr-dark-card);
+  box-shadow: var(--qr-shadow-card);
+  color: var(--qr-text-light);
+}
+
+.pembayaran-qris-page .qris-card-header {
+  padding: 16px 22px;
+  background: var(--qr-grad-red);
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.5);
+}
+
+.pembayaran-qris-page .qris-card-header h5 {
+  color: var(--qr-text-light);
+}
+
+.pembayaran-qris-page .header-icon-img {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 8px;
+  object-fit: contain;
+  background-color: var(--qr-icon-surface);
+  border: 1.5px solid var(--qr-gold);
+}
+
+.pembayaran-qris-page .badge-kode-pesanan {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--qr-text-dark);
+  background-color: var(--qr-gold);
+}
+
+.pembayaran-qris-page .info-box {
+  height: 100%;
+  padding: 12px 15px;
+  border-radius: var(--qr-radius-box);
+  background-color: var(--qr-dark-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3.5px solid var(--qr-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pembayaran-qris-page .info-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--qr-text-soft);
+}
+
+.pembayaran-qris-page .info-value {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--qr-text-light);
+}
+
+.pembayaran-qris-page .total-banner {
+  padding: 14px 18px;
+  border-radius: var(--qr-radius-box);
+  background: var(--qr-grad-red);
+  border: 1.5px solid var(--qr-gold);
+}
+
+.pembayaran-qris-page .total-label {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--qr-text-light);
+}
+
+.pembayaran-qris-page .total-amount {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--qr-gold);
+}
+
+/* --------------------------------------------------------------------------
+   3. KONTEN QR CODE & STATUS PEMBAYARAN
+   -------------------------------------------------------------------------- */
+.pembayaran-qris-page .qris-icon-wrap,
+.pembayaran-qris-page .qris-state-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto;
+  padding: 13px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--qr-icon-surface);
+  border: 2px solid var(--qr-gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.pembayaran-qris-page .qris-state-icon.state-success {
+  border-color: #22c55e;
+}
+
+.pembayaran-qris-page .qris-state-icon.state-danger {
+  border-color: #ef4444;
+}
+
+.pembayaran-qris-page .qris-icon-img,
+.pembayaran-qris-page .qris-state-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pembayaran-qris-page .qris-subtext {
+  color: var(--qr-text-soft);
+  font-size: 13.5px;
+}
+
+.pembayaran-qris-page .qris-image-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 18px;
+  background-color: #ffffff;
+  border: 3px solid var(--qr-gold);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pembayaran-qris-page .qris-image {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pembayaran-qris-page .qris-amount-text {
+  color: var(--qr-gold);
+  font-size: 26px;
+}
+
+.pembayaran-qris-page .qris-status-pill {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 10px 18px;
+  padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(247, 184, 1, 0.24);
-  border: 1px solid rgba(247, 184, 1, 0.55);
-  color: var(--qr-amber);
-  font-weight: 700;
-  font-size: 13.5px;
-  box-shadow: 0 4px 12px rgba(247, 184, 1, 0.16);
-  transition:
-    transform 0.22s var(--qr-ease-spring),
-    background 0.22s var(--qr-ease-out),
-    color 0.22s var(--qr-ease-out);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--qr-text-dark);
+  background-color: var(--qr-gold);
 }
 
-.qris-status:hover {
-  transform: translateY(-2px);
-  background: var(--qr-gold);
-  color: var(--qr-text);
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
+.pembayaran-qris-page .status-dot {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--qr-red);
-  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.2);
-  animation: qrPulseDot 1.6s var(--qr-ease-out) infinite;
+  background-color: var(--qr-red-dark);
+  animation: qrisPulse 1.4s infinite ease-in-out;
 }
 
-@media (max-width: 576px) {
-  .qris-card .card-body {
-    padding: 18px;
-  }
-
-  .qris-image {
-    width: 230px;
-  }
+.pembayaran-qris-page .text-success-bright {
+  color: #86efac;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .qris-card,
-  .qris-card::after,
-  .qris-icon,
-  .qris-image,
-  .qris-amount,
-  .qris-status,
-  .status-dot {
-    animation: none !important;
-    transition: none !important;
-  }
+.pembayaran-qris-page .text-danger-bright {
+  color: #fca5a5;
+}
 
-  .qris-card:hover,
-  .qris-card:hover .qris-icon,
-  .qris-image:hover,
-  .qris-amount:hover,
-  .qris-status:hover {
-    transform: none;
-  }
+.pembayaran-qris-page .qris-result-box.success {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: var(--qr-radius-control);
+  font-size: 13.5px;
+  color: #86efac;
+  background-color: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.pembayaran-qris-page .qris-divider {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Tombol Generate QRIS: Emas D'Besto */
+.pembayaran-qris-page .btn-generate-qris {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 11px 26px;
+  border-radius: var(--qr-radius-control);
+  border: none;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.24);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--qr-text-dark);
+  background-color: var(--qr-gold);
+  transition:
+    transform 0.2s var(--qr-ease-out),
+    background-color 0.2s;
+}
+
+.pembayaran-qris-page .btn-generate-qris:hover {
+  transform: translateY(-2px);
+  background-color: var(--qr-gold-bright);
+  color: var(--qr-text-dark);
 }

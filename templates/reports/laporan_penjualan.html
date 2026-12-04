@@ -1,66 +1,197 @@
 {% extends "admin_dashboard/base_admin.html" %}
-
-{% block title %}
-Laporan Penjualan - D'Besto
+{% load static humanize %}
+{% block title %}Laporan Penjualan - D'Besto{% endblock %}
+{% block page_title %}Laporan Penjualan{% endblock %}
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'reports/css/laporan_penjualan.css' %}">
 {% endblock %}
-
-{% block page_title %}
-Laporan Penjualan
-{% endblock %}
-
 {% block content %}
-
-<div class="header">
-    <h1>Laporan Penjualan</h1>
-    <p>Daftar penjualan berdasarkan pembayaran berhasil</p>
-</div>
-
-<div class="dashboard-card">
-
-    <div class="table-container">
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Kode Pesanan</th>
-                    <th>Nama Pelanggan</th>
-                    <th>Layanan</th>
-                    <th>Status Pesanan</th>
-                    <th>Total Penjualan</th>
-                    <th>Waktu</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                {% for data in penjualan %}
-
-                <tr>
-                    <td>{{ data.kode_pesanan }}</td>
-                    <td>{{ data.nama_pelanggan }}</td>
-                    <td>{{ data.get_jenis_layanan_display }}</td>
-                    <td>{{ data.get_status_pesanan_display }}</td>
-                    <td>Rp {{ data.total_harga }}</td>
-                    <td>{{ data.waktu_pesanan|date:"d-m-Y H:i" }}</td>
-                </tr>
-
-                {% empty %}
-
-                <tr>
-                    <td colspan="6" class="empty">
-                        Belum ada data penjualan.
-                    </td>
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
+    <div class="orders-page">
+        <!-- HEADER -->
+        <div class="orders-header">
+            <div>
+                <h1>Laporan Penjualan</h1>
+                <p>Daftar dan rekapitulasi seluruh penjualan Resto D'Besto dengan filter dan export.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="?{{ request.GET.urlencode }}&export=pdf"
+                   class="btn btn-danger btn-sm">
+                    <i class="bi bi-file-earmark-pdf-fill"></i> Export PDF
+                </a>
+                <a href="?{{ request.GET.urlencode }}&export=excel"
+                   class="btn btn-success btn-sm">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Export Excel
+                </a>
+            </div>
+        </div>
+        <!-- PENCARIAN DAN FILTER -->
+        <div class="orders-panel mb-4">
+            <div class="orders-panel-header">
+                <h3>
+                    <i class="bi bi-funnel-fill"></i>
+                    Filter dan Pencarian Laporan Pesanan
+                </h3>
+            </div>
+            <div class="orders-panel-body">
+                <form method="get" class="orders-filter orders-filter-extended">
+                    <div class="filter-group">
+                        <label for="cari">Kode / Pelanggan</label>
+                        <input type="text"
+                               name="cari"
+                               id="cari"
+                               placeholder="Kode pesanan atau nama..."
+                               value="{{ pencarian }}">
+                    </div>
+                    <div class="filter-group">
+                        <label for="tanggal">Tanggal (Harian)</label>
+                        <input type="date"
+                               name="tanggal"
+                               id="tanggal"
+                               value="{{ tanggal_filter }}"
+                               onchange="this.form.submit()"
+                               max="2099-12-31">
+                    </div>
+                    <div class="filter-group">
+                        <label for="layanan">Jenis Layanan</label>
+                        <select name="layanan" id="layanan">
+                            <option value="">Semua Jenis</option>
+                            {% for kode, label in jenis_layanan_choices %}
+                                <option value="{{ kode }}"
+                                        {% if layanan_filter == kode %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="shift">Shift Kasir</label>
+                        <select name="shift" id="shift">
+                            <option value="">Semua Shift</option>
+                            {% for s in daftar_shift %}
+                                <option value="{{ s.id }}"
+                                        {% if shift_filter == s.id|stringformat:"s" %}selected{% endif %}>
+                                    {% if not tanggal_filter %}{{ s.tanggal|date:"d/m/Y" }} - {% endif %}
+                                    {{ s.nama_shift }} ({{ s.jam_mulai|time:"H:i" }} - {{ s.jam_selesai|time:"H:i" }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="status">Status Pesanan</label>
+                        <select name="status" id="status">
+                            <option value="">Semua Status</option>
+                            {% for kode, label in status_choices %}
+                                <option value="{{ kode }}"
+                                        {% if status_filter == kode %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-filter-orders">
+                            <i class="bi bi-search"></i>
+                            Cari
+                        </button>
+                        <a href="{% url 'laporan_penjualan' %}" class="btn-reset-orders">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Reset
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- GRAFIK STATISTIK MODERN -->
+        <div class="orders-panel mb-4">
+            <div class="orders-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-bar-chart-fill"></i>
+                        Grafik Statistik Pesanan (Berdasarkan Status)
+                    </h3>
+                    <p>Distribusi jumlah transaksi per status sesuai filter aktif.</p>
+                </div>
+                <div class="chart-summary-pills">
+                    <span class="orders-count-pill">
+                        <i class="bi bi-receipt-cutoff"></i>
+                        Total: {{ total_pesanan_filtered|intcomma }} Pesanan
+                    </span>
+                    <span class="orders-count-pill omzet-pill">
+                        <i class="bi bi-cash-stack"></i>
+                        Omzet: Rp {{ total_omzet_filtered|floatformat:0|intcomma }}
+                    </span>
+                </div>
+            </div>
+            <div class="orders-panel-body chart-panel">
+                <canvas id="pesananChart"></canvas>
+            </div>
+        </div>
+        <!-- TABEL REKAPITULASI PESANAN -->
+        <div class="orders-panel">
+            <div class="orders-panel-header">
+                <div>
+                    <h3>
+                        <i class="bi bi-file-text-fill"></i>
+                        Rekapitulasi Pesanan
+                    </h3>
+                    <p>Data pesanan sesuai filter yang aktif.</p>
+                </div>
+                <span class="orders-count-pill">{{ penjualan|length }} data</span>
+            </div>
+            <div class="orders-table-wrapper">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kode Pesanan</th>
+                            <th>Nama Pelanggan</th>
+                            <th>Layanan</th>
+                            <th>Status Pesanan</th>
+                            <th>Total Harga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in penjualan %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <span class="kode-pesanan-pill">
+                                    <i class="bi bi-hash"></i>{{ data.kode_pesanan }}
+                                </span>
+                            </td>
+                            <td>
+                                <strong>{{ data.nama_pelanggan }}</strong>
+                            </td>
+                            <td>
+                                <span class="service-label">
+                                    {{ data.get_jenis_layanan_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="status-badge">
+                                    {{ data.get_status_pesanan_display }}
+                                </span>
+                            </td>
+                            <td>
+                                <strong class="order-total">
+                                    Rp {{ data.total_harga|floatformat:0|intcomma }}
+                                </strong>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Belum ada data penjualan.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-
-</div>
-
+{% endblock %}
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    {{ chart_labels|json_script:"chart-labels" }}
+    {{ chart_data|json_script:"chart-data" }}
+    {{ chart_colors|json_script:"chart-colors" }}
+    <script src="{% static 'reports/js/laporan_penjualan.js' %}"></script>
 {% endblock %}

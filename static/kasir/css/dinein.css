@@ -1,46 +1,48 @@
 /* =========================================================
    D'BESTO POS - DINE IN & TAKE AWAY
    File: static/kasir/css/dinein.css
+   Tema: Latar Hitam Charcoal (#181a1f) + Kartu Merah D'Besto + Aksen Emas (#f7b801)
    ========================================================= */
 
 :root {
   --di-red: var(--primary, var(--kasir-red, #d62828));
   --di-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
   --di-gold: var(--secondary, var(--kasir-gold, #f7b801));
-  --di-amber: #854d0e;
+  --di-gold-bright: #ffca28;
 
+  --di-icon-surface: #fffdf9;
   --di-surface: #ffffff;
-  --di-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+  --di-dark-card: #1d2027;
+  --di-dark-elevated: #252932;
+  --di-dark-row-hover: rgba(247, 184, 1, 0.1);
+
   --di-hero-grad: linear-gradient(
     160deg,
     var(--di-red) 0%,
     var(--di-red-dark) 100%
   );
+  --di-hero-grad-hover: linear-gradient(160deg, #e03131 0%, #a9040a 100%);
   --di-btn-grad: linear-gradient(
     135deg,
     var(--di-red) 0%,
     var(--di-red-dark) 100%
   );
-  --di-cream: #fffdf7;
-  --di-text: #181a1f;
-  --di-text-body: #374151;
-  --di-text-secondary: #4b5563;
-  --di-text-muted: #6b7280;
 
-  --di-border: rgba(24, 26, 31, 0.1);
-  --di-border-strong: rgba(24, 26, 31, 0.16);
-  --di-border-pop: rgba(255, 255, 255, 0.98);
+  --di-text-light: #ffffff;
+  --di-text-soft: rgba(255, 255, 255, 0.82);
+  --di-text-dark: #181a1f;
 
   --di-radius-card: 18px;
   --di-radius-icon: 14px;
   --di-radius-control: 11px;
 
   --di-shadow-card:
-    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  --di-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
-  --di-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
-  --di-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
+    0 12px 28px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(214, 40, 40, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --di-shadow-hover:
+    0 18px 36px rgba(0, 0, 0, 0.56), 0 6px 18px rgba(247, 184, 1, 0.22);
+  --di-shadow-btn: 0 4px 12px rgba(0, 0, 0, 0.24);
+  --di-shadow-btn-hover: 0 8px 18px rgba(0, 0, 0, 0.34);
 
   --di-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --di-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
@@ -64,7 +66,7 @@
     opacity: 0;
   }
   25% {
-    opacity: 0.28;
+    opacity: 0.26;
   }
   100% {
     transform: translateX(220%) skewX(-18deg);
@@ -104,12 +106,10 @@
   gap: 16px;
   margin-bottom: 22px;
   padding: 22px;
-  background: var(--di-surface-pop);
-  border: 1px solid var(--di-border);
+  background-color: var(--di-dark-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.36);
   border-left: 6px solid var(--di-gold);
   border-radius: var(--di-radius-card);
-  outline: 1.5px solid var(--di-border-pop);
-  outline-offset: -1.5px;
   box-shadow: var(--di-shadow-card);
   animation: diCardEnter 0.45s var(--di-ease-out) both;
   transition:
@@ -120,10 +120,8 @@
 
 .form-section:hover {
   transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.75);
-  box-shadow:
-    0 14px 30px rgba(24, 26, 31, 0.1),
-    0 3px 10px rgba(157, 2, 8, 0.08);
+  border-color: rgba(247, 184, 1, 0.72);
+  box-shadow: var(--di-shadow-hover);
 }
 
 .form-group {
@@ -134,8 +132,8 @@
 
 .form-group label {
   font-size: 13px;
-  font-weight: 600;
-  color: var(--di-text-body);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .form-group input,
@@ -143,11 +141,11 @@
   width: 100%;
   height: 45px;
   padding: 0 14px;
-  border: 1.5px solid var(--di-border-strong);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--di-radius-control);
-  background-color: var(--di-surface);
+  background-color: var(--di-dark-elevated);
   font-size: 14px;
-  color: var(--di-text);
+  color: var(--di-text-light);
   outline: none;
   transition:
     border-color 0.22s var(--di-ease-out),
@@ -155,17 +153,20 @@
     background-color 0.22s var(--di-ease-out);
 }
 
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
 .form-group input:hover,
 .form-group select:hover {
-  border-color: rgba(214, 40, 40, 0.45);
-  background-color: #fffdf9;
+  border-color: rgba(247, 184, 1, 0.55);
 }
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: var(--di-red);
-  background-color: var(--di-surface);
-  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
+  border-color: var(--di-gold);
+  background-color: var(--di-dark-elevated);
+  box-shadow: 0 0 0 3px rgba(247, 184, 1, 0.2);
 }
 
 /* =========================================================
@@ -181,14 +182,14 @@
 .filter-btn {
   min-height: 42px;
   padding: 0 18px;
-  border: 1px solid var(--di-border);
+  border: 1.5px solid rgba(247, 184, 1, 0.35);
   border-radius: var(--di-radius-control);
-  background: var(--di-surface-pop);
+  background-color: var(--di-dark-card);
   font-size: 13px;
   font-weight: 700;
-  color: var(--di-text-body);
+  color: var(--di-text-soft);
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(24, 26, 31, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
   transition:
     transform 0.22s var(--di-ease-out),
     background 0.22s var(--di-ease-out),
@@ -199,11 +200,11 @@
 }
 
 .filter-btn:hover {
-  background: var(--di-gold);
-  border-color: var(--di-gold);
-  color: var(--di-text);
+  background-color: var(--di-gold);
+  border-color: var(--di-gold-bright);
+  color: var(--di-text-dark);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.24);
+  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.28);
 }
 
 .filter-btn:active {
@@ -213,25 +214,25 @@
 
 .filter-btn.active {
   background: var(--di-btn-grad);
-  border-color: transparent;
+  border-color: rgba(247, 184, 1, 0.65);
   border-bottom: 3px solid var(--di-gold);
-  color: #ffffff;
+  color: var(--di-text-light);
   box-shadow: var(--di-shadow-btn);
 }
 
 .filter-btn.active:hover {
-  color: var(--di-text);
+  color: var(--di-text-dark);
   background: var(--di-gold);
   border-bottom-color: rgba(24, 26, 31, 0.25);
   box-shadow: var(--di-shadow-btn-hover);
 }
 
 /* =========================================================
-4. KATALOG MENU (GRID & ITEM)
+4. KATALOG MENU (GRID & ITEM - DEFAULT MERAH D'BESTO)
    ========================================================= */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
   gap: 18px;
 }
 
@@ -239,20 +240,17 @@
   position: relative;
   overflow: hidden;
   padding: 16px;
-  color: var(--di-text);
-  background: var(--di-surface-pop);
-  border: 1px solid var(--di-border);
+  color: var(--di-text-light);
+  background: var(--di-hero-grad);
+  border: 1.5px solid rgba(247, 184, 1, 0.48);
+  border-top: 4px solid var(--di-gold);
   border-radius: var(--di-radius-card);
-  outline: 1.5px solid var(--di-border-pop);
-  outline-offset: -1.5px;
   box-shadow: var(--di-shadow-card);
   animation: diCardEnter 0.45s var(--di-ease-out) both;
   transition:
     transform 0.34s var(--di-ease-out),
     background 0.28s var(--di-ease-out),
     border-color 0.28s var(--di-ease-out),
-    outline-color 0.24s var(--di-ease-out),
-    color 0.24s var(--di-ease-out),
     box-shadow 0.34s var(--di-ease-out);
 }
 
@@ -266,7 +264,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.24) 50%,
     transparent 100%
   );
   pointer-events: none;
@@ -275,17 +273,13 @@
 
 .menu-item:hover {
   transform: translateY(-6px);
-  border-color: var(--di-gold);
-  outline-color: transparent;
-  color: #ffffff;
-  background: var(--di-hero-grad);
+  border-color: var(--di-gold-bright);
+  background: var(--di-hero-grad-hover);
   box-shadow: var(--di-shadow-hover);
   transition:
     transform 0.26s var(--di-ease-out),
     background 0.24s var(--di-ease-out),
     border-color 0.24s var(--di-ease-out),
-    outline-color 0.2s var(--di-ease-out),
-    color 0.2s var(--di-ease-out),
     box-shadow 0.28s var(--di-ease-out);
 }
 
@@ -304,16 +298,17 @@
   margin-bottom: 12px;
   overflow: hidden;
   border-radius: var(--di-radius-icon);
-  border: 1px solid var(--di-border);
-  background-color: #f3f4f6;
+  border: 2px solid var(--di-gold);
+  background-color: var(--di-icon-surface);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
   transition:
     border-color 0.24s var(--di-ease-out),
     box-shadow 0.24s var(--di-ease-out);
 }
 
 .menu-item:hover .menu-image {
-  border-color: var(--di-gold);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  border-color: var(--di-gold-bright);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.28);
 }
 
 .menu-image img {
@@ -332,30 +327,22 @@
   z-index: 1;
   margin: 0 0 6px;
   font-size: 16px;
-  font-weight: 700;
-  color: var(--di-text);
-  transition:
-    transform 0.3s var(--di-ease-out),
-    color 0.22s var(--di-ease-out);
+  font-weight: 800;
+  color: var(--di-text-light);
+  transition: transform 0.3s var(--di-ease-out);
 }
 
 .menu-item:hover h4 {
   transform: translateY(-1px);
-  color: #ffffff;
 }
 
 .menu-item p {
   position: relative;
   z-index: 1;
   margin: 0 0 14px;
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--di-red);
-  transition: color 0.22s var(--di-ease-out);
-}
-
-.menu-item:hover p {
   color: var(--di-gold);
 }
 
@@ -367,18 +354,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px;
+  padding: 5px;
   border-radius: 12px;
-  background-color: #f8f9fa;
-  border: 1px solid var(--di-border);
+  background-color: var(--di-icon-surface);
+  border: 1.5px solid var(--di-gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   transition:
     background-color 0.22s var(--di-ease-out),
     border-color 0.22s var(--di-ease-out);
 }
 
 .menu-item:hover .quantity-controls {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-color: var(--di-gold);
+  background-color: var(--di-surface);
+  border-color: var(--di-gold-bright);
 }
 
 .quantity-controls button {
@@ -389,11 +377,11 @@
   border-radius: 10px;
   background: var(--di-btn-grad);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
-  color: #ffffff;
+  color: var(--di-text-light);
   cursor: pointer;
-  box-shadow: 0 3px 8px rgba(157, 2, 8, 0.18);
+  box-shadow: 0 3px 8px rgba(157, 2, 8, 0.22);
   transition:
     transform 0.2s var(--di-ease-spring),
     background 0.2s var(--di-ease-out),
@@ -403,9 +391,10 @@
 
 .quantity-controls button:hover {
   background: var(--di-gold);
-  color: var(--di-text);
+  color: var(--di-text-dark);
+  border-bottom-color: rgba(24, 26, 31, 0.24);
   transform: translateY(-1px) scale(1.04);
-  box-shadow: 0 5px 12px rgba(247, 184, 1, 0.28);
+  box-shadow: 0 5px 12px rgba(247, 184, 1, 0.3);
 }
 
 .quantity-controls button:active {
@@ -417,9 +406,9 @@
   min-width: 36px;
   text-align: center;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--di-text);
+  color: var(--di-text-dark);
 }
 
 /* =========================================================
@@ -432,12 +421,11 @@
   min-height: calc(100vh - 130px);
   padding: 24px;
   overflow: hidden;
-  background: var(--di-surface-pop);
-  border: 1px solid var(--di-border);
-  border-top: 6px solid var(--di-red);
+  color: var(--di-text-light);
+  background-color: var(--di-dark-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.42);
+  border-top: 6px solid var(--di-gold);
   border-radius: var(--di-radius-card);
-  outline: 1.5px solid var(--di-border-pop);
-  outline-offset: -1.5px;
   box-shadow: var(--di-shadow-card);
   animation: diCardEnter 0.48s var(--di-ease-out) both;
   animation-delay: 0.08s;
@@ -449,27 +437,26 @@
 
 .order-summary:hover {
   transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.75);
-  box-shadow:
-    0 14px 32px rgba(24, 26, 31, 0.1),
-    0 4px 12px rgba(157, 2, 8, 0.08);
+  border-color: rgba(247, 184, 1, 0.72);
+  box-shadow: var(--di-shadow-hover);
 }
 
 .order-summary > h2 {
-  margin: 0 0 18px;
-  padding-bottom: 14px;
-  border-bottom: 2px solid #f3f4f6;
-  font-size: 21px;
+  margin: -24px -24px 18px;
+  padding: 18px 24px;
+  background: var(--di-hero-grad);
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.5);
+  font-size: 20px;
   font-weight: 800;
-  color: var(--di-red-dark);
+  color: var(--di-text-light);
 }
 
 /* Info Pelanggan */
 .customer-box {
   margin-bottom: 18px;
   padding: 15px;
-  background: var(--di-cream);
-  border: 1.5px solid rgba(247, 184, 1, 0.45);
+  background-color: var(--di-dark-elevated);
+  border: 1.5px solid rgba(247, 184, 1, 0.35);
   border-radius: var(--di-radius-icon);
   transition:
     transform 0.22s var(--di-ease-out),
@@ -480,14 +467,14 @@
 .customer-box:hover {
   transform: translateY(-2px);
   border-color: var(--di-gold);
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.16);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
 }
 
 .customer-box h3 {
   margin: 0 0 10px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--di-red-dark);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--di-gold);
 }
 
 .info {
@@ -500,12 +487,12 @@
 }
 
 .info span:first-child {
-  color: var(--di-text-secondary);
+  color: var(--di-text-soft);
 }
 
 .info span:last-child {
-  font-weight: 600;
-  color: var(--di-text);
+  font-weight: 700;
+  color: var(--di-text-light);
   text-align: right;
   word-break: break-word;
 }
@@ -518,8 +505,8 @@
 .order-list h3 {
   margin: 0 0 12px;
   font-size: 15px;
-  font-weight: 700;
-  color: var(--di-text);
+  font-weight: 800;
+  color: var(--di-text-light);
 }
 
 #order-items {
@@ -533,11 +520,12 @@
 }
 
 #order-items::-webkit-scrollbar-track {
-  background-color: #f5f5f5;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
 }
 
 #order-items::-webkit-scrollbar-thumb {
-  background-color: var(--di-red);
+  background-color: var(--di-gold);
   border-radius: 10px;
 }
 
@@ -548,14 +536,14 @@
   gap: 10px;
   padding: 10px 8px;
   border-radius: 10px;
-  border-bottom: 1px solid #eeeeee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition:
     background-color 0.18s var(--di-ease-out),
     transform 0.18s var(--di-ease-out);
 }
 
 .order-item:hover {
-  background-color: rgba(247, 184, 1, 0.1);
+  background-color: var(--di-dark-row-hover);
   transform: translateX(2px);
 }
 
@@ -571,27 +559,27 @@
 .order-item-name {
   margin-bottom: 3px;
   font-size: 14px;
-  font-weight: 600;
-  color: var(--di-text);
+  font-weight: 700;
+  color: var(--di-text-light);
 }
 
 .order-item-detail {
   font-size: 12px;
-  color: var(--di-text-muted);
+  color: var(--di-text-soft);
 }
 
 .order-item-subtotal {
   white-space: nowrap;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--di-red-dark);
+  color: var(--di-gold);
 }
 
 /* Total Pembayaran */
 .total-box {
   padding-top: 14px;
-  border-top: 2px dashed #e5e7eb;
+  border-top: 2px dashed rgba(255, 255, 255, 0.14);
 }
 
 .total-box .row {
@@ -603,34 +591,34 @@
 }
 
 .total-box .row span:first-child {
-  color: var(--di-text-secondary);
+  color: var(--di-text-soft);
 }
 
 .total-box .row span:last-child {
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--di-text);
+  color: var(--di-text-light);
 }
 
 .total-box .row.total {
   margin-top: 10px;
-  padding: 12px 14px;
-  border-top: none;
-  border: 1px solid rgba(247, 184, 1, 0.45);
+  padding: 13px 15px;
+  border: 1.5px solid var(--di-gold);
   border-radius: 12px;
-  background: var(--di-cream);
+  background: var(--di-hero-grad);
   font-size: 17px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
 .total-box .row.total span:first-child {
-  font-weight: 700;
-  color: var(--di-text);
+  font-weight: 800;
+  color: var(--di-text-light);
 }
 
 .total-box .row.total span:last-child {
   font-size: 20px;
   font-weight: 800;
-  color: var(--di-red-dark);
+  color: var(--di-gold);
 }
 
 /* Tombol Aksi */
@@ -646,7 +634,7 @@
   height: 46px;
   border-radius: 12px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
   transition:
     transform 0.22s var(--di-ease-out),
@@ -657,32 +645,34 @@
     box-shadow 0.22s var(--di-ease-out);
 }
 
+/* Tombol Konfirmasi: Emas D'Besto */
 .btn-confirm {
   border: none;
-  border-bottom: 3px solid var(--di-gold);
-  background: var(--di-btn-grad);
-  color: #ffffff;
+  border-bottom: 3px solid rgba(24, 26, 31, 0.26);
+  background-color: var(--di-gold);
+  color: var(--di-text-dark);
   box-shadow: var(--di-shadow-btn);
 }
 
 .btn-confirm:hover {
-  background: var(--di-gold);
-  color: var(--di-text);
-  border-bottom-color: rgba(24, 26, 31, 0.25);
+  background-color: var(--di-gold-bright);
+  color: var(--di-text-dark);
   transform: translateY(-2px);
   box-shadow: var(--di-shadow-btn-hover);
 }
 
+/* Tombol Batal: Putih Hangat berbingkai Emas */
 .btn-cancel {
-  border: 1.5px solid rgba(214, 40, 40, 0.35);
-  background: rgba(214, 40, 40, 0.05);
+  border: 1.5px solid var(--di-gold);
+  border-bottom: 3px solid rgba(24, 26, 31, 0.18);
+  background-color: var(--di-icon-surface);
   color: var(--di-red-dark);
 }
 
 .btn-cancel:hover {
-  border-color: var(--di-red-dark);
+  border-color: var(--di-gold-bright);
   background: var(--di-hero-grad);
-  color: #ffffff;
+  color: var(--di-text-light);
   transform: translateY(-2px);
   box-shadow: var(--di-shadow-btn);
 }
@@ -704,6 +694,11 @@
 
   .order-summary {
     padding: 18px;
+  }
+
+  .order-summary > h2 {
+    margin: -18px -18px 16px;
+    padding: 16px 18px;
   }
 
   .menu-grid {
@@ -765,6 +760,11 @@
 
   .order-summary {
     padding: 18px;
+  }
+
+  .order-summary > h2 {
+    margin: -18px -18px 16px;
+    padding: 16px 18px;
   }
 
   .actions {

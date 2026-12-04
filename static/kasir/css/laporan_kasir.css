@@ -1,72 +1,51 @@
-/* =========================================================
-   LAPORAN KASIR - RESTO D'BESTO
-   File: static/kasir/css/laporan_kasir.css
-   ========================================================= */
+/* ==========================================================================
+   LAPORAN KASIR - D'BESTO POS
+   Berkas: static/kasir/css/laporan_kasir.css
+   Tema: Latar Hitam Charcoal (#181a1f) + Kartu Merah D'Besto + Aksen Emas (#f7b801)
+   ========================================================================== */
 
 :root {
   --lk-red: var(--primary, var(--kasir-red, #d62828));
   --lk-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
   --lk-gold: var(--secondary, var(--kasir-gold, #f7b801));
-  --lk-amber: #854d0e;
-  --lk-green: #15803d;
-  --lk-warm: #c2410c;
+  --lk-gold-bright: #ffca28;
 
-  --lk-surface: #ffffff;
-  --lk-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
-  --lk-hero-grad: linear-gradient(
+  --lk-icon-surface: #fffdf9;
+  --lk-dark-card: #1d2027;
+  --lk-dark-elevated: #252932;
+  --lk-dark-row-hover: rgba(247, 184, 1, 0.08);
+  --lk-text-light: #ffffff;
+  --lk-text-soft: rgba(255, 255, 255, 0.84);
+  --lk-text-dark: #181a1f;
+
+  --lk-grad-red: linear-gradient(
     160deg,
     var(--lk-red) 0%,
     var(--lk-red-dark) 100%
   );
-  --lk-btn-grad: linear-gradient(
-    135deg,
-    var(--lk-red) 0%,
-    var(--lk-red-dark) 100%
-  );
-  --lk-cream: #fffdf7;
-
-  --lk-text: #181a1f;
-  --lk-text-body: #374151;
-  --lk-text-secondary: #4b5563;
-  --lk-text-muted: #6b7280;
-
-  --lk-border: rgba(24, 26, 31, 0.1);
-  --lk-border-pop: rgba(255, 255, 255, 0.98);
+  --lk-grad-red-hover: linear-gradient(160deg, #e03131 0%, #a9040a 100%);
 
   --lk-radius-card: 18px;
-  --lk-radius-icon: 12px;
-  --lk-radius-control: 11px;
+  --lk-radius-icon: 15px;
+  --lk-radius-control: 10px;
 
   --lk-shadow-card:
-    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  --lk-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
-  --lk-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
-  --lk-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
+    0 12px 28px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(214, 40, 40, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --lk-shadow-hover:
+    0 18px 36px rgba(0, 0, 0, 0.56), 0 6px 18px rgba(247, 184, 1, 0.22);
 
   --lk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --lk-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
   --lk-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
-@keyframes lkCardEnter {
+@keyframes laporanSheen {
   0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.988);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes lkSheen {
-  0% {
-    transform: translateX(-135%) skewX(-18deg);
+    transform: translateX(-140%) skewX(-18deg);
     opacity: 0;
   }
   25% {
-    opacity: 0.28;
+    opacity: 0.26;
   }
   100% {
     transform: translateX(220%) skewX(-18deg);
@@ -74,46 +53,52 @@
   }
 }
 
-/* =========================================================
-1. KARTU UTAMA & TIPOGRAFI D'BESTO
-   ========================================================= */
-.card-dbesto {
-  position: relative;
-  color: var(--lk-text);
-  background: var(--lk-surface-pop);
-  border: 1px solid var(--lk-border) !important;
-  border-radius: var(--lk-radius-card) !important;
-  outline: 1.5px solid var(--lk-border-pop);
-  outline-offset: -1.5px;
-  box-shadow: var(--lk-shadow-card) !important;
-  overflow: hidden;
-  animation: lkCardEnter 0.45s var(--lk-ease-out) both;
-  transition:
-    transform 0.3s var(--lk-ease-out),
-    background 0.26s var(--lk-ease-out),
-    border-color 0.26s var(--lk-ease-out),
-    outline-color 0.22s var(--lk-ease-out),
-    color 0.22s var(--lk-ease-out),
-    box-shadow 0.3s var(--lk-ease-out);
+/* --------------------------------------------------------------------------
+   1. HEADER HALAMAN
+   -------------------------------------------------------------------------- */
+.laporan-kasir-page .page-header h2 {
+  color: var(--lk-text-light);
+  letter-spacing: -0.3px;
 }
 
-.row > [class*="col-md-"] .card-dbesto:hover {
-  transform: translateY(-6px);
-  border-color: var(--lk-gold) !important;
-  outline-color: transparent;
-  color: #ffffff;
-  background: var(--lk-hero-grad);
-  box-shadow: var(--lk-shadow-hover) !important;
+.laporan-kasir-page .page-header .text-muted {
+  color: var(--lk-text-soft) !important;
+  font-size: 13.5px;
+}
+
+.laporan-kasir-page .badge-shift-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--lk-text-dark);
+  background-color: var(--lk-gold);
+  border: 1.5px solid var(--lk-gold-bright);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   2. KARTU RINGKASAN (MERAH DINE IN + IKON PUTIH HANGAT)
+   -------------------------------------------------------------------------- */
+.laporan-kasir-page .laporan-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--lk-radius-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.48);
+  border-top: 4px solid var(--lk-gold);
+  color: var(--lk-text-light);
+  background: var(--lk-grad-red);
+  box-shadow: var(--lk-shadow-card);
   transition:
-    transform 0.26s var(--lk-ease-out),
+    transform 0.28s var(--lk-ease-out),
     background 0.24s var(--lk-ease-out),
     border-color 0.24s var(--lk-ease-out),
-    outline-color 0.2s var(--lk-ease-out),
-    color 0.2s var(--lk-ease-out),
     box-shadow 0.28s var(--lk-ease-out);
 }
 
-.row > [class*="col-md-"] .card-dbesto::after {
+.laporan-kasir-page .laporan-stat-card::after {
   content: "";
   position: absolute;
   top: 0;
@@ -123,333 +108,254 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.22) 50%,
     transparent 100%
   );
   pointer-events: none;
   opacity: 0;
 }
 
-.row > [class*="col-md-"] .card-dbesto:hover::after {
-  animation: lkSheen 0.75s var(--lk-ease-out) forwards;
+.laporan-kasir-page .laporan-stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--lk-gold-bright);
+  background: var(--lk-grad-red-hover);
+  box-shadow: var(--lk-shadow-hover);
 }
 
-/* Header Laporan dengan Aksen Emas */
-.row:first-child > .col-12 > .card-dbesto {
-  border-left: 6px solid var(--lk-gold) !important;
+.laporan-kasir-page .laporan-stat-card:hover::after {
+  animation: laporanSheen 0.75s var(--lk-ease-out) forwards;
 }
 
-.row:first-child > .col-12 > .card-dbesto:hover {
-  transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.8) !important;
-  color: var(--lk-text);
-  background: var(--lk-surface-pop);
-  box-shadow:
-    0 14px 30px rgba(24, 26, 31, 0.1),
-    0 3px 10px rgba(157, 2, 8, 0.08) !important;
-}
-
-.text-dbesto-main {
-  color: var(--lk-red-dark) !important;
+.laporan-kasir-page .text-dbesto-main {
+  color: var(--lk-text-light) !important;
   font-weight: 800;
 }
 
-.text-dbesto-numeric {
+.laporan-kasir-page .stat-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.laporan-kasir-page .stat-subtext {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.laporan-kasir-page .stat-status-aktif {
+  color: var(--lk-gold);
+  font-weight: 800;
+}
+
+.laporan-kasir-page .stat-status-nonaktif {
+  color: #fecaca;
+  font-weight: 800;
+}
+
+.laporan-kasir-page .text-dbesto-numeric {
   font-variant-numeric: tabular-nums;
 }
 
-.border-dbesto-subtle {
-  border-color: var(--lk-border) !important;
-}
-
-/* =========================================================
-2. GRID 4 KARTU STATISTIK (OTOMATIS RAPIH MESKI COL-MD-4)
-   ========================================================= */
-.container-fluid > .row:nth-child(2) {
-  row-gap: 18px;
-}
-
-@media (min-width: 992px) {
-  .container-fluid > .row:nth-child(2) > .col-md-4 {
-    flex: 0 0 25%;
-    max-width: 25%;
-  }
-}
-
-/* Lingkaran Ikon Statistik */
-.card-dbesto .rounded-circle {
-  width: 50px;
-  height: 50px;
-  flex-shrink: 0;
-  display: inline-flex;
+.laporan-kasir-page .laporan-icon-box {
+  width: 54px;
+  height: 54px;
+  padding: 10px;
+  border-radius: var(--lk-radius-icon);
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--lk-radius-icon) !important;
-  font-size: 20px;
-  transition:
-    transform 0.34s var(--lk-ease-spring),
-    background-color 0.24s var(--lk-ease-out),
-    border-color 0.24s var(--lk-ease-out),
-    color 0.24s var(--lk-ease-out),
-    box-shadow 0.24s var(--lk-ease-out);
+  flex-shrink: 0;
+  background-color: var(--lk-icon-surface);
+  border: 2px solid var(--lk-gold);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.32s var(--lk-ease-spring);
 }
 
-.row > [class*="col-md-"] .card-dbesto:hover .rounded-circle {
-  transform: scale(1.06) rotate(-2deg);
-  color: var(--lk-red-dark) !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  border-color: var(--lk-gold) !important;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+.laporan-kasir-page .laporan-stat-card:hover .laporan-icon-box {
+  transform: scale(1.07) rotate(-2deg);
+  background-color: #ffffff;
 }
 
-.bg-dbesto-canvas {
-  background-color: rgba(214, 40, 40, 0.08) !important;
+.laporan-kasir-page .laporan-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.bg-dbesto-yellow-soft {
-  background-color: rgba(247, 184, 1, 0.24) !important;
+/* --------------------------------------------------------------------------
+   3. KARTU TABEL LAPORAN
+   -------------------------------------------------------------------------- */
+.laporan-kasir-page .laporan-table-card {
+  overflow: hidden;
+  border-radius: var(--lk-radius-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.36);
+  background-color: var(--lk-dark-card);
+  box-shadow: var(--lk-shadow-card);
 }
 
-.border-dbesto-yellow {
-  border-color: rgba(247, 184, 1, 0.45) !important;
+.laporan-kasir-page .laporan-table-card .card-header {
+  background: var(--lk-grad-red) !important;
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.5) !important;
 }
 
-.text-dbesto-yellow-text-soft {
-  color: var(--lk-amber) !important;
-}
-
-.bg-dbesto-red-soft {
-  background-color: rgba(214, 40, 40, 0.12) !important;
-}
-
-.border-dbesto-red {
-  border-color: rgba(214, 40, 40, 0.2) !important;
-}
-
-.text-dbesto-red-text-soft {
-  color: var(--lk-red-dark) !important;
-}
-
-.bg-dbesto-orange-soft {
-  background-color: rgba(194, 65, 12, 0.12) !important;
-}
-
-.border-dbesto-orange {
-  border-color: rgba(194, 65, 12, 0.22) !important;
-}
-
-.text-dbesto-orange-text-soft {
-  color: var(--lk-warm) !important;
-}
-
-.row > [class*="col-md-"] .card-dbesto:hover .text-muted,
-.row > [class*="col-md-"] .card-dbesto:hover .text-dbesto-yellow-text-soft,
-.row > [class*="col-md-"] .card-dbesto:hover .text-dbesto-red-text-soft,
-.row > [class*="col-md-"] .card-dbesto:hover .text-dbesto-orange-text-soft {
-  color: rgba(255, 255, 255, 0.9) !important;
-}
-
-.row > [class*="col-md-"] .card-dbesto:hover h3,
-.row > [class*="col-md-"] .card-dbesto:hover h4,
-.row > [class*="col-md-"] .card-dbesto:hover h5,
-.row > [class*="col-md-"] .card-dbesto:hover .text-dark {
-  color: #ffffff !important;
-}
-
-/* =========================================================
-3. BADGES STATUS & SHIFT
-   ========================================================= */
-.badge-dbesto-aktif {
-  background-color: var(--lk-gold) !important;
-  color: var(--lk-text) !important;
-  border: 1px solid rgba(24, 26, 31, 0.12);
-  border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 11.5px;
-  font-weight: 700;
-}
-
-.badge-dbesto-lunas {
-  background-color: rgba(21, 128, 61, 0.14) !important;
-  color: var(--lk-green) !important;
-  border: 1px solid rgba(21, 128, 61, 0.25);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.badge-dbesto-proses {
-  background-color: rgba(194, 65, 12, 0.14) !important;
-  color: var(--lk-warm) !important;
-  border: 1px solid rgba(194, 65, 12, 0.24);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.badge-dbesto-menunggu {
-  background-color: rgba(247, 184, 1, 0.24) !important;
-  color: var(--lk-amber) !important;
-  border: 1px solid rgba(247, 184, 1, 0.45);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* =========================================================
-4. TABEL LAPORAN & TOMBOL CETAK
-   ========================================================= */
-.card-dbesto .card-header {
-  background-color: var(--lk-surface) !important;
-  border-bottom: 1px solid var(--lk-border) !important;
-  padding: 18px 22px !important;
-}
-
-.card-dbesto .btn-outline-secondary {
-  border: 1.5px solid rgba(214, 40, 40, 0.35);
-  color: var(--lk-red-dark);
-  background: rgba(214, 40, 40, 0.05);
+.laporan-kasir-page .btn-cetak-laporan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
   border-radius: var(--lk-radius-control);
-  font-weight: 700;
-  padding: 7px 14px;
-  box-shadow: var(--lk-shadow-btn);
-  transition:
-    transform 0.22s var(--lk-ease-out),
-    background 0.22s var(--lk-ease-out),
-    background-color 0.22s var(--lk-ease-out),
-    border-color 0.22s var(--lk-ease-out),
-    color 0.22s var(--lk-ease-out),
-    box-shadow 0.22s var(--lk-ease-out);
-}
-
-.card-dbesto .btn-outline-secondary:hover {
-  transform: translateY(-2px);
-  background: var(--lk-gold);
-  border-color: var(--lk-gold);
-  color: var(--lk-text);
-  box-shadow: var(--lk-shadow-btn-hover);
-}
-
-.card-dbesto .btn-outline-secondary:active {
-  transform: translateY(0) scale(0.98);
-  transition: transform 0.1s var(--lk-ease-in);
-}
-
-.card-dbesto .table {
-  margin-bottom: 0;
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.card-dbesto .table thead.bg-dbesto-canvas th {
-  background: var(--lk-hero-grad) !important;
-  color: #ffffff !important;
+  border: none;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.24);
   font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  padding: 14px 18px;
-  border-bottom: none;
+  font-weight: 800;
+  color: var(--lk-text-dark);
+  background-color: var(--lk-gold);
+  text-decoration: none;
+  transition:
+    transform 0.2s var(--lk-ease-out),
+    background-color 0.2s;
+}
+
+.laporan-kasir-page .btn-cetak-laporan:hover {
+  transform: translateY(-1.5px);
+  background-color: var(--lk-gold-bright);
+  color: var(--lk-text-dark);
+}
+
+.laporan-kasir-page .btn-icon-sm {
+  width: 15px;
+  height: 15px;
+  padding: 1px;
+  border-radius: 4px;
+  object-fit: contain;
+  background-color: var(--lk-icon-surface);
+}
+
+.laporan-kasir-page .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #ffffff;
+  --bs-table-hover-bg: var(--lk-dark-row-hover);
+  --bs-table-hover-color: #ffffff;
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+  color: var(--lk-text-light);
+}
+
+.laporan-kasir-page .table thead.bg-dbesto-canvas th {
+  padding: 14px 16px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--lk-gold);
+  background-color: var(--lk-dark-elevated);
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.3);
   white-space: nowrap;
 }
 
-.card-dbesto .table tbody td {
-  padding: 14px 18px;
-  border-bottom: 1px solid rgba(24, 26, 31, 0.06);
-  vertical-align: middle;
+.laporan-kasir-page .table tbody td {
+  padding: 14px 16px;
   font-size: 13.5px;
-  color: var(--lk-text-body);
-  transition:
-    background-color 0.2s var(--lk-ease-out),
-    color 0.2s var(--lk-ease-out);
+  vertical-align: middle;
 }
 
-.card-dbesto .table tbody tr:last-child td {
-  border-bottom: none;
+.laporan-kasir-page .waktu-text {
+  color: var(--lk-text-soft);
+  font-variant-numeric: tabular-nums;
 }
 
-.card-dbesto .table tbody tr {
-  transition:
-    background-color 0.2s var(--lk-ease-out),
-    box-shadow 0.2s var(--lk-ease-out);
+.laporan-kasir-page .kode-pesanan {
+  color: var(--lk-gold);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
-.card-dbesto .table-hover tbody tr:hover {
-  background-color: rgba(247, 184, 1, 0.12);
-  box-shadow: inset 3px 0 0 var(--lk-red);
+/* --------------------------------------------------------------------------
+   4. BADGE STATUS D'BESTO
+   -------------------------------------------------------------------------- */
+.laporan-kasir-page .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
 }
 
-/* =========================================================
-5. EMPTY STATE, RESPONSIVE & PREFERENSI GERAK
-   ========================================================= */
-.card-dbesto .inline-block {
+.laporan-kasir-page .badge-icon-img {
+  width: 15px;
+  height: 15px;
+  padding: 1px;
+  border-radius: 4px;
+  object-fit: contain;
+  background-color: var(--lk-icon-surface);
+}
+
+.laporan-kasir-page .badge-dbesto-aktif {
+  color: var(--lk-text-dark);
+  background-color: var(--lk-gold);
+}
+
+.laporan-kasir-page .badge-dbesto-lunas {
+  color: #86efac;
+  background-color: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.laporan-kasir-page .badge-dbesto-proses {
+  color: #fdba74;
+  background-color: rgba(249, 115, 22, 0.2);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+
+.laporan-kasir-page .badge-dbesto-menunggu {
+  color: #fca5a5;
+  background-color: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   5. EMPTY STATE & PREFERENSI GERAK
+   -------------------------------------------------------------------------- */
+.laporan-kasir-page .empty-state-box {
   display: inline-block;
-  border-radius: 16px !important;
-  background: var(--lk-cream) !important;
-  border: 1px solid rgba(247, 184, 1, 0.42) !important;
+  background-color: var(--lk-dark-elevated);
+  border: 1.5px solid rgba(247, 184, 1, 0.3);
 }
 
-@media (max-width: 767.98px) {
-  .card-dbesto .card-header {
-    padding: 15px 16px !important;
-  }
+.laporan-kasir-page .empty-icon-wrap {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 11px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--lk-icon-surface);
+  border: 2px solid var(--lk-gold);
+}
 
-  .card-dbesto .table thead.bg-dbesto-canvas th,
-  .card-dbesto .table tbody td {
-    padding: 12px 14px;
-    font-size: 12.5px;
-  }
+.laporan-kasir-page .empty-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.laporan-kasir-page .empty-row-text {
+  color: var(--lk-text-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-dbesto,
-  .row > [class*="col-md-"] .card-dbesto::after,
-  .card-dbesto .rounded-circle,
-  .card-dbesto .btn-outline-secondary,
-  .card-dbesto .table tbody td,
-  .card-dbesto .table tbody tr {
+  .laporan-kasir-page .laporan-stat-card,
+  .laporan-kasir-page .laporan-stat-card::after,
+  .laporan-kasir-page .laporan-icon-box,
+  .laporan-kasir-page .btn-cetak-laporan {
     animation: none !important;
     transition: none !important;
   }
 
-  .row > [class*="col-md-"] .card-dbesto:hover,
-  .row:first-child > .col-12 > .card-dbesto:hover,
-  .row > [class*="col-md-"] .card-dbesto:hover .rounded-circle,
-  .card-dbesto .btn-outline-secondary:hover {
+  .laporan-kasir-page .laporan-stat-card:hover {
     transform: none;
-  }
-}
-
-/* =========================================================
-6. MODE CETAK (PRINT LAPORAN)
-   ========================================================= */
-@media print {
-  body {
-    background: #ffffff !important;
-  }
-
-  .kasir-sidebar,
-  .kasir-header,
-  .kasir-footer,
-  #btn-cetak-laporan {
-    display: none !important;
-  }
-
-  .kasir-main {
-    margin-left: 0 !important;
-  }
-
-  .card-dbesto,
-  .row > [class*="col-md-"] .card-dbesto:hover {
-    animation: none !important;
-    transform: none !important;
-    color: var(--lk-text) !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    outline: none !important;
-    border: 1px solid #dddddd !important;
-    border-radius: 8px !important;
   }
 }

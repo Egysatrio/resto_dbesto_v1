@@ -1,305 +1,198 @@
-
 {% extends "kasir/base_kasir.html" %}
 {% load static %}
 
-{% block title %}
-Pembayaran Tunai
-{% endblock %}
+{% block title %}Pembayaran Tunai - D'Besto POS{% endblock %}
 
 {% block page_css %}
-<link rel="stylesheet" href="{% static 'kasir/css/pembayaran_tunai.css' %}">
+    <link rel="stylesheet" href="{% static 'kasir/css/pembayaran_tunai.css' %}">
 {% endblock %}
 
 {% block content %}
-
-<div class="container-fluid pembayaran-tunai-page">
-
-    <!-- HEADER -->
-    <div class="page-header mb-4">
-
-        <div>
-            <h2 class="fw-bold mb-1">Pembayaran Tunai</h2>
-            <p class="text-muted mb-0">
-                Proses pembayaran pesanan pelanggan menggunakan uang tunai.
-            </p>
-        </div>
-
-        <a href="{% url 'daftar_pembayaran' %}"
-           class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>
-            Kembali
-        </a>
-
-    </div>
-
-    <div class="row g-4">
-
-        <!-- INFORMASI PESANAN -->
-        <div class="col-12 col-lg-5">
-
-            <div class="card payment-card">
-
-                <div class="card-header">
-                    <h5 class="fw-bold mb-0">
-                        <i class="bi bi-receipt me-2"></i>
-                        Informasi Pesanan
-                    </h5>
-                </div>
-
-                <div class="card-body">
-
-                    <div class="order-info">
-
-                        <div class="info-item">
-                            <span>Kode Pesanan</span>
-                            <strong>{{ pesanan.kode_pesanan }}</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>Nama Pelanggan</span>
-                            <strong>{{ pesanan.nama_pelanggan }}</strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>Jenis Layanan</span>
-                            <strong>
-                                {{ pesanan.get_jenis_layanan_display }}
-                            </strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>Nomor Meja</span>
-                            <strong>
-                                {% if pesanan.meja %}
-                                    Meja {{ pesanan.meja.nomor }}
-                                {% else %}
-                                    -
-                                {% endif %}
-                            </strong>
-                        </div>
-
-                        <div class="info-item">
-                            <span>Waktu Pesanan</span>
-                            <strong>
-                                {{ pesanan.waktu_pesanan|date:"d/m/Y H:i" }}
-                            </strong>
-                        </div>
-
-                    </div>
-
-                    <hr>
-
-                    <h6 class="fw-bold mb-3">Rincian Pesanan</h6>
-
-                    <div class="table-responsive">
-
-                        <table class="table table-sm align-middle">
-
-                            <thead>
-                                <tr>
-                                    <th>Menu</th>
-                                    <th class="text-center">Qty</th>
-                                    <th class="text-end">Subtotal</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                {% for detail in pesanan.detail_pesanan.all %}
-
-                                    <tr>
-                                        <td>{{ detail.menu.nama }}</td>
-
-                                        <td class="text-center">
-                                            {{ detail.jumlah }}
-                                        </td>
-
-                                        <td class="text-end">
-                                            Rp {{ detail.subtotal|floatformat:0 }}
-                                        </td>
-                                    </tr>
-
-                                {% empty %}
-
-                                    <tr>
-                                        <td colspan="3" class="text-center text-muted">
-                                            Tidak ada rincian pesanan.
-                                        </td>
-                                    </tr>
-
-                                {% endfor %}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <div class="total-tagihan">
-
-                        <span>Total Tagihan</span>
-
-                        <h3>
-                            Rp {{ pesanan.total_harga|floatformat:0 }}
-                        </h3>
-
-                    </div>
-
-                </div>
-
+    <div class="container-fluid pembayaran-tunai-page">
+        <!-- HEADER -->
+        <div class="tunai-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Pembayaran Tunai</h2>
+                <p class="mb-0">Proses pembayaran pesanan pelanggan menggunakan uang tunai.</p>
             </div>
-
+            <a href="{% url 'daftar_pembayaran' %}" class="btn btn-kembali-tunai">
+                <img src="{% static 'icon/reset.png' %}" alt="" class="btn-icon-img">
+                <span>Kembali</span>
+            </a>
         </div>
 
-        <!-- FORM PEMBAYARAN -->
-        <div class="col-12 col-lg-7">
+        <div class="row g-4">
+            <!-- INFORMASI PESANAN -->
+            <div class="col-12 col-lg-5">
+                <div class="card payment-card h-100">
+                    <div class="card-header payment-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="{% static 'icon/data_order.png' %}" alt="" class="header-icon-img">
+                            <h5 class="fw-bold mb-0">Informasi Pesanan</h5>
+                        </div>
+                        <span class="badge-kode-pesanan">{{ pesanan.kode_pesanan }}</span>
+                    </div>
 
-            <div class="card payment-card">
-
-                <div class="card-header">
-                    <h5 class="fw-bold mb-0">
-                        <i class="bi bi-cash-stack me-2"></i>
-                        Pembayaran Tunai
-                    </h5>
-                </div>
-
-                <div class="card-body">
-
-                    <form method="post" id="form-pembayaran">
-
-                        {% csrf_token %}
-
-                        <div class="mb-4">
-
-                            <label class="form-label fw-semibold">
-                                Total Tagihan
-                            </label>
-
-                            <div class="nominal-tagihan">
-                                <span>Rp</span>
-
-                                <strong id="total-tagihan"
-                                    data-total="{{ pesanan.total_harga|floatformat:0 }}">
-                                    {{ pesanan.total_harga|floatformat:0 }}
+                    <div class="card-body d-flex flex-column">
+                        <div class="order-info mb-3">
+                            <div class="info-item">
+                                <span>Pelanggan</span>
+                                <strong>{{ pesanan.nama_pelanggan }}</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Jenis Layanan</span>
+                                <strong>{{ pesanan.get_jenis_layanan_display }}</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Nomor Meja</span>
+                                <strong>
+                                    {% if pesanan.meja %}
+                                        Meja {{ pesanan.meja.nomor }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
                                 </strong>
                             </div>
-
-                        </div>
-
-                        <div class="mb-4">
-
-                            <label for="jumlah_diterima"
-                                   class="form-label fw-semibold">
-                                Uang Diterima
-                            </label>
-
-                            <div class="input-group input-group-lg">
-
-                                <span class="input-group-text">Rp</span>
-
-                                <input
-                                    type="number"
-                                    class="form-control"
-                                    id="jumlah_diterima"
-                                    name="jumlah_diterima"
-                                    min="1"
-                                    step="1"
-                                    placeholder="Masukkan nominal uang"
-                                    required
-                                >
-
+                            <div class="info-item">
+                                <span>Waktu Pesanan</span>
+                                <strong class="tabular-num">{{ pesanan.waktu_pesanan|date:"d/m/Y H:i" }}</strong>
                             </div>
-
-                            <small class="text-muted">
-                                Masukkan nominal uang yang diberikan pelanggan.
-                            </small>
-
                         </div>
 
-                        <!-- NOMINAL CEPAT -->
-                        <div class="mb-4">
+                        <h6 class="section-subhead fw-bold mb-2">Rincian Pesanan</h6>
 
-                            <label class="form-label fw-semibold">
-                                Nominal Cepat
-                            </label>
-
-                            <div class="quick-amounts">
-
-                                <button type="button"
-                                        class="btn btn-outline-secondary quick-btn"
-                                        data-amount="50000">
-                                    Rp 50.000
-                                </button>
-
-                                <button type="button"
-                                        class="btn btn-outline-secondary quick-btn"
-                                        data-amount="100000">
-                                    Rp 100.000
-                                </button>
-
-                                <button type="button"
-                                        class="btn btn-outline-secondary quick-btn"
-                                        data-amount="200000">
-                                    Rp 200.000
-                                </button>
-
-                            </div>
-
+                        <div class="table-responsive mb-3">
+                            <table class="table table-sm align-middle mb-0 tunai-table">
+                                <thead>
+                                    <tr>
+                                        <th>Menu</th>
+                                        <th class="text-center">Qty</th>
+                                        <th class="text-end">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for detail in pesanan.detail_pesanan.all %}
+                                        <tr>
+                                            <td>{{ detail.menu.nama }}</td>
+                                            <td class="text-center tabular-num">{{ detail.jumlah }}</td>
+                                            <td class="text-end tabular-num">Rp {{ detail.subtotal|floatformat:0 }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="3" class="text-center empty-row-text py-3">
+                                                Tidak ada rincian pesanan.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
                         </div>
 
-                        <!-- KEMBALIAN -->
-                        <div class="kembalian-card">
-
-                            <div>
-                                <span>Kembalian</span>
-                                <h3 id="jumlah-kembalian">
-                                    Rp 0
-                                </h3>
-                            </div>
-
-                            <div class="kembalian-icon">
-                                <i class="bi bi-wallet2"></i>
-                            </div>
-
+                        <div class="total-tagihan mt-auto">
+                            <span>Total Tagihan</span>
+                            <h3 class="tabular-num mb-0">Rp {{ pesanan.total_harga|floatformat:0 }}</h3>
                         </div>
-
-                        <div id="pesan-validasi"
-                             class="validation-message">
-                        </div>
-
-                        <hr>
-
-                        <div class="payment-actions">
-
-                            <a href="{% url 'daftar_pembayaran' %}"
-                               class="btn btn-outline-secondary">
-                                Batal
-                            </a>
-
-                            <button type="submit"
-                                    class="btn btn-success"
-                                    id="btn-konfirmasi"
-                                    disabled>
-                                <i class="bi bi-check-circle me-1"></i>
-                                Konfirmasi Pembayaran
-                            </button>
-
-                        </div>
-
-                    </form>
-
+                    </div>
                 </div>
-
             </div>
 
+            <!-- FORM PEMBAYARAN -->
+            <div class="col-12 col-lg-7">
+                <div class="card payment-card h-100">
+                    <div class="card-header payment-card-header d-flex align-items-center gap-2">
+                        <img src="{% static 'icon/tunai.png' %}" alt="" class="header-icon-img">
+                        <h5 class="fw-bold mb-0">Pembayaran Tunai</h5>
+                    </div>
+
+                    <div class="card-body">
+                        <form method="post" id="form-pembayaran">
+                            {% csrf_token %}
+
+                            <!-- TOTAL TAGIHAN -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Total Tagihan</label>
+                                <div class="nominal-tagihan">
+                                    <span>Rp</span>
+                                    <strong id="total-tagihan"
+                                            class="tabular-num"
+                                            data-total="{{ pesanan.total_harga|floatformat:0 }}">
+                                        {{ pesanan.total_harga|floatformat:0 }}
+                                    </strong>
+                                </div>
+                            </div>
+
+                            <!-- UANG DITERIMA -->
+                            <div class="mb-4">
+                                <label for="jumlah_diterima" class="form-label fw-bold">Uang Diterima</label>
+                                <div class="input-group input-group-lg tunai-input-group">
+                                    <span class="input-group-text">Rp</span>
+                                    <input type="number"
+                                           class="form-control tabular-num"
+                                           id="jumlah_diterima"
+                                           name="jumlah_diterima"
+                                           min="1"
+                                           step="1"
+                                           placeholder="Masukkan nominal uang"
+                                           required>
+                                </div>
+                                <small class="input-hint d-block mt-1">
+                                    Masukkan nominal uang yang diberikan pelanggan.
+                                </small>
+                            </div>
+
+                            <!-- NOMINAL CEPAT -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Nominal Cepat</label>
+                                <div class="quick-amounts">
+                                    <button type="button" class="btn quick-btn tabular-num" data-amount="50000">
+                                        Rp 50.000
+                                    </button>
+                                    <button type="button" class="btn quick-btn tabular-num" data-amount="100000">
+                                        Rp 100.000
+                                    </button>
+                                    <button type="button" class="btn quick-btn tabular-num" data-amount="200000">
+                                        Rp 200.000
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- KEMBALIAN -->
+                            <div class="kembalian-card">
+                                <div>
+                                    <span>Kembalian</span>
+                                    <h3 id="jumlah-kembalian" class="tabular-num mb-0">Rp 0</h3>
+                                </div>
+                                <div class="kembalian-icon">
+                                    <img src="{% static 'icon/tunai.png' %}" alt="Kembalian">
+                                </div>
+                            </div>
+
+                            <div id="pesan-validasi" class="validation-message"></div>
+
+                            <hr class="tunai-divider my-4">
+
+                            <!-- TOMBOL AKSI -->
+                            <div class="payment-actions">
+                                <a href="{% url 'daftar_pembayaran' %}" class="btn btn-batal-tunai">
+                                    <img src="{% static 'icon/cancel.png' %}" alt="" class="btn-icon-img">
+                                    <span>Batal</span>
+                                </a>
+                                <button type="submit"
+                                        class="btn btn-konfirmasi-tunai"
+                                        id="btn-konfirmasi"
+                                        disabled>
+                                    <img src="{% static 'icon/check.png' %}" alt="" class="btn-icon-img">
+                                    <span>Konfirmasi Pembayaran</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
-
     </div>
-
-</div>
-
 {% endblock %}
 
 {% block js %}
-<script src="{% static 'kasir/js/pembayaran_tunai.js' %}" defer></script>
+    <script src="{% static 'kasir/js/pembayaran_tunai.js' %}" defer></script>
 {% endblock %}

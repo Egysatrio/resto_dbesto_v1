@@ -1,20 +1,49 @@
-Konteks & Izin Khusus:
-Saya memberikan izin eksplisit pada sesi ini untuk menjalankan perintah Git (`git log`, `git reset`, `git checkout`, `git clean`) guna mengembalikan seluruh file kode proyek `D:\resto_dbesto` ke titik waktu sebelum pukul 19:00 WITA hari ini (Minggu, 22 November 2026), mengesampingkan sementara larangan Git di @AGENTS.md khusus untuk pemulihan ini.
+# AGENTS.md - resto_dbesto
 
-Langkah Eksekusi Wajib:
-1. **Identifikasi Titik Commit Sebelum Jam 19:00 WITA (22 Nov 2026):**
-   - Jalankan `git log -n 15 --pretty=format:"%h | %ad | %s" --date=iso` untuk memeriksa jam persis setiap commit.
-   - Ambil hash commit terakhir yang dibuat **sebelum 2026-11-22 19:00:00 +0800** (jika tidak ada commit baru setelah jam 19:00, targetnya adalah `HEAD`).
+## Quick commands
 
-2. **Kembalikan Seluruh File Proyek ke Titik Jam 19:00:**
-   - Jalankan `git reset --hard <HASH_COMMIT_TARGET>` untuk mengembalikan seluruh file terlacak (*tracked files*) ke kondisi jam 19:00.
-   - Jalankan `git clean -fd -e db.sqlite3 -e "db_sebelum_*.sqlite3" -e media/ -e "media_menu_backup_*" -e menu/ -e .env -e .venv/` untuk menghapus file baru yang dibuat setelah jam 19:00 **tanpa** menghapus database, folder media/menu, `.env`, maupun `.venv`.
+- `.\.venv\Scripts\python.exe manage.py runserver` — start Django dev server
+- `.\.venv\Scripts\python.exe manage.py check` — verify Django settings
+- `.\.venv\Scripts\python.exe manage.py test` — runs 73 tests across all apps (all pass)
+- `.\.venv\Scripts\python.exe manage.py migrate` — apply pending migrations
+- `.\.venv\Scripts\python.exe manage.py test apps.<name>` — run tests for a single app
 
-Batasan Keamanan Mutlak (DILARANG DILANGGAR):
-- **DILARANG KERAS** menghapus, mereset, atau menimpa `db.sqlite3`, `db_sebelum_*.sqlite3`, folder `media/`, `media_menu_backup_*`, `menu/`, `.env`, maupun `.venv/`.
-- Jika ada keraguan mengenai hash commit sebelum jam 19:00, tampilkan daftar hasil `git log` terlebih dahulu dan konfirmasi kepada saya sebelum mengeksekusi `git reset --hard`.
+## Environment
 
-Verifikasi Akhir:
-1. Jalankan `git status` dan `git log -n 3 --oneline` untuk memastikan posisi repositori sudah bersih di titik jam 19:00.
-2. Jalankan `.\.venv\Scripts\python.exe manage.py check` dan `.\.venv\Scripts\python.exe manage.py test` untuk memastikan proyek berjalan normal kembali.
-3. Laporkan hash commit tujuan, daftar file yang dipulihkan/dibersihkan, dan hasil verifikasi test-nya.
+- `.env` at repo root (gitignored); required vars: `DJANGO_SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `MIDTRANS_SERVER_KEY`, `MIDTRANS_SNAP_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SIGNATURE_KEY`, `MIDTRANS_IS_PRODUCTION`
+- `AUTH_USER_MODEL = "accounts.User"` — custom user model with role choices (ADMIN/KASIR/DAPUR/GUDANG)
+- `TIME_ZONE = Asia/Makassar`, `USE_TZ = True`
+- In DEBUG mode, ngrok hosts (`*.ngrok-free.app`, `*.ngrok.io`, `*.ngrok-free.dev`) are auto-added to ALLOWED_HOSTS/CSRF_TRUSTED_ORIGINS
+
+## Git safety — never touch these paths
+
+- `db.sqlite3` — production database
+- `db_sebelum_*.sqlite3` — backup databases
+- `media/` — uploaded user/content files
+- `media_menu_backup_*` — backup folders
+- `menu/` — point-of-sale/menu data
+- `.env` — secrets and config
+- `.venv/` — virtual environment
+
+Do **not** run `git reset --hard` or `git clean -fd` on any of the above; they will destroy data.
+
+## Apps & architecture
+
+- Django 6.1 multi-app under `apps/`: accounts, menus, orders, payments, kitchen, inventory, reports
+- Payment integration via Midtrans (SNAP, QRIS, TUNAI); keys required from `.env`
+- Each app has its own `models.py`, `views.py`, `urls.py`, `tests.py`
+- `apps/orders` handles POS/cashier flow; `apps/kitchen` dapur/monitoring; `apps/payments` payment collection; `apps/inventory` gudang; `apps/reports` analytics; `apps/menus` menu/katalog; `apps/accounts` users/shifts
+
+## Testing
+
+- 73 tests found; all pass via `manage.py test`
+- Test noise: midtrans notification debug output printed to stdout (expected, harmless)
+- Per-app test: `manage.py test apps.<app>` or full suite only
+- `count_tests.py` utility exists to count `def test_` lines per module
+- Individual test files are `apps/*/tests.py` (mostly `TestCase` boilerplate)
+
+## Lint / format
+
+- Trunk (.trunk/trunk.yaml) enforces: black, isort, ruff, bandit, djlint, prettier, markdownlint, grype, osv-scanner, trufflehog, git-diff-check
+- Run: `trunk check` (if trunk CLI installed)
+- `djlint` installed for HTML linting

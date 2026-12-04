@@ -1,0 +1,40 @@
+/* =========================================================
+   HALAMAN LAPORAN PENJUALAN ADMIN
+   File: static/reports/css/laporan_penjualan.css
+   ========================================================= */
+
+/* Base layout */
+.orders-page { display: flex; flex-direction: column; gap: 24px; }
+
+/* Header & export buttons */
+.orders-header { padding: 24px 28px; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.orders-header h1 { margin: 0; font-size: 20px; font-weight: 800; color: #181a1f; letter-spacing: -0.3px; }
+.orders-header p { margin: 4px 0 0; font-size: 13.5px; color: #4b5563; }
+
+/* Filter panel */
+.orders-panel { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); padding: 20px 24px; }
+.orders-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.orders-panel-header h3 { margin: 0; font-size: 15px; color: #181a1f; }
+.orders-panel-body form { display: flex; gap: 12px; flex-wrap: wrap; }
+.orders-panel-body .filter-group { display: flex; flex-direction: column; gap: 6px; min-width: 200px; }
+.orders-panel-body label { font-size: 13px; color: #666; }
+.orders-panel-body input, .orders-panel-body select { padding: 8px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+.orders-panel-body select option { padding: 6px; }
+.orders-panel-body .filter-actions { margin-top: 12px; display: flex; gap: 8px; align-items: center; }
+.orders-panel-body .btn-filter-orders, .orders-panel-body .btn-reset-orders { padding: 8px 16px; font-size: 13px; }
+.orders-panel-body .btn-reset-orders { color: #666; }
+
+/* Chart panel */
+.chart-panel { padding: 20px 24px; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+.chart-panel canvas { max-width: 100%; height: auto; }
+
+/* Table panel */
+.orders-table-wrapper { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); padding: 20px 24px; }
+.orders-table-wrapper table { width: 100%; border-collapse: collapse; }
+.orders-table-wrapper th, .orders-table-wrapper td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+.orders-table-wrapper th { font-size: 12px; color: #666; font-weight: 600; text-transform: uppercase; }
+.orders-table-wrapper td { font-size: 14px; }
+.orders-table-wrapper .order-total { color: #d9232e; font-weight: 700; }
+
+/* Empty state */
+.empty { color: #666; font-style: italic; padding: 20px; text-align: center; }

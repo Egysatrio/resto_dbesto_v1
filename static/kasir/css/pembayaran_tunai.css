@@ -1,179 +1,151 @@
-/* ==========================================
-   PEMBAYARAN TUNAI - RESTO D'BESTO
-========================================== */
+/* ==========================================================================
+   PEMBAYARAN TUNAI KASIR - D'BESTO POS (VERSI RINGKAS)
+   Berkas: static/kasir/css/pembayaran_tunai.css
+   Tema: Latar Hitam Charcoal (#181a1f) + Kartu Merah D'Besto + Aksen Emas (#f7b801)
+   ========================================================================== */
 
 :root {
-  --pt-red: var(--primary, var(--kasir-red, #d62828));
-  --pt-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
-  --pt-gold: var(--secondary, var(--kasir-gold, #f7b801));
-  --pt-amber: #854d0e;
-  --pt-green: #15803d;
+  --tn-red: var(--primary, var(--kasir-red, #d62828));
+  --tn-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
+  --tn-gold: var(--secondary, var(--kasir-gold, #f7b801));
+  --tn-gold-bright: #ffca28;
 
-  --pt-surface: #ffffff;
-  --pt-surface-soft: #fafbfc;
-  --pt-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
-  --pt-hero-grad: linear-gradient(
+  --tn-icon-surface: #fffdf9;
+  --tn-dark-card: #1d2027;
+  --tn-dark-elevated: #252932;
+  --tn-text-light: #ffffff;
+  --tn-text-soft: rgba(255, 255, 255, 0.78);
+  --tn-text-dark: #181a1f;
+
+  --tn-grad-red: linear-gradient(
     160deg,
-    var(--pt-red) 0%,
-    var(--pt-red-dark) 100%
+    var(--tn-red) 0%,
+    var(--tn-red-dark) 100%
   );
-  --pt-btn-grad: linear-gradient(
-    135deg,
-    var(--pt-red) 0%,
-    var(--pt-red-dark) 100%
-  );
-  --pt-cream: #fffdf7;
 
-  --pt-text: #181a1f;
-  --pt-text-body: #374151;
-  --pt-text-secondary: #4b5563;
-  --pt-text-muted: #6b7280;
+  --tn-radius-card: 14px;
+  --tn-radius-box: 10px;
+  --tn-radius-control: 9px;
 
-  --pt-border: rgba(24, 26, 31, 0.1);
-  --pt-border-strong: rgba(24, 26, 31, 0.16);
-  --pt-border-pop: rgba(255, 255, 255, 0.98);
+  --tn-shadow-card:
+    0 8px 20px rgba(0, 0, 0, 0.38), 0 2px 8px rgba(214, 40, 40, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 
-  --pt-radius-card: 18px;
-  --pt-radius-icon: 12px;
-  --pt-radius-control: 11px;
-
-  --pt-shadow-card:
-    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  --pt-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
-  --pt-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
-  --pt-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
-
-  --pt-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --pt-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
-  --pt-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --tn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes ptCardEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.988);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.pembayaran-tunai-page .tabular-num {
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes ptSheen {
-  0% {
-    transform: translateX(-135%) skewX(-18deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.28;
-  }
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-    opacity: 0;
-  }
+/* --------------------------------------------------------------------------
+   1. HEADER & TOMBOL KEMBALI
+   -------------------------------------------------------------------------- */
+.pembayaran-tunai-page .tunai-header h2 {
+  font-size: 20px;
+  color: var(--tn-text-light);
+  letter-spacing: -0.2px;
 }
 
-.pembayaran-tunai-page {
-  padding-bottom: 30px;
-  color: var(--pt-text);
-  font-family: "Poppins", inherit, sans-serif;
+.pembayaran-tunai-page .tunai-header p {
+  color: var(--tn-text-soft);
+  font-size: 12.5px;
 }
 
-.pembayaran-tunai-page * {
-  box-sizing: border-box;
-}
-
-.pembayaran-tunai-page .page-header {
-  display: flex;
-  justify-content: space-between;
+.pembayaran-tunai-page .btn-kembali-tunai {
+  display: inline-flex;
   align-items: center;
-  gap: 15px;
-}
-
-.pembayaran-tunai-page .page-header h2 {
-  font-size: 26px;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--tn-radius-control);
+  border: 1.5px solid var(--tn-gold);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.18);
+  font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: -0.35px;
-  color: var(--pt-text);
-}
-
-/* CARD */
-
-.pembayaran-tunai-page .payment-card {
-  position: relative;
-  background: var(--pt-surface-pop) !important;
-  border: 1px solid var(--pt-border) !important;
-  border-top: 5px solid var(--pt-red) !important;
-  border-radius: var(--pt-radius-card) !important;
-  outline: 1.5px solid var(--pt-border-pop);
-  outline-offset: -1.5px;
-  box-shadow: var(--pt-shadow-card) !important;
-  overflow: hidden;
-  height: 100%;
-  animation: ptCardEnter 0.48s var(--pt-ease-out) both;
+  color: var(--tn-red-dark);
+  background-color: var(--tn-icon-surface);
+  text-decoration: none;
   transition:
-    transform 0.3s var(--pt-ease-out),
-    border-color 0.26s var(--pt-ease-out),
-    box-shadow 0.3s var(--pt-ease-out);
+    transform 0.2s var(--tn-ease-out),
+    background-color 0.2s;
 }
 
-.pembayaran-tunai-page .payment-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.24) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  opacity: 0;
+.pembayaran-tunai-page .btn-kembali-tunai:hover {
+  transform: translateY(-1.5px);
+  background-color: #ffffff;
+  color: var(--tn-text-dark);
 }
 
-.pembayaran-tunai-page .payment-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(247, 184, 1, 0.75) !important;
-  box-shadow: var(--pt-shadow-hover) !important;
+.pembayaran-tunai-page .btn-icon-img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
 }
 
-.pembayaran-tunai-page .payment-card:hover::after {
-  animation: ptSheen 0.75s var(--pt-ease-out) forwards;
+/* --------------------------------------------------------------------------
+   2. KARTU UTAMA & INFORMASI PESANAN
+   -------------------------------------------------------------------------- */
+.pembayaran-tunai-page .payment-card {
+  overflow: hidden;
+  border-radius: var(--tn-radius-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.36);
+  background-color: var(--tn-dark-card);
+  box-shadow: var(--tn-shadow-card);
+  color: var(--tn-text-light);
 }
 
-.pembayaran-tunai-page .card-header {
-  background: var(--pt-surface) !important;
-  padding: 20px;
-  border-bottom: 1px solid var(--pt-border) !important;
+.pembayaran-tunai-page .payment-card .card-body {
+  padding: 16px;
 }
 
-.pembayaran-tunai-page .card-body {
-  padding: 22px;
+.pembayaran-tunai-page .payment-card-header {
+  padding: 12px 16px;
+  background: var(--tn-grad-red);
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.5);
 }
 
-/* INFORMASI PESANAN */
+.pembayaran-tunai-page .payment-card-header h5 {
+  font-size: 15px;
+  color: var(--tn-text-light);
+}
+
+.pembayaran-tunai-page .header-icon-img {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 7px;
+  object-fit: contain;
+  background-color: var(--tn-icon-surface);
+  border: 1.5px solid var(--tn-gold);
+}
+
+.pembayaran-tunai-page .badge-kode-pesanan {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--tn-text-dark);
+  background-color: var(--tn-gold);
+}
+
+.pembayaran-tunai-page .order-info {
+  padding: 10px 14px;
+  border-radius: var(--tn-radius-box);
+  background-color: var(--tn-dark-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--tn-gold);
+}
 
 .pembayaran-tunai-page .info-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  padding: 11px 8px;
-  border-radius: 8px;
-  border-bottom: 1px solid rgba(24, 26, 31, 0.06);
-  font-size: 13px;
-  transition:
-    background-color 0.18s var(--pt-ease-out),
-    transform 0.18s var(--pt-ease-out);
-}
-
-.pembayaran-tunai-page .info-item:hover {
-  background-color: rgba(247, 184, 1, 0.1);
-  transform: translateX(2px);
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .pembayaran-tunai-page .info-item:last-child {
@@ -181,381 +153,289 @@
 }
 
 .pembayaran-tunai-page .info-item span {
-  color: var(--pt-text-secondary);
+  color: var(--tn-text-soft);
 }
 
 .pembayaran-tunai-page .info-item strong {
-  color: var(--pt-text);
+  color: var(--tn-text-light);
   font-weight: 700;
   text-align: right;
 }
 
-/* TABEL */
-
-.pembayaran-tunai-page .table {
-  font-size: 13px;
-  border-collapse: separate;
-  border-spacing: 0;
+.pembayaran-tunai-page .section-subhead {
+  font-size: 12.5px;
+  color: var(--tn-gold);
 }
 
-.pembayaran-tunai-page .table th {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  color: #ffffff;
-  background: var(--pt-hero-grad);
-  white-space: nowrap;
+.pembayaran-tunai-page .tunai-table {
+  --bs-table-bg: transparent;
+  --bs-table-color: #ffffff;
+  --bs-table-border-color: rgba(255, 255, 255, 0.08);
+  color: var(--tn-text-light);
 }
 
-.pembayaran-tunai-page .table td,
-.pembayaran-tunai-page .table th {
-  padding: 11px 12px;
+.pembayaran-tunai-page .tunai-table thead th {
+  padding: 8px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--tn-gold);
+  background-color: var(--tn-dark-elevated);
+  border-bottom: 1px solid rgba(247, 184, 1, 0.3);
 }
 
-.pembayaran-tunai-page .table tbody td {
-  color: var(--pt-text-body);
-  border-bottom: 1px solid rgba(24, 26, 31, 0.06);
-  font-variant-numeric: tabular-nums;
-  transition: background-color 0.18s var(--pt-ease-out);
+.pembayaran-tunai-page .tunai-table tbody td {
+  padding: 8px 10px;
+  font-size: 12.5px;
 }
 
-.pembayaran-tunai-page .table tbody tr:hover td {
-  background-color: rgba(247, 184, 1, 0.1);
+.pembayaran-tunai-page .empty-row-text {
+  color: var(--tn-text-soft);
+  font-size: 12.5px;
 }
-
-/* TOTAL TAGIHAN */
 
 .pembayaran-tunai-page .total-tagihan {
-  background: var(--pt-cream);
-  border: 1.5px solid rgba(247, 184, 1, 0.5);
-  border-left: 5px solid var(--pt-red);
-  border-radius: var(--pt-radius-icon);
-  padding: 18px;
-  margin-top: 18px;
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.14);
-  transition:
-    transform 0.24s var(--pt-ease-out),
-    border-color 0.24s var(--pt-ease-out),
-    box-shadow 0.24s var(--pt-ease-out);
-}
-
-.pembayaran-tunai-page .total-tagihan:hover {
-  transform: translateY(-2px);
-  border-color: var(--pt-gold);
-  box-shadow: 0 10px 22px rgba(247, 184, 1, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--tn-radius-box);
+  background: var(--tn-grad-red);
+  border: 1.5px solid var(--tn-gold);
 }
 
 .pembayaran-tunai-page .total-tagihan span {
-  color: var(--pt-text-secondary);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 800;
+  color: var(--tn-text-light);
 }
 
 .pembayaran-tunai-page .total-tagihan h3 {
-  color: var(--pt-red-dark);
-  font-size: 25px;
+  font-size: 17px;
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  margin: 8px 0 0;
+  color: var(--tn-gold);
 }
 
-/* NOMINAL */
+/* --------------------------------------------------------------------------
+   3. FORM PEMBAYARAN TUNAI
+   -------------------------------------------------------------------------- */
+.pembayaran-tunai-page .form-label {
+  font-size: 12.5px;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.pembayaran-tunai-page .mb-4 {
+  margin-bottom: 1rem !important;
+}
 
 .pembayaran-tunai-page .nominal-tagihan {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--pt-cream);
-  border: 1.5px solid rgba(247, 184, 1, 0.52);
-  border-radius: var(--pt-radius-icon);
-  padding: 17px;
-  color: var(--pt-red-dark);
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.14);
-  transition:
-    transform 0.24s var(--pt-ease-out),
-    border-color 0.24s var(--pt-ease-out),
-    box-shadow 0.24s var(--pt-ease-out);
-}
-
-.pembayaran-tunai-page .nominal-tagihan:hover {
-  transform: translateY(-2px);
-  border-color: var(--pt-gold);
-  box-shadow: 0 10px 22px rgba(247, 184, 1, 0.22);
+  align-items: baseline;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--tn-radius-box);
+  background: var(--tn-grad-red);
+  border: 1.5px solid var(--tn-gold);
 }
 
 .pembayaran-tunai-page .nominal-tagihan span {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .pembayaran-tunai-page .nominal-tagihan strong {
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  color: var(--tn-gold);
 }
 
-/* FORM */
+.pembayaran-tunai-page .tunai-input-group .input-group-text {
+  padding: 7px 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--tn-text-dark);
+  background-color: var(--tn-gold);
+  border: 1.5px solid var(--tn-gold);
+}
 
-.pembayaran-tunai-page .form-label {
-  color: var(--pt-text-body);
+.pembayaran-tunai-page .tunai-input-group .form-control {
+  padding: 7px 12px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--tn-text-light);
+  background-color: var(--tn-dark-elevated);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+}
+
+.pembayaran-tunai-page .tunai-input-group .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.45);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
 }
 
-.pembayaran-tunai-page .form-control {
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-  color: var(--pt-text);
-  background: var(--pt-surface);
-  border: 1.5px solid var(--pt-border-strong);
-  border-radius: var(--pt-radius-control);
-  transition:
-    border-color 0.22s var(--pt-ease-out),
-    box-shadow 0.22s var(--pt-ease-out),
-    background-color 0.22s var(--pt-ease-out);
+.pembayaran-tunai-page .tunai-input-group .form-control:focus {
+  border-color: var(--tn-gold);
+  box-shadow: 0 0 0 2.5px rgba(247, 184, 1, 0.22);
 }
 
-.pembayaran-tunai-page .form-control:hover {
-  border-color: rgba(214, 40, 40, 0.45);
-  background-color: #fffdf9;
+.pembayaran-tunai-page .input-hint {
+  font-size: 11.5px;
+  color: var(--tn-text-soft);
 }
 
-.pembayaran-tunai-page .form-control:focus {
-  border-color: var(--pt-red);
-  background-color: var(--pt-surface);
-  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
-}
-
-/* NOMINAL CEPAT */
-
+/* Nominal Cepat */
 .pembayaran-tunai-page .quick-amounts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
 
 .pembayaran-tunai-page .quick-btn {
-  border-radius: var(--pt-radius-control);
-  border: 1.5px solid rgba(214, 40, 40, 0.28);
-  background: var(--pt-surface-pop);
-  color: var(--pt-text);
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--tn-radius-control);
+  border: 1.5px solid rgba(247, 184, 1, 0.45);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--tn-gold);
+  background-color: var(--tn-dark-elevated);
   transition:
-    transform 0.2s var(--pt-ease-spring),
-    background 0.2s var(--pt-ease-out),
-    border-color 0.2s var(--pt-ease-out),
-    color 0.2s var(--pt-ease-out),
-    box-shadow 0.2s var(--pt-ease-out);
+    transform 0.2s var(--tn-ease-out),
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .pembayaran-tunai-page .quick-btn:hover {
-  transform: translateY(-2px);
-  background: var(--pt-gold);
-  border-color: var(--pt-gold);
-  color: var(--pt-text);
-  box-shadow: 0 6px 14px rgba(247, 184, 1, 0.24);
+  transform: translateY(-1.5px);
+  color: var(--tn-text-dark);
+  background-color: var(--tn-gold);
+  border-color: var(--tn-gold-bright);
 }
 
-.pembayaran-tunai-page .quick-btn:active {
-  transform: translateY(0) scale(0.97);
-  transition: transform 0.1s var(--pt-ease-in);
-}
-
-/* KEMBALIAN */
-
+/* Kartu Kembalian */
 .pembayaran-tunai-page .kembalian-card {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  background: rgba(21, 128, 61, 0.08);
-  border: 1.5px solid rgba(21, 128, 61, 0.28);
-  border-radius: var(--pt-radius-icon);
-  padding: 20px;
-  margin-bottom: 18px;
-  transition:
-    transform 0.24s var(--pt-ease-out),
-    border-color 0.24s var(--pt-ease-out),
-    box-shadow 0.24s var(--pt-ease-out);
-}
-
-.pembayaran-tunai-page .kembalian-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(21, 128, 61, 0.5);
-  box-shadow: 0 8px 20px rgba(21, 128, 61, 0.14);
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--tn-radius-box);
+  background-color: var(--tn-dark-elevated);
+  border: 1.5px solid rgba(247, 184, 1, 0.4);
+  border-left: 4px solid var(--tn-gold);
 }
 
 .pembayaran-tunai-page .kembalian-card span {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--pt-text-secondary);
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tn-text-soft);
+  margin-bottom: 1px;
 }
 
 .pembayaran-tunai-page .kembalian-card h3 {
-  font-size: 25px;
+  font-size: 18px;
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--pt-green);
-  margin: 8px 0 0;
+  color: var(--tn-gold);
 }
 
 .pembayaran-tunai-page .kembalian-icon {
-  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 10px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--pt-radius-icon);
-  background: rgba(21, 128, 61, 0.14);
-  font-size: 26px;
-  color: var(--pt-green);
-  transition: transform 0.3s var(--pt-ease-spring);
+  flex-shrink: 0;
+  background-color: var(--tn-icon-surface);
+  border: 1.5px solid var(--tn-gold);
 }
 
-.pembayaran-tunai-page .kembalian-card:hover .kembalian-icon {
-  transform: scale(1.06) rotate(-2deg);
+.pembayaran-tunai-page .kembalian-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-
-/* VALIDASI */
 
 .pembayaran-tunai-page .validation-message {
-  min-height: 22px;
+  margin-top: 8px;
   font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-weight: 700;
+  color: #fca5a5;
 }
 
-.pembayaran-tunai-page .validation-message.error {
-  color: var(--pt-red-dark);
+.pembayaran-tunai-page .tunai-divider {
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
-.pembayaran-tunai-page .validation-message.success {
-  color: var(--pt-green);
-}
-
-/* TOMBOL */
-
+/* --------------------------------------------------------------------------
+   4. TOMBOL AKSI
+   -------------------------------------------------------------------------- */
 .pembayaran-tunai-page .payment-actions {
-  display: flex;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
   gap: 10px;
 }
 
-.pembayaran-tunai-page .payment-actions .btn {
-  padding: 10px 16px;
-  border-radius: var(--pt-radius-control);
+.pembayaran-tunai-page .btn-batal-tunai,
+.pembayaran-tunai-page .btn-konfirmasi-tunai {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--tn-radius-control);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  text-decoration: none;
   transition:
-    transform 0.22s var(--pt-ease-out),
-    background 0.22s var(--pt-ease-out),
-    border-color 0.22s var(--pt-ease-out),
-    color 0.22s var(--pt-ease-out),
-    box-shadow 0.22s var(--pt-ease-out);
+    transform 0.2s var(--tn-ease-out),
+    background-color 0.2s,
+    opacity 0.2s;
 }
 
-.pembayaran-tunai-page .payment-actions .btn-primary,
-.pembayaran-tunai-page .payment-actions .btn-success,
-.pembayaran-tunai-page .payment-actions .btn-danger {
-  color: #ffffff;
+.pembayaran-tunai-page .btn-batal-tunai {
+  border: 1.5px solid var(--tn-gold);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.18);
+  color: var(--tn-red-dark);
+  background-color: var(--tn-icon-surface);
+}
+
+.pembayaran-tunai-page .btn-batal-tunai:hover {
+  transform: translateY(-1.5px);
+  background-color: #ffffff;
+  color: var(--tn-text-dark);
+}
+
+.pembayaran-tunai-page .btn-konfirmasi-tunai {
   border: none;
-  border-bottom: 3px solid var(--pt-gold);
-  background: var(--pt-btn-grad);
-  box-shadow: var(--pt-shadow-btn);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.24);
+  color: var(--tn-text-dark);
+  background-color: var(--tn-gold);
 }
 
-.pembayaran-tunai-page .payment-actions .btn-primary:hover,
-.pembayaran-tunai-page .payment-actions .btn-success:hover,
-.pembayaran-tunai-page .payment-actions .btn-danger:hover {
-  transform: translateY(-2px);
-  color: var(--pt-text);
-  background: var(--pt-gold);
-  border-bottom-color: rgba(24, 26, 31, 0.25);
-  box-shadow: var(--pt-shadow-btn-hover);
+.pembayaran-tunai-page .btn-konfirmasi-tunai:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  background-color: var(--tn-gold-bright);
+  color: var(--tn-text-dark);
 }
 
-.pembayaran-tunai-page .payment-actions .btn-outline-secondary,
-.pembayaran-tunai-page .payment-actions .btn-secondary {
-  color: var(--pt-red-dark);
-  background: rgba(214, 40, 40, 0.05);
-  border: 1.5px solid rgba(214, 40, 40, 0.32);
-}
-
-.pembayaran-tunai-page .payment-actions .btn-outline-secondary:hover,
-.pembayaran-tunai-page .payment-actions .btn-secondary:hover {
-  transform: translateY(-2px);
-  color: #ffffff;
-  background: var(--pt-hero-grad);
-  border-color: var(--pt-red-dark);
-  box-shadow: var(--pt-shadow-btn);
-}
-
-.pembayaran-tunai-page .payment-actions .btn:active {
-  transform: translateY(0) scale(0.98);
-  transition: transform 0.1s var(--pt-ease-in);
-}
-
-.pembayaran-tunai-page .payment-actions button:disabled {
+.pembayaran-tunai-page .btn-konfirmasi-tunai:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
 }
 
-/* RESPONSIVE & PREFERENSI GERAK */
-
-@media (max-width: 768px) {
-  .pembayaran-tunai-page .page-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .pembayaran-tunai-page .page-header h2 {
-    font-size: 22px;
-  }
-
-  .pembayaran-tunai-page .card-body {
-    padding: 16px;
-  }
-
-  .pembayaran-tunai-page .nominal-tagihan strong {
-    font-size: 23px;
-  }
-
+@media (max-width: 575.98px) {
+  .pembayaran-tunai-page .quick-amounts,
   .pembayaran-tunai-page .payment-actions {
-    flex-direction: column-reverse;
-  }
-
-  .pembayaran-tunai-page .payment-actions .btn {
-    width: 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pembayaran-tunai-page .payment-card,
-  .pembayaran-tunai-page .payment-card::after,
-  .pembayaran-tunai-page .info-item,
-  .pembayaran-tunai-page .table tbody td,
-  .pembayaran-tunai-page .total-tagihan,
-  .pembayaran-tunai-page .nominal-tagihan,
-  .pembayaran-tunai-page .form-control,
-  .pembayaran-tunai-page .quick-btn,
-  .pembayaran-tunai-page .kembalian-card,
-  .pembayaran-tunai-page .kembalian-icon,
-  .pembayaran-tunai-page .payment-actions .btn {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .pembayaran-tunai-page .payment-card:hover,
-  .pembayaran-tunai-page .info-item:hover,
-  .pembayaran-tunai-page .total-tagihan:hover,
-  .pembayaran-tunai-page .nominal-tagihan:hover,
-  .pembayaran-tunai-page .quick-btn:hover,
-  .pembayaran-tunai-page .kembalian-card:hover,
-  .pembayaran-tunai-page .kembalian-card:hover .kembalian-icon,
-  .pembayaran-tunai-page .payment-actions .btn:hover {
-    transform: none;
+    grid-template-columns: 1fr;
   }
 }

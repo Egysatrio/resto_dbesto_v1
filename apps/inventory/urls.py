@@ -9,6 +9,9 @@ from .views import (
     tambah_barang_masuk,
     daftar_barang_keluar,
     tambah_barang_keluar,
+    data_barang_admin,
+    data_barang_masuk_admin,
+    data_barang_keluar_admin,
 )
 
 urlpatterns = [
@@ -51,5 +54,20 @@ urlpatterns = [
         "barang-keluar/tambah/",
         tambah_barang_keluar,
         name="tambah_barang_keluar",
+    ),
+    path(
+        "admin/data-barang/",
+        data_barang_admin,
+        name="data_barang_admin",
+    ),
+    path(
+        "admin/data-barang-masuk/",
+        data_barang_masuk_admin,
+        name="data_barang_masuk_admin",
+    ),
+    path(
+        "admin/data-barang-keluar/",
+        data_barang_keluar_admin,
+        name="data_barang_keluar_admin",
     ),
 ]

@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views import (
+    laporan_kasir,
     laporan_pesanan,
     laporan_pembayaran,
     laporan_penjualan,
@@ -12,6 +13,7 @@ from .views import (
 )
 
 urlpatterns = [
+    path("kasir/", laporan_kasir, name="laporan_kasir"),
     path("pesanan/", laporan_pesanan, name="laporan_pesanan"),
     path("pembayaran/", laporan_pembayaran, name="laporan_pembayaran"),
     path("penjualan/", laporan_penjualan, name="laporan_penjualan"),

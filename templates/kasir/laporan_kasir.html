@@ -11,104 +11,110 @@
 {% block extra_css %}{% endblock %}
 
 {% block content %}
-     <div class="container-fluid mt-4">
+    <div class="container-fluid laporan-kasir-page">
         <!-- HEADER LAPORAN -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="d-flex justify-content-between align-items-center card-dbesto p-4">
-                    <div>
-                        <h1 class="h4 mb-1 text-dbesto-main">Laporan Kasir</h1>
-                        <p class="text-muted small mb-0">Ringkasan transaksi dan pendapatan shift Anda</p>
-                    </div>
-                    <div class="text-end">
-                        <span class="badge badge-dbesto-aktif py-2 px-3">
-                            {% if shift_aktif %}
-                                {{ shift_aktif.get_shift_display }}
-                            {% else %}
-                                Tidak Aktif
-                            {% endif %}
-                        </span>
-                    </div>
-                </div>
+        <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Laporan Kasir</h2>
+                <p class="text-muted mb-0">Ringkasan transaksi dan pendapatan pada shift yang sedang aktif.</p>
+            </div>
+            <div>
+                <span class="badge badge-shift-header py-2 px-3">
+                    <img src="{% static 'icon/shift.png' %}" alt="" class="badge-icon-img">
+                    <span>
+                        {% if shift_aktif %}
+                            {{ shift_aktif.get_shift_display }}
+                        {% else %}
+                            Shift Tidak Aktif
+                        {% endif %}
+                    </span>
+                </span>
             </div>
         </div>
-        <!-- STATUS SHIFT -->
-        <div class="row mb-4">
-            <div class="col-md-4">
-                <div class="card-dbesto p-3 h-100">
-                    <div class="d-flex align-items-center">
-                        <div class="bg-dbesto-canvas p-2 rounded-circle me-3 border border-dbesto-subtle">
-                            <i class="bi bi-clock history text-dbesto-main"></i>
-                        </div>
+
+        <!-- RINGKASAN SHIFT & TRANSAKSI (4 KARTU SEJAJAR) -->
+        <div class="row g-3 mb-4">
+            <!-- STATUS SHIFT -->
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card-dbesto laporan-stat-card p-3 h-100">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
                         <div>
-                            <p class="text-muted small mb-0">Status Shift</p>
+                            <p class="stat-label mb-1">Status Shift</p>
                             {% if shift_aktif %}
-                                <strong class="text-success">Aktif</strong>
-                                <p class="small text-muted mb-0">Mulai: {{ shift_aktif.waktu_mulai|date:"H:i" }}</p>
+                                <strong class="stat-status-aktif fs-5 d-block">Aktif</strong>
+                                <p class="stat-subtext small mb-0">Mulai: {{ shift_aktif.waktu_mulai|date:"H:i" }}</p>
                             {% else %}
-                                <strong class="text-danger">Tidak Aktif</strong>
-                                <p class="small text-muted mb-0">Belum ada shift yang berjalan</p>
+                                <strong class="stat-status-nonaktif fs-5 d-block">Tidak Aktif</strong>
+                                <p class="stat-subtext small mb-0">Belum ada shift berjalan</p>
                             {% endif %}
                         </div>
+                        <div class="laporan-icon-box">
+                            <img src="{% static 'icon/clock.png' %}" alt="Status Shift" class="laporan-icon-img">
+                        </div>
                     </div>
                 </div>
             </div>
+
             <!-- TOTAL PESANAN -->
-            <div class="col-md-4">
-                <div class="card-dbesto p-3 h-100">
-                    <div class="d-flex align-items-center">
-                        <div class="bg-dbesto-yellow-soft p-2 rounded-circle me-3 border border-dbesto-yellow">
-                            <i class="bi bi-receipt text-dbesto-yellow-text-soft"></i>
-                        </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card-dbesto laporan-stat-card p-3 h-100">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
                         <div>
-                            <p class="text-muted small mb-0">Total Pesanan</p>
-                            <strong class="text-dbesto-main fs-4">{{ total_pesanan }}</strong>
+                            <p class="stat-label mb-1">Total Pesanan</p>
+                            <strong class="text-dbesto-main fs-4 text-dbesto-numeric">{{ total_pesanan }}</strong>
+                        </div>
+                        <div class="laporan-icon-box">
+                            <img src="{% static 'icon/data_order.png' %}" alt="Total Pesanan" class="laporan-icon-img">
                         </div>
                     </div>
                 </div>
             </div>
+
             <!-- TOTAL PEMBAYARAN BERHASIL -->
-            <div class="col-md-4">
-                <div class="card-dbesto p-3 h-100">
-                    <div class="d-flex align-items-center">
-                        <div class="bg-dbesto-red-soft p-2 rounded-circle me-3 border border-dbesto-red">
-                            <i class="bi bi-credit-card text-dbesto-red-text-soft"></i>
-                        </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card-dbesto laporan-stat-card p-3 h-100">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
                         <div>
-                            <p class="text-muted small mb-0">Pembayaran Berhasil</p>
-                            <strong class="text-dbesto-main fs-4">{{ total_pembayaran }}</strong>
+                            <p class="stat-label mb-1">Pembayaran Berhasil</p>
+                            <strong class="text-dbesto-main fs-4 text-dbesto-numeric">{{ total_pembayaran }}</strong>
+                        </div>
+                        <div class="laporan-icon-box">
+                            <img src="{% static 'icon/pembayaran.png' %}" alt="Pembayaran Berhasil" class="laporan-icon-img">
                         </div>
                     </div>
                 </div>
             </div>
+
             <!-- TOTAL PENDAPATAN -->
-            <div class="col-md-4">
-                <div class="card-dbesto p-3 h-100">
-                    <div class="d-flex align-items-center">
-                        <div class="bg-dbesto-orange-soft p-2 rounded-circle me-3 border border-dbesto-orange">
-                            <i class="bi bi-currency-rupiah text-dbesto-orange-text-soft"></i>
-                        </div>
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card-dbesto laporan-stat-card p-3 h-100">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
                         <div>
-                            <p class="text-muted small mb-0">Total Pendapatan</p>
+                            <p class="stat-label mb-1">Total Pendapatan</p>
                             <strong class="text-dbesto-main fs-4 text-dbesto-numeric">Rp {{ total_pendapatan|floatformat:0 }}</strong>
                         </div>
+                        <div class="laporan-icon-box">
+                            <img src="{% static 'icon/tunai.png' %}" alt="Total Pendapatan" class="laporan-icon-img">
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
         <!-- DAFTAR PEMBAYARAN BERHASIL -->
         <div class="row">
             <div class="col-12">
-                <div class="card-dbesto">
-                    <div class="card-header bg-transparent border-bottom border-dbesto-subtle p-3">
-                        <div class="d-flex justify-content-between align-items-center">
+                <div class="card-dbesto laporan-table-card">
+                    <div class="card-header border-bottom border-dbesto-subtle p-3">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <div>
                                 <h5 class="mb-0 text-dbesto-main">Detail Pembayaran Berhasil</h5>
                             </div>
                             <div>
                                 {% if pembayaran_berhasil %}
-                                    <a href="#" class="btn btn-sm btn-outline-secondary">
-                                        <i class="bi bi-printer me-1"></i> Cetak Laporan
+                                    <a href="#" class="btn btn-sm btn-cetak-laporan">
+                                        <img src="{% static 'icon/print.png' %}" alt="" class="btn-icon-sm">
+                                        <span>Cetak Laporan</span>
                                     </a>
                                 {% endif %}
                             </div>
@@ -116,7 +122,7 @@
                     </div>
                     {% if pembayaran_berhasil %}
                         <div class="table-responsive">
-                            <table class="table table-hover mb-0">
+                            <table class="table table-hover align-middle mb-0">
                                 <thead class="bg-dbesto-canvas">
                                     <tr>
                                         <th scope="col">Waktu</th>
@@ -130,10 +136,10 @@
                                     {% for pembayaran in pembayaran_berhasil %}
                                         <tr>
                                             <td>
-                                                <span class="text-muted small">{{ pembayaran.waktu_pembayaran|date:"d M Y H:i" }}</span>
+                                                <span class="waktu-text small">{{ pembayaran.waktu_pembayaran|date:"d M Y H:i" }}</span>
                                             </td>
                                             <td>
-                                                <strong class="text-dbesto-main">{{ pembayaran.pesanan.kode_pesanan }}</strong>
+                                                <strong class="kode-pesanan">{{ pembayaran.pesanan.kode_pesanan }}</strong>
                                             </td>
                                             <td>
                                                 <span class="badge badge-dbesto-aktif">{{ pembayaran.metode_pembayaran }}</span>
@@ -142,13 +148,15 @@
                                                 <strong>Rp {{ pembayaran.jumlah_bayar|floatformat:0 }}</strong>
                                             </td>
                                             <td>
-                                                <span class="badge badge-dbesto-lunas">Lunas</span>
+                                                <span class="badge badge-dbesto-lunas">
+                                                    <img src="{% static 'icon/check.png' %}" alt="" class="badge-icon-img">
+                                                    <span>Lunas</span>
+                                                </span>
                                             </td>
                                         </tr>
                                     {% empty %}
                                         <tr>
-                                            <td colspan="5"
-                                                class="text-center text-muted py-4">Belum ada pembayaran berhasil.</td>
+                                            <td colspan="5" class="text-center empty-row-text py-4">Belum ada pembayaran berhasil.</td>
                                         </tr>
                                     {% endfor %}
                                 </tbody>
@@ -156,24 +164,27 @@
                         </div>
                     {% else %}
                         <div class="card-body text-center py-5">
-                            <div class="bg-dbesto-canvas p-4 rounded-3 border border-dbesto-subtle inline-block">
-                                <i class="bi bi-calendar-x fs-1 text-muted mb-3"></i>
-                                <p class="mb-0 text-muted">Belum ada pembayaran berhasil pada shift ini.</p>
+                            <div class="empty-state-box p-4 rounded-3">
+                                <div class="empty-icon-wrap mb-3">
+                                    <img src="{% static 'icon/pembayaran.png' %}" alt="" class="empty-icon-img">
+                                </div>
+                                <p class="mb-0 empty-row-text">Belum ada pembayaran berhasil pada shift ini.</p>
                             </div>
                         </div>
                     {% endif %}
                 </div>
             </div>
         </div>
+
         <!-- DAFTAR PESANAN -->
         <div class="row mt-4">
             <div class="col-12">
-                <div class="card-dbesto">
-                    <div class="card-header bg-transparent border-bottom border-dbesto-subtle p-3">
+                <div class="card-dbesto laporan-table-card">
+                    <div class="card-header border-bottom border-dbesto-subtle p-3">
                         <h5 class="mb-0 text-dbesto-main">Daftar Pesanan Shift</h5>
                     </div>
                     <div class="table-responsive">
-                        <table class="table table-hover mb-0">
+                        <table class="table table-hover align-middle mb-0">
                             <thead class="bg-dbesto-canvas">
                                 <tr>
                                     <th scope="col">Waktu</th>
@@ -187,10 +198,10 @@
                                 {% for pesanan in pesanan_shift %}
                                     <tr>
                                         <td>
-                                            <span class="text-muted small">{{ pesanan.waktu_pesanan|date:"d M Y H:i" }}</span>
+                                            <span class="waktu-text small">{{ pesanan.waktu_pesanan|date:"d M Y H:i" }}</span>
                                         </td>
                                         <td>
-                                            <strong class="text-dbesto-main">{{ pesanan.kode_pesanan }}</strong>
+                                            <strong class="kode-pesanan">{{ pesanan.kode_pesanan }}</strong>
                                         </td>
                                         <td>{{ pesanan.nama_pelanggan }}</td>
                                         <td class="text-end text-dbesto-numeric">
@@ -212,8 +223,7 @@
                                     </tr>
                                 {% empty %}
                                     <tr>
-                                        <td colspan="5"
-                                            class="text-center text-muted py-4">Belum ada pesanan pada shift ini.</td>
+                                        <td colspan="5" class="text-center empty-row-text py-4">Belum ada pesanan pada shift ini.</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>

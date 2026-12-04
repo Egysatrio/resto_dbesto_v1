@@ -13,14 +13,33 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_POST
 
-from apps.accounts.models import ShiftKasir
+from datetime import time, timedelta
+from apps.accounts.models import ShiftKasir, JadwalShift
 from apps.accounts.decorators import role_required
 from apps.kitchen.services import teruskan_pesanan_ke_dapur
 from apps.payments.models import Pembayaran
+from apps.payments.midtrans_service import get_midtrans_client
 from apps.menus.models import Menu
 
 from .models import Meja, Pesanan, DetailPesanan
 from .qr_utils import generate_qr_code
+
+
+def _get_jadwal_shift_aktif_now():
+    waktu_sekarang = timezone.localtime().time()
+    tanggal_hari_ini = timezone.localdate()
+    if time(0, 0) <= waktu_sekarang < time(8, 0):
+        shift_name = "SHIFT_1"
+    elif time(8, 0) <= waktu_sekarang < time(15, 0):
+        shift_name = "SHIFT_2"
+    else:
+        shift_name = "SHIFT_3"
+    
+    jadwal = JadwalShift.objects.filter(tanggal=tanggal_hari_ini, shift=shift_name, status_aktif=True).first()
+    if not jadwal:
+        jadwal = JadwalShift.objects.filter(tanggal=tanggal_hari_ini, status_aktif=True).first()
+    return jadwal
+
 
 # =========================================================
 # HELPER: MENGAMBIL SHIFT AKTIF KASIR
@@ -48,17 +67,25 @@ def dashboard_kasir(request):
 
     shift_aktif = get_shift_aktif(request)
 
+    if not shift_aktif:
+        messages.warning(request, "Silakan mulai shift terlebih dahulu.")
+        return redirect("mulai_shift")
+
     pesanan_hari_ini = 0
     pesanan_menunggu = 0
     pesanan_dikonfirmasi = 0
     total_penjualan = 0
+    shift_server_now = timezone.now()
+    shift_target_end = None
+    shift_waktu_habis = False
 
     if shift_aktif and shift_aktif.jadwal_shift:
 
         # Semua pesanan dari dua kasir dalam jadwal shift yang sama
         pesanan_shift = Pesanan.objects.filter(
-            shift_kasir__jadwal_shift=shift_aktif.jadwal_shift
-        )
+            Q(shift_kasir__jadwal_shift=shift_aktif.jadwal_shift)
+            | Q(jadwal_shift=shift_aktif.jadwal_shift)
+        ).distinct()
 
         pesanan_hari_ini = pesanan_shift.count()
 
@@ -79,14 +106,45 @@ def dashboard_kasir(request):
         # Total penjualan berdasarkan pembayaran berhasil
         total_penjualan = (
             Pembayaran.objects.filter(
-                pesanan__shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
+                Q(pesanan__shift_kasir__jadwal_shift=shift_aktif.jadwal_shift)
+                | Q(pesanan__jadwal_shift=shift_aktif.jadwal_shift),
                 status_pembayaran="BERHASIL",
-            ).aggregate(total=Sum("jumlah_bayar"))["total"]
+            ).distinct().aggregate(total=Sum("jumlah_bayar"))["total"]
             or 0
         )
 
+        # Waktu server sekarang dan target selesai shift untuk countdown timer.
+        shift_server_now = timezone.now()
+        shift_target_end = None
+        shift_waktu_habis = False
+
+        if shift_aktif.jadwal_shift:
+
+            # Target selesai = jam_selesai JadwalShift hari ini.
+            # Shift 3 (15:00–00:00) melewati tengah malam → target jatuh ke hari berikutnya.
+            jadwal = shift_aktif.jadwal_shift
+            target_date = jadwal.tanggal
+            import datetime as _datetime
+
+            if jadwal.jam_selesai <= jadwal.jam_mulai:
+
+                target_date = jadwal.tanggal + timedelta(days=1)
+
+            naive_target = _datetime.datetime.combine(
+                target_date, jadwal.jam_selesai
+            )
+            shift_target_end = timezone.make_aware(
+                naive_target, timezone.get_current_timezone()
+            )
+            shift_waktu_habis = (
+                shift_target_end is not None and timezone.now() >= shift_target_end
+            )
+
     context = {
         "shift_aktif": shift_aktif,
+        "shift_server_now": shift_server_now,
+        "shift_target_end": shift_target_end,
+        "shift_waktu_habis": shift_waktu_habis,
         "pesanan_hari_ini": pesanan_hari_ini,
         "pesanan_menunggu": pesanan_menunggu,
         "pesanan_dikonfirmasi": pesanan_dikonfirmasi,
@@ -363,10 +421,9 @@ def daftar_pesanan(request):
             Q(shift_kasir__jadwal_shift=shift_aktif.jadwal_shift)
             | Q(
                 sumber_pesanan="PELANGGAN",
-                shift_kasir__isnull=True,
-                status_pesanan="MENUNGGU_KONFIRMASI",
+                jadwal_shift=shift_aktif.jadwal_shift,
             )
-        )
+        ).distinct()
 
     else:
 
@@ -639,6 +696,7 @@ def dinein(request):
                 jenis_layanan="DINE_IN",
                 meja=meja_pesanan,
                 shift_kasir=shift_aktif,
+                jadwal_shift=shift_aktif.jadwal_shift,
                 status_pesanan="MENUNGGU_KONFIRMASI",
             )
 
@@ -790,6 +848,7 @@ def takeaway(request):
                 jenis_layanan="TAKE_AWAY",
                 meja=None,
                 shift_kasir=shift_aktif,
+                jadwal_shift=shift_aktif.jadwal_shift,
                 status_pesanan="MENUNGGU_KONFIRMASI",
             )
 
@@ -973,6 +1032,7 @@ def konfirmasi_pesanan(request, id):
 
                 # Masukkan pesanan ke shift kasir yang mengonfirmasi
                 pesanan.shift_kasir = shift_aktif
+                pesanan.jadwal_shift = shift_aktif.jadwal_shift
 
             else:
 
@@ -1000,6 +1060,7 @@ def konfirmasi_pesanan(request, id):
             pesanan.save(
                 update_fields=[
                     "shift_kasir",
+                    "jadwal_shift",
                     "status_pesanan",
                 ]
             )
@@ -1050,9 +1111,12 @@ def batalkan_pesanan(request, id):
         with transaction.atomic():
 
             pesanan = get_object_or_404(
-                Pesanan.objects.select_for_update(),
-                id=id,
-                shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
+                Pesanan.objects.select_for_update().select_related("meja"),
+                Q(id=id)
+                & (
+                    Q(shift_kasir__jadwal_shift=shift_aktif.jadwal_shift)
+                    | Q(jadwal_shift=shift_aktif.jadwal_shift)
+                ),
             )
 
             # Hanya pesanan yang belum dikonfirmasi
@@ -1069,8 +1133,19 @@ def batalkan_pesanan(request, id):
 
             # Ubah status tanpa menghapus data pesanan
             pesanan.status_pesanan = "DIBATALKAN"
-
             pesanan.save(update_fields=["status_pesanan"])
+
+            # Bebaskan meja dine-in jika tidak ada pesanan aktif lain
+            if pesanan.meja and pesanan.jenis_layanan == "DINE_IN":
+                masih_aktif = Pesanan.objects.filter(
+                    meja=pesanan.meja,
+                    jenis_layanan="DINE_IN",
+                ).exclude(
+                    status_pesanan__in=["SELESAI", "DIBATALKAN"]
+                ).exists()
+                if not masih_aktif and pesanan.meja.status_meja == "TERISI":
+                    pesanan.meja.status_meja = "KOSONG"
+                    pesanan.meja.save(update_fields=["status_meja"])
 
         messages.success(
             request,
@@ -1642,6 +1717,7 @@ def buat_pesanan_pelanggan(request):
 
             kode_pesanan = f"DBP-{uuid.uuid4().hex[:10].upper()}"
 
+            jadwal_aktif = _get_jadwal_shift_aktif_now()
             pesanan = Pesanan.objects.create(
                 kode_pesanan=kode_pesanan,
                 nama_pelanggan=nama_pelanggan,
@@ -1649,6 +1725,7 @@ def buat_pesanan_pelanggan(request):
                 sumber_pesanan="PELANGGAN",
                 meja=meja,
                 shift_kasir=None,
+                jadwal_shift=jadwal_aktif,
                 status_pesanan="MENUNGGU_KONFIRMASI",
             )
 
@@ -1789,6 +1866,7 @@ def buat_pesanan_takeaway_pelanggan(request):
 
             kode_pesanan = f"DBP-{uuid.uuid4().hex[:10].upper()}"
 
+            jadwal_aktif = _get_jadwal_shift_aktif_now()
             pesanan = Pesanan.objects.create(
                 kode_pesanan=kode_pesanan,
                 nama_pelanggan=nama_pelanggan,
@@ -1796,6 +1874,7 @@ def buat_pesanan_takeaway_pelanggan(request):
                 sumber_pesanan="PELANGGAN",
                 meja=None,
                 shift_kasir=None,
+                jadwal_shift=jadwal_aktif,
                 status_pesanan="MENUNGGU_KONFIRMASI",
             )
 
@@ -1862,6 +1941,29 @@ def status_pesanan_pelanggan(request, token):
         token_pelanggan=token,
         sumber_pesanan="PELANGGAN",
     )
+
+    # Verifikasi status Midtrans untuk pembayaran SNAP pelanggan
+    # Jika masih menunggu, cek langsung ke Midtrans agar tidak menunggu webhook
+    pembayaran = Pembayaran.objects.filter(pesanan=pesanan).first()
+    if pembayaran and pembayaran.metode_pembayaran == "SNAP" and pembayaran.status_pembayaran == "MENUNGGU":
+        try:
+            from apps.payments.midtrans_service import get_midtrans_snap_client
+
+            status_midtrans = get_midtrans_snap_client().transactions.status(pesanan.kode_pesanan)
+            transaction_status = status_midtrans.get("transaction_status", "")
+            if transaction_status in ("settlement", "capture"):
+                Pembayaran.objects.filter(id=pembayaran.id, status_pembayaran="MENUNGGU").update(
+                    status_pembayaran="BERHASIL",
+                    waktu_pembayaran=timezone.now(),
+                    catatan="Pembayaran Midtrans berhasil diverifikasi (status pelanggan).",
+                )
+                pembayaran.refresh_from_db(fields=["status_pembayaran"])
+        except Exception:
+            # Jika Midtrans tidak dapat dihubungi, tetap kembalikan status dari DB
+            pass
+
+    # Pastikan relasi pembayaran terbaru tersedia untuk template
+    pesanan = Pesanan.objects.prefetch_related("detail_pesanan__menu").select_related("meja", "pembayaran").get(id=pesanan.id)
 
     context = {
         "pesanan": pesanan,

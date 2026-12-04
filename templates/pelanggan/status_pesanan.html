@@ -71,22 +71,26 @@
             <!-- PILIHAN PEMBAYARAN -->
             <section class="tracking-card payment-card">
                 <h3>Pembayaran Pesanan</h3>
-                {% if pesanan.status_pesanan == "DIBATALKAN" %}
+                {% if pesanan.pembayaran_id and pesanan.pembayaran.status_pembayaran == "BERHASIL" %}
+                    <div class="payment-success">
+                        <strong>Pembayaran Berhasil</strong>
+                        <p>Pembayaran Anda sudah diterima. Terima kasih!</p>
+                    </div>
+                {% elif pesanan.status_pesanan == "DIBATALKAN" %}
                     <div class="cancelled-message">Pesanan dibatalkan. Pembayaran tidak dapat dilakukan.</div>
                 {% elif pesanan.status_pesanan == "MENUNGGU_KONFIRMASI" %}
                     <p>
                         Pesanan sedang menunggu konfirmasi kasir.
                         Silakan tunggu sebelum melakukan pembayaran.
                     </p>
-                {% elif pesanan.pembayaran.status_pembayaran == "BERHASIL" %}
-                    <div class="payment-success">
-                        <strong>Pembayaran Berhasil</strong>
-                        <p>Pembayaran Anda sudah diterima. Terima kasih!</p>
-                    </div>
-                {% elif pesanan.pembayaran.status_pembayaran == "MENUNGGU" %}
+                {% elif pesanan.pembayaran_id and pesanan.pembayaran.status_pembayaran == "MENUNGGU" %}
                     <p>Pembayaran Anda masih menunggu penyelesaian.</p>
                     {% if pesanan.pembayaran.metode_pembayaran == "SNAP" %}
-                        <a href="{{ pesanan.pembayaran.url_pembayaran }}" class="payment-button">Lanjutkan Pembayaran</a>
+                        {% if pesanan.pembayaran.url_pembayaran %}
+                            <a href="{{ pesanan.pembayaran.url_pembayaran }}" class="payment-button">Lanjutkan Pembayaran</a>
+                        {% else %}
+                            <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}" class="payment-button">Lanjutkan Pembayaran</a>
+                        {% endif %}
                         <p class="payment-note">
                             Klik tombol di atas untuk melanjutkan pembayaran
                             melalui Midtrans.

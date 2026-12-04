@@ -55,6 +55,13 @@ document.addEventListener("DOMContentLoaded", function () {
         areaGagal.classList.add("d-none");
         areaBerhasil.classList.remove("d-none");
 
+        statusText.textContent = "Pembayaran Berhasil!";
+        statusKeterangan.textContent = "Pembayaran QRIS telah diverifikasi. Memuat ulang daftar pembayaran...";
+
+        setTimeout(function() {
+            window.location.href = data.redirect_url || "/pembayaran/";
+        }, 1500);
+
         console.log("Pembayaran QRIS berhasil.");
       }
 

@@ -2,6 +2,7 @@ from decimal import Decimal
 from functools import wraps
 
 from django.db import models
+from django.db.models import Sum, Q
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, render, redirect
 
@@ -263,3 +264,103 @@ def tambah_barang_keluar(request):
         "inventory/tambah_barang_keluar.html",
         context,
     )
+
+
+@inventory_access
+def data_barang_admin(request):
+    pencarian = request.GET.get("q", "").strip()
+    status_stok = request.GET.get("status_stok", "").strip()
+
+    barang_list = Barang.objects.filter(status_aktif=True).order_by("nama")
+
+    if pencarian:
+        barang_list = barang_list.filter(
+            Q(nama__icontains=pencarian) | Q(satuan__icontains=pencarian)
+        )
+
+    total_item = Barang.objects.filter(status_aktif=True).count()
+
+    barang_processed = []
+    item_menipis_habis = 0
+    for b in barang_list:
+        is_menipis = b.stok_menipis  # properti read-only dari model
+        if b.stok <= 0 or is_menipis:
+            item_menipis_habis += 1
+
+        if status_stok == "habis" and b.stok > 0:
+            continue
+        if status_stok == "menipis" and not (b.stok > 0 and is_menipis):
+            continue
+        if status_stok == "aman" and (b.stok <= 0 or is_menipis):
+            continue
+
+        barang_processed.append(b)
+
+    total_item = Barang.objects.filter(status_aktif=True).count()
+
+    context = {
+        "barang_list": barang_processed,
+        "total_item": total_item,
+        "item_menipis_habis": item_menipis_habis,
+        "pencarian": pencarian,
+        "status_stok": status_stok,
+    }
+    return render(request, "admin/data_barang_admin.html", context)
+
+
+@inventory_access
+def data_barang_masuk_admin(request):
+    tanggal = request.GET.get("tanggal", "").strip()
+    pencarian = request.GET.get("q", "").strip()
+
+    barang_masuk_list = BarangMasuk.objects.select_related("barang").order_by("-tanggal")
+
+    if tanggal:
+        barang_masuk_list = barang_masuk_list.filter(tanggal__date=tanggal)
+
+    if pencarian:
+        barang_masuk_list = barang_masuk_list.filter(
+            Q(barang__nama__icontains=pencarian)
+            | Q(keterangan__icontains=pencarian)
+        )
+
+    total_transaksi = barang_masuk_list.count()
+    total_kuantitas = barang_masuk_list.aggregate(total=Sum("jumlah"))["total"] or 0
+
+    context = {
+        "barang_masuk_list": barang_masuk_list,
+        "total_transaksi": total_transaksi,
+        "total_kuantitas": total_kuantitas,
+        "tanggal": tanggal,
+        "pencarian": pencarian,
+    }
+    return render(request, "admin/data_barang_masuk_admin.html", context)
+
+
+@inventory_access
+def data_barang_keluar_admin(request):
+    tanggal = request.GET.get("tanggal", "").strip()
+    pencarian = request.GET.get("q", "").strip()
+
+    barang_keluar_list = BarangKeluar.objects.select_related("barang").order_by("-tanggal")
+
+    if tanggal:
+        barang_keluar_list = barang_keluar_list.filter(tanggal__date=tanggal)
+
+    if pencarian:
+        barang_keluar_list = barang_keluar_list.filter(
+            Q(barang__nama__icontains=pencarian)
+            | Q(keterangan__icontains=pencarian)
+        )
+
+    total_transaksi = barang_keluar_list.count()
+    total_kuantitas = barang_keluar_list.aggregate(total=Sum("jumlah"))["total"] or 0
+
+    context = {
+        "barang_keluar_list": barang_keluar_list,
+        "total_transaksi": total_transaksi,
+        "total_kuantitas": total_kuantitas,
+        "tanggal": tanggal,
+        "pencarian": pencarian,
+    }
+    return render(request, "admin/data_barang_keluar_admin.html", context)

@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views import (
+    data_pembayaran_admin,
     daftar_pembayaran,
     pembayaran_tunai,
     pembayaran_qris,
@@ -14,6 +15,11 @@ urlpatterns = [
         "",
         daftar_pembayaran,
         name="daftar_pembayaran",
+    ),
+    path(
+        "admin/data-pembayaran/",
+        data_pembayaran_admin,
+        name="data_pembayaran_admin",
     ),
     path(
         "tunai/<int:pesanan_id>/",

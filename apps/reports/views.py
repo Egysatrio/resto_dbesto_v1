@@ -215,12 +215,13 @@ def dashboard_admin(request):
     ]
 
     shift_aktif = (
-        JadwalShift.objects.filter(status="AKTIF").select_related("kasir").first()
+        JadwalShift.objects.filter(status_aktif=True).first()
     )
     if shift_aktif is None:
         shift_aktif = (
             ShiftKasir.objects.filter(is_active=True)
-            .select_related("jadwal_shift", "kasir")
+            .select_related("jadwal_shift")
+            .order_by("-waktu_mulai")
             .first()
         )
         if shift_aktif is not None and shift_aktif.jadwal_shift is not None:
@@ -238,7 +239,7 @@ def dashboard_admin(request):
 
     return render(
         request,
-        "admin_dashboard/dashboard_admin.html",
+        "admin_dashboard/dashboard.html",
         context,
     )
 
@@ -682,6 +683,10 @@ def laporan_penjualan(request):
     if layanan_filter:
         penjualan = penjualan.filter(jenis_layanan=layanan_filter)
 
+    status_filter = request.GET.get("status", "").strip()
+    if status_filter:
+        penjualan = penjualan.filter(status_pesanan=status_filter)
+
     tanggal_filter = request.GET.get("tanggal", "").strip()
     if tanggal_filter:
         try:
@@ -722,7 +727,7 @@ def laporan_penjualan(request):
 
     chart_labels = []
     chart_data = []
-    chart_colors = ["#F5B700", "#D9232E"]
+    chart_colors = ["#F5B700", "#D9232E", "#198754", "#0D6EFD", "#6C757D"]
 
     for kode, label in Pesanan.JENIS_LAYANAN_CHOICES:
         chart_labels.append(str(label))
@@ -736,13 +741,16 @@ def laporan_penjualan(request):
         "penjualan": penjualan,
         "pencarian": pencarian,
         "layanan_filter": layanan_filter,
+        "status_filter": status_filter,
         "tanggal_filter": tanggal_filter,
         "shift_filter": shift_filter,
         "daftar_shift": daftar_shift,
         "jenis_layanan_choices": Pesanan.JENIS_LAYANAN_CHOICES,
+        "status_choices": Pesanan.STATUS_PESANAN_CHOICES,
         "chart_labels": chart_labels,
         "chart_data": chart_data,
         "chart_colors": chart_colors,
+        "total_pesanan_filtered": total_transaksi_filtered,
         "total_transaksi_filtered": total_transaksi_filtered,
         "total_omzet_filtered": total_omzet_filtered,
     }
@@ -1542,5 +1550,90 @@ def laporan_pemasukan_pengeluaran(request):
     return render(
         request,
         "reports/laporan_pemasukan_pengeluaran.html",
+        context,
+    )
+
+# =====================================================
+# LAPORAN KASIR (SHIFT AKTIF)
+# =====================================================
+
+
+@role_required("KASIR")
+def laporan_kasir(request):
+    from apps.accounts.models import Karyawan
+
+    karyawan = Karyawan.objects.filter(user=request.user).first()
+    shift_kasir_aktif = None
+    if karyawan is not None:
+        shift_kasir_aktif = (
+            ShiftKasir.objects.filter(
+                karyawan=karyawan,
+                waktu_selesai__isnull=True,
+            )
+            .select_related("jadwal_shift")
+            .first()
+        )
+
+    jadwal_aktif = (
+        shift_kasir_aktif.jadwal_shift
+        if shift_kasir_aktif and shift_kasir_aktif.jadwal_shift
+        else JadwalShift.objects.filter(
+            tanggal=timezone.localdate(),
+            status_aktif=True,
+        ).first()
+    )
+
+    if jadwal_aktif is not None:
+        pesanan_shift = (
+            Pesanan.objects.filter(
+                Q(shift_kasir__jadwal_shift=jadwal_aktif)
+                | Q(jadwal_shift=jadwal_aktif)
+            )
+            .select_related("meja")
+            .distinct()
+            .order_by("-waktu_pesanan")
+        )
+    elif shift_kasir_aktif is not None:
+        pesanan_shift = (
+            Pesanan.objects.filter(shift_kasir=shift_kasir_aktif)
+            .select_related("meja")
+            .order_by("-waktu_pesanan")
+        )
+    else:
+        hari_ini = timezone.localdate()
+        pesanan_shift = (
+            Pesanan.objects.filter(waktu_pesanan__date=hari_ini)
+            .select_related("meja")
+            .order_by("-waktu_pesanan")
+        )
+
+    pembayaran_berhasil = (
+        Pembayaran.objects.filter(
+            pesanan__in=pesanan_shift,
+            status_pembayaran="BERHASIL",
+        )
+        .select_related("pesanan")
+        .order_by("-waktu_pembayaran", "-id")
+    )
+
+    total_pesanan = pesanan_shift.count()
+    total_pembayaran = pembayaran_berhasil.count()
+    total_pendapatan = (
+        pembayaran_berhasil.aggregate(total=Sum("jumlah_bayar"))["total"]
+        or Decimal("0.00")
+    )
+
+    context = {
+        "shift_aktif": shift_kasir_aktif,
+        "total_pesanan": total_pesanan,
+        "total_pembayaran": total_pembayaran,
+        "total_pendapatan": total_pendapatan,
+        "pembayaran_berhasil": pembayaran_berhasil,
+        "pesanan_shift": pesanan_shift,
+    }
+
+    return render(
+        request,
+        "kasir/laporan_kasir.html",
         context,
     )

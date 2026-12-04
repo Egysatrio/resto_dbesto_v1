@@ -1,45 +1,47 @@
 /* =========================================================
-   D'BESTO POS - LAYOUT & ORDER SUMMARY
+   D'BESTO POS - LAYOUT & ORDER SUMMARY (TAKE AWAY / UMUM)
+   Tema: Latar Hitam Charcoal (#181a1f) + Kartu Merah D'Besto + Aksen Emas (#f7b801)
    ========================================================= */
 
 :root {
   --pos-red: var(--primary, var(--kasir-red, #d62828));
   --pos-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
   --pos-gold: var(--secondary, var(--kasir-gold, #f7b801));
-  --pos-amber: #854d0e;
+  --pos-gold-bright: #ffca28;
 
+  --pos-icon-surface: #fffdf9;
   --pos-surface: #ffffff;
-  --pos-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+  --pos-dark-card: #1d2027;
+  --pos-dark-elevated: #252932;
+  --pos-dark-row-hover: rgba(247, 184, 1, 0.1);
+
   --pos-hero-grad: linear-gradient(
     160deg,
     var(--pos-red) 0%,
     var(--pos-red-dark) 100%
   );
+  --pos-hero-grad-hover: linear-gradient(160deg, #e03131 0%, #a9040a 100%);
   --pos-btn-grad: linear-gradient(
     135deg,
     var(--pos-red) 0%,
     var(--pos-red-dark) 100%
   );
-  --pos-cream: #fffdf7;
-  --pos-text: #181a1f;
-  --pos-text-body: #374151;
-  --pos-text-secondary: #4b5563;
-  --pos-text-muted: #6b7280;
 
-  --pos-border: rgba(24, 26, 31, 0.1);
-  --pos-border-strong: rgba(24, 26, 31, 0.16);
-  --pos-border-pop: rgba(255, 255, 255, 0.98);
+  --pos-text-light: #ffffff;
+  --pos-text-soft: rgba(255, 255, 255, 0.8);
+  --pos-text-dark: #181a1f;
 
-  --pos-radius-card: 18px;
-  --pos-radius-icon: 14px;
-  --pos-radius-control: 11px;
+  --pos-radius-card: 16px;
+  --pos-radius-icon: 12px;
+  --pos-radius-control: 10px;
 
   --pos-shadow-card:
-    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  --pos-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
-  --pos-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
-  --pos-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
+    0 10px 24px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(214, 40, 40, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --pos-shadow-hover:
+    0 16px 32px rgba(0, 0, 0, 0.52), 0 6px 16px rgba(247, 184, 1, 0.2);
+  --pos-shadow-btn: 0 4px 10px rgba(0, 0, 0, 0.22);
+  --pos-shadow-btn-hover: 0 6px 14px rgba(0, 0, 0, 0.3);
 
   --pos-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --pos-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
@@ -49,7 +51,7 @@
 @keyframes posCardEnter {
   0% {
     opacity: 0;
-    transform: translateY(14px) scale(0.988);
+    transform: translateY(12px) scale(0.99);
   }
   100% {
     opacity: 1;
@@ -63,7 +65,7 @@
     opacity: 0;
   }
   25% {
-    opacity: 0.28;
+    opacity: 0.24;
   }
   100% {
     transform: translateX(220%) skewX(-18deg);
@@ -72,9 +74,8 @@
 }
 
 /* =========================================================
-   LAYOUT UTAMA
+   1. LAYOUT UTAMA
    ========================================================= */
-
 .pos-layout,
 .pos-layout * {
   box-sizing: border-box;
@@ -83,125 +84,123 @@
 
 .pos-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
-  gap: 24px;
-  min-height: calc(100vh - 40px);
+  grid-template-columns: minmax(0, 1fr) 365px;
+  gap: 20px;
+  min-height: calc(100vh - 110px);
 }
 
 .left-panel {
   min-width: 0;
+  background-color: transparent;
 }
 
 /* =========================================================
-   FORM SECTION & INPUT
+   2. FORM SECTION & INPUT
    ========================================================= */
-
 .form-section {
   position: relative;
   overflow: hidden;
-  background: var(--pos-surface-pop);
-  border: 1px solid var(--pos-border);
-  border-left: 6px solid var(--pos-gold);
+  background-color: var(--pos-dark-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.36);
+  border-left: 5px solid var(--pos-gold);
   border-radius: var(--pos-radius-card);
-  outline: 1.5px solid var(--pos-border-pop);
-  outline-offset: -1.5px;
-  padding: 20px;
-  margin-bottom: 20px;
+  padding: 18px;
+  margin-bottom: 18px;
   box-shadow: var(--pos-shadow-card);
-  animation: posCardEnter 0.45s var(--pos-ease-out) both;
+  animation: posCardEnter 0.42s var(--pos-ease-out) both;
   transition:
-    transform 0.3s var(--pos-ease-out),
-    border-color 0.26s var(--pos-ease-out),
-    box-shadow 0.3s var(--pos-ease-out);
+    transform 0.28s var(--pos-ease-out),
+    border-color 0.24s var(--pos-ease-out),
+    box-shadow 0.28s var(--pos-ease-out);
 }
 
 .form-section:hover {
-  transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.75);
-  box-shadow:
-    0 14px 30px rgba(24, 26, 31, 0.1),
-    0 3px 10px rgba(157, 2, 8, 0.08);
+  transform: translateY(-2px);
+  border-color: rgba(247, 184, 1, 0.72);
+  box-shadow: var(--pos-shadow-hover);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .form-group label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--pos-text-body);
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .form-group input,
 .form-group select {
   width: 100%;
-  height: 44px;
-  padding: 0 14px;
-  border: 1.5px solid var(--pos-border-strong);
+  height: 42px;
+  padding: 0 13px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--pos-radius-control);
-  background-color: var(--pos-surface);
-  color: var(--pos-text);
-  font-size: 14px;
+  background-color: var(--pos-dark-elevated);
+  color: var(--pos-text-light);
+  font-size: 13.5px;
   outline: none;
   transition:
-    border-color 0.22s var(--pos-ease-out),
-    box-shadow 0.22s var(--pos-ease-out),
-    background-color 0.22s var(--pos-ease-out);
+    border-color 0.2s var(--pos-ease-out),
+    box-shadow 0.2s var(--pos-ease-out),
+    background-color 0.2s var(--pos-ease-out);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .form-group input:hover,
 .form-group select:hover {
-  border-color: rgba(214, 40, 40, 0.45);
-  background-color: #fffdf9;
+  border-color: rgba(247, 184, 1, 0.55);
 }
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: var(--pos-red);
-  background-color: var(--pos-surface);
-  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
+  border-color: var(--pos-gold);
+  background-color: var(--pos-dark-elevated);
+  box-shadow: 0 0 0 3px rgba(247, 184, 1, 0.2);
 }
 
 /* =========================================================
-   FILTER KATEGORI
+   3. FILTER KATEGORI
    ========================================================= */
-
 .filter-kategori {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .filter-btn {
-  min-height: 42px;
-  border: 1px solid var(--pos-border);
-  background: var(--pos-surface-pop);
-  color: var(--pos-text-body);
-  padding: 9px 16px;
+  min-height: 38px;
+  border: 1.5px solid rgba(247, 184, 1, 0.35);
+  background-color: var(--pos-dark-card);
+  color: var(--pos-text-soft);
+  padding: 7px 15px;
   border-radius: var(--pos-radius-control);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(24, 26, 31, 0.06);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
   transition:
-    transform 0.22s var(--pos-ease-out),
-    background 0.22s var(--pos-ease-out),
-    background-color 0.22s var(--pos-ease-out),
-    border-color 0.22s var(--pos-ease-out),
-    color 0.22s var(--pos-ease-out),
-    box-shadow 0.22s var(--pos-ease-out);
+    transform 0.2s var(--pos-ease-out),
+    background 0.2s var(--pos-ease-out),
+    background-color 0.2s var(--pos-ease-out),
+    border-color 0.2s var(--pos-ease-out),
+    color 0.2s var(--pos-ease-out),
+    box-shadow 0.2s var(--pos-ease-out);
 }
 
 .filter-btn:hover {
-  background: var(--pos-gold);
-  border-color: var(--pos-gold);
-  color: var(--pos-text);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.24);
+  background-color: var(--pos-gold);
+  border-color: var(--pos-gold-bright);
+  color: var(--pos-text-dark);
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 14px rgba(247, 184, 1, 0.26);
 }
 
 .filter-btn:active {
@@ -211,47 +210,43 @@
 
 .filter-btn.active {
   background: var(--pos-btn-grad);
-  border-color: transparent;
+  border-color: rgba(247, 184, 1, 0.65);
   border-bottom: 3px solid var(--pos-gold);
-  color: #ffffff;
+  color: var(--pos-text-light);
   box-shadow: var(--pos-shadow-btn);
 }
 
 .filter-btn.active:hover {
-  color: var(--pos-text);
+  color: var(--pos-text-dark);
   background: var(--pos-gold);
   border-bottom-color: rgba(24, 26, 31, 0.25);
   box-shadow: var(--pos-shadow-btn-hover);
 }
 
 /* =========================================================
-   MENU GRID & ITEM
+   4. MENU GRID & ITEM (DEFAULT MERAH D'BESTO)
    ========================================================= */
-
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
 }
 
 .menu-item {
   position: relative;
-  color: var(--pos-text);
-  background: var(--pos-surface-pop);
-  border: 1px solid var(--pos-border);
+  color: var(--pos-text-light);
+  background: var(--pos-hero-grad);
+  border: 1.5px solid rgba(247, 184, 1, 0.48);
+  border-top: 3.5px solid var(--pos-gold);
   border-radius: var(--pos-radius-card);
-  outline: 1.5px solid var(--pos-border-pop);
-  outline-offset: -1.5px;
-  padding: 14px;
+  padding: 13px;
   box-shadow: var(--pos-shadow-card);
-  animation: posCardEnter 0.45s var(--pos-ease-out) both;
+  animation: posCardEnter 0.42s var(--pos-ease-out) both;
   transition:
-    transform 0.34s var(--pos-ease-out),
-    background 0.28s var(--pos-ease-out),
-    border-color 0.28s var(--pos-ease-out),
-    outline-color 0.24s var(--pos-ease-out),
-    color 0.24s var(--pos-ease-out),
-    box-shadow 0.34s var(--pos-ease-out);
+    transform 0.3s var(--pos-ease-out),
+    background 0.26s var(--pos-ease-out),
+    border-color 0.26s var(--pos-ease-out),
+    box-shadow 0.3s var(--pos-ease-out);
   overflow: hidden;
 }
 
@@ -265,7 +260,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.22) 50%,
     transparent 100%
   );
   pointer-events: none;
@@ -273,106 +268,89 @@
 }
 
 .menu-item:hover {
-  transform: translateY(-6px);
-  border-color: var(--pos-gold);
-  outline-color: transparent;
-  color: #ffffff;
-  background: var(--pos-hero-grad);
+  transform: translateY(-5px);
+  border-color: var(--pos-gold-bright);
+  background: var(--pos-hero-grad-hover);
   box-shadow: var(--pos-shadow-hover);
-  transition:
-    transform 0.26s var(--pos-ease-out),
-    background 0.24s var(--pos-ease-out),
-    border-color 0.24s var(--pos-ease-out),
-    outline-color 0.2s var(--pos-ease-out),
-    color 0.2s var(--pos-ease-out),
-    box-shadow 0.28s var(--pos-ease-out);
 }
 
 .menu-item:hover::after {
-  animation: posSheen 0.75s var(--pos-ease-out) forwards;
+  animation: posSheen 0.72s var(--pos-ease-out) forwards;
 }
 
 /* =========================================================
-   GAMBAR, NAMA, & HARGA MENU
+   5. GAMBAR, NAMA, & HARGA MENU
    ========================================================= */
-
 .menu-image {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 150px;
-  margin-bottom: 12px;
-  background-color: #f1f3f5;
-  border: 1px solid var(--pos-border);
+  height: 132px;
+  margin-bottom: 10px;
+  background-color: var(--pos-icon-surface);
+  border: 2px solid var(--pos-gold);
   border-radius: var(--pos-radius-icon);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22);
   transition:
-    border-color 0.24s var(--pos-ease-out),
-    box-shadow 0.24s var(--pos-ease-out);
+    border-color 0.22s var(--pos-ease-out),
+    box-shadow 0.22s var(--pos-ease-out);
 }
 
 .menu-item:hover .menu-image {
-  border-color: var(--pos-gold);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  border-color: var(--pos-gold-bright);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28);
 }
 
 .menu-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.36s var(--pos-ease-spring);
+  transition: transform 0.34s var(--pos-ease-spring);
 }
 
 .menu-item:hover .menu-image img {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .menu-image:empty::after {
   content: "Tidak ada gambar";
-  color: var(--pos-text-muted);
-  font-size: 13px;
+  color: var(--pos-red-dark);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .menu-item h4 {
   position: relative;
   z-index: 1;
-  margin: 0 0 6px;
-  color: var(--pos-text);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-  transition:
-    transform 0.3s var(--pos-ease-out),
-    color 0.22s var(--pos-ease-out);
+  margin: 0 0 4px;
+  color: var(--pos-text-light);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  transition: transform 0.28s var(--pos-ease-out);
 }
 
 .menu-item:hover h4 {
   transform: translateY(-1px);
-  color: #ffffff;
 }
 
 .menu-item > p {
   position: relative;
   z-index: 1;
-  margin: 0 0 12px;
-  color: var(--pos-red);
-  font-size: 15px;
+  margin: 0 0 11px;
+  color: var(--pos-gold);
+  font-size: 14px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  transition: color 0.22s var(--pos-ease-out);
-}
-
-.menu-item:hover > p {
-  color: var(--pos-gold);
 }
 
 /* =========================================================
-   QUANTITY CONTROLS
+   6. QUANTITY CONTROLS
    ========================================================= */
-
 .quantity-controls {
   position: relative;
   z-index: 1;
@@ -381,45 +359,46 @@
   justify-content: space-between;
   gap: 6px;
   padding: 4px;
-  background-color: #f8f9fa;
-  border: 1px solid var(--pos-border);
-  border-radius: 12px;
+  background-color: var(--pos-icon-surface);
+  border: 1.5px solid var(--pos-gold);
+  border-radius: 11px;
   overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
   transition:
-    background-color 0.22s var(--pos-ease-out),
-    border-color 0.22s var(--pos-ease-out);
+    background-color 0.2s var(--pos-ease-out),
+    border-color 0.2s var(--pos-ease-out);
 }
 
 .menu-item:hover .quantity-controls {
-  background-color: rgba(255, 255, 255, 0.96);
-  border-color: var(--pos-gold);
+  background-color: var(--pos-surface);
+  border-color: var(--pos-gold-bright);
 }
 
 .quantity-controls button {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border: none;
   border-bottom: 2px solid var(--pos-gold);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--pos-btn-grad);
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
+  color: var(--pos-text-light);
+  font-size: 16px;
+  font-weight: 800;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 3px 8px rgba(157, 2, 8, 0.18);
+  box-shadow: 0 2px 6px rgba(157, 2, 8, 0.2);
   transition:
-    transform 0.2s var(--pos-ease-spring),
-    background 0.2s var(--pos-ease-out),
-    color 0.2s var(--pos-ease-out),
-    box-shadow 0.2s var(--pos-ease-out);
+    transform 0.18s var(--pos-ease-spring),
+    background 0.18s var(--pos-ease-out),
+    color 0.18s var(--pos-ease-out),
+    box-shadow 0.18s var(--pos-ease-out);
 }
 
 .quantity-controls button:hover {
   background: var(--pos-gold);
-  color: var(--pos-text);
+  color: var(--pos-text-dark);
+  border-bottom-color: rgba(24, 26, 31, 0.24);
   transform: translateY(-1px) scale(1.04);
-  box-shadow: 0 5px 12px rgba(247, 184, 1, 0.28);
 }
 
 .quantity-controls button:active {
@@ -431,117 +410,113 @@
   flex: 1;
   text-align: center;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--pos-text);
+  color: var(--pos-text-dark);
 }
 
 /* =========================================================
-   RIGHT PANEL / ORDER SUMMARY
+   7. RIGHT PANEL / ORDER SUMMARY
    ========================================================= */
-
 .order-summary {
   position: sticky;
-  top: 20px;
+  top: 90px;
   height: fit-content;
-  background: var(--pos-surface-pop);
-  border: 1px solid var(--pos-border);
-  border-top: 6px solid var(--pos-red);
+  overflow: hidden;
+  color: var(--pos-text-light);
+  background-color: var(--pos-dark-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.42);
+  border-top: 5px solid var(--pos-gold);
   border-radius: var(--pos-radius-card);
-  outline: 1.5px solid var(--pos-border-pop);
-  outline-offset: -1.5px;
-  padding: 24px;
+  padding: 20px;
   box-shadow: var(--pos-shadow-card);
-  animation: posCardEnter 0.48s var(--pos-ease-out) both;
-  animation-delay: 0.08s;
+  animation: posCardEnter 0.46s var(--pos-ease-out) both;
+  animation-delay: 0.06s;
   transition:
-    transform 0.3s var(--pos-ease-out),
-    border-color 0.26s var(--pos-ease-out),
-    box-shadow 0.3s var(--pos-ease-out);
+    transform 0.28s var(--pos-ease-out),
+    border-color 0.24s var(--pos-ease-out),
+    box-shadow 0.28s var(--pos-ease-out);
 }
 
 .order-summary:hover {
-  transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.75);
-  box-shadow:
-    0 14px 32px rgba(24, 26, 31, 0.1),
-    0 4px 12px rgba(157, 2, 8, 0.08);
+  transform: translateY(-2px);
+  border-color: rgba(247, 184, 1, 0.72);
+  box-shadow: var(--pos-shadow-hover);
 }
 
 .order-summary > h2 {
-  margin: 0 0 22px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid #f3f4f6;
-  color: var(--pos-red-dark);
-  font-size: 23px;
+  margin: -20px -20px 16px;
+  padding: 15px 20px;
+  background: var(--pos-hero-grad);
+  border-bottom: 1.5px solid rgba(247, 184, 1, 0.5);
+  color: var(--pos-text-light);
+  font-size: 18px;
   font-weight: 800;
 }
 
 /* =========================================================
-   CUSTOMER BOX
+   8. CUSTOMER BOX
    ========================================================= */
-
 .customer-box {
-  padding: 16px;
-  margin-bottom: 20px;
-  background: var(--pos-cream);
-  border: 1.5px solid rgba(247, 184, 1, 0.45);
+  padding: 13px 14px;
+  margin-bottom: 16px;
+  background-color: var(--pos-dark-elevated);
+  border: 1.5px solid rgba(247, 184, 1, 0.35);
   border-radius: var(--pos-radius-icon);
   transition:
-    transform 0.22s var(--pos-ease-out),
-    border-color 0.22s var(--pos-ease-out),
-    box-shadow 0.22s var(--pos-ease-out);
+    transform 0.2s var(--pos-ease-out),
+    border-color 0.2s var(--pos-ease-out),
+    box-shadow 0.2s var(--pos-ease-out);
 }
 
 .customer-box:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1.5px);
   border-color: var(--pos-gold);
-  box-shadow: 0 6px 16px rgba(247, 184, 1, 0.16);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
 }
 
 .customer-box h3 {
-  margin: 0 0 14px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--pos-red-dark);
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pos-gold);
 }
 
 .info {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  padding: 7px 0;
-  font-size: 14px;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 13px;
 }
 
 .info span:first-child {
-  color: var(--pos-text-secondary);
+  color: var(--pos-text-soft);
 }
 
 .info span:last-child {
-  color: var(--pos-text);
-  font-weight: 600;
+  color: var(--pos-text-light);
+  font-weight: 700;
   text-align: right;
 }
 
 /* =========================================================
-   ORDER LIST & ITEM
+   9. ORDER LIST & ITEM
    ========================================================= */
-
 .order-list {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .order-list h3 {
-  margin: 0 0 14px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--pos-text);
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--pos-text-light);
 }
 
 #order-items {
-  max-height: 300px;
+  max-height: 270px;
   padding-right: 4px;
   overflow-y: auto;
 }
@@ -551,11 +526,12 @@
 }
 
 #order-items::-webkit-scrollbar-track {
-  background-color: #f5f5f5;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
 }
 
 #order-items::-webkit-scrollbar-thumb {
-  background-color: var(--pos-red);
+  background-color: var(--pos-gold);
   border-radius: 10px;
 }
 
@@ -563,17 +539,17 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 12px 8px;
-  border-radius: 10px;
-  border-bottom: 1px solid #eeeeee;
+  gap: 10px;
+  padding: 9px 8px;
+  border-radius: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition:
-    background-color 0.18s var(--pos-ease-out),
-    transform 0.18s var(--pos-ease-out);
+    background-color 0.16s var(--pos-ease-out),
+    transform 0.16s var(--pos-ease-out);
 }
 
 .order-item:hover {
-  background-color: rgba(247, 184, 1, 0.1);
+  background-color: var(--pos-dark-row-hover);
   transform: translateX(2px);
 }
 
@@ -586,130 +562,130 @@
 }
 
 .order-item-name {
-  margin-bottom: 4px;
-  color: var(--pos-text);
-  font-size: 14px;
-  font-weight: 600;
+  margin-bottom: 2px;
+  color: var(--pos-text-light);
+  font-size: 13.5px;
+  font-weight: 700;
   word-break: break-word;
 }
 
 .order-item-detail {
-  color: var(--pos-text-muted);
-  font-size: 12px;
+  color: var(--pos-text-soft);
+  font-size: 11.5px;
 }
 
 .order-item-subtotal {
   flex-shrink: 0;
-  color: var(--pos-red-dark);
-  font-size: 13.5px;
-  font-weight: 700;
+  color: var(--pos-gold);
+  font-size: 13px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 /* =========================================================
-   TOTAL BOX
+   10. TOTAL BOX
    ========================================================= */
-
 .total-box {
-  padding-top: 16px;
-  border-top: 2px dashed #e5e7eb;
+  padding-top: 13px;
+  border-top: 2px dashed rgba(255, 255, 255, 0.14);
 }
 
 .total-box .row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
-  font-size: 14px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
 }
 
 .total-box .row span:first-child {
-  color: var(--pos-text-secondary);
+  color: var(--pos-text-soft);
 }
 
 .total-box .row span:last-child {
-  color: var(--pos-text);
-  font-weight: 600;
+  color: var(--pos-text-light);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .total-box .row.total {
-  margin-top: 14px;
-  padding: 12px 14px;
-  border-top: none;
-  border: 1px solid rgba(247, 184, 1, 0.45);
-  border-radius: 12px;
-  background: var(--pos-cream);
+  margin-top: 11px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--pos-gold);
+  border-radius: 11px;
+  background: var(--pos-hero-grad);
   margin-bottom: 0;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 800;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24);
 }
 
 .total-box .row.total span:first-child {
-  color: var(--pos-text);
-  font-weight: 700;
+  color: var(--pos-text-light);
+  font-weight: 800;
 }
 
 .total-box .row.total span:last-child {
-  color: var(--pos-red-dark);
-  font-size: 19px;
+  color: var(--pos-gold);
+  font-size: 18px;
   font-weight: 800;
 }
 
 /* =========================================================
-   ACTION BUTTONS
+   11. ACTION BUTTONS
    ========================================================= */
-
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
 .btn-confirm,
 .btn-cancel {
-  height: 44px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 700;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
   cursor: pointer;
   transition:
-    transform 0.22s var(--pos-ease-out),
-    background 0.22s var(--pos-ease-out),
-    background-color 0.22s var(--pos-ease-out),
-    border-color 0.22s var(--pos-ease-out),
-    color 0.22s var(--pos-ease-out),
-    box-shadow 0.22s var(--pos-ease-out);
+    transform 0.2s var(--pos-ease-out),
+    background 0.2s var(--pos-ease-out),
+    background-color 0.2s var(--pos-ease-out),
+    border-color 0.2s var(--pos-ease-out),
+    color 0.2s var(--pos-ease-out),
+    box-shadow 0.2s var(--pos-ease-out);
 }
 
+/* Konfirmasi: Emas D'Besto */
 .btn-confirm {
   border: none;
-  border-bottom: 3px solid var(--pos-gold);
-  background: var(--pos-btn-grad);
-  color: #ffffff;
+  border-bottom: 2.5px solid rgba(24, 26, 31, 0.26);
+  background-color: var(--pos-gold);
+  color: var(--pos-text-dark);
   box-shadow: var(--pos-shadow-btn);
 }
 
 .btn-confirm:hover {
-  background: var(--pos-gold);
-  color: var(--pos-text);
-  border-bottom-color: rgba(24, 26, 31, 0.25);
-  transform: translateY(-2px);
+  background-color: var(--pos-gold-bright);
+  color: var(--pos-text-dark);
+  transform: translateY(-1.5px);
   box-shadow: var(--pos-shadow-btn-hover);
 }
 
+/* Batal: Putih Hangat berbingkai Emas */
 .btn-cancel {
-  border: 1.5px solid rgba(214, 40, 40, 0.35);
-  background: rgba(214, 40, 40, 0.05);
+  border: 1.5px solid var(--pos-gold);
+  border-bottom: 2.5px solid rgba(24, 26, 31, 0.18);
+  background-color: var(--pos-icon-surface);
   color: var(--pos-red-dark);
 }
 
 .btn-cancel:hover {
-  border-color: var(--pos-red-dark);
+  border-color: var(--pos-gold-bright);
   background: var(--pos-hero-grad);
-  color: #ffffff;
-  transform: translateY(-2px);
+  color: var(--pos-text-light);
+  transform: translateY(-1.5px);
   box-shadow: var(--pos-shadow-btn);
 }
 
@@ -720,29 +696,24 @@
 }
 
 /* =========================================================
-   RESPONSIVE TABLET
+   12. RESPONSIVE BREAKPOINTS & PREFERENSI GERAK
    ========================================================= */
-
 @media (max-width: 1100px) {
   .pos-layout {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) 325px;
+    gap: 16px;
   }
 
   .menu-grid {
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   }
 }
-
-/* =========================================================
-   RESPONSIVE MOBILE
-   ========================================================= */
 
 @media (max-width: 768px) {
   .pos-layout {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
 
   .menu-grid {
@@ -751,7 +722,7 @@
   }
 
   .menu-image {
-    height: 120px;
+    height: 110px;
   }
 
   .menu-item {
@@ -759,23 +730,24 @@
   }
 
   .menu-item h4 {
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .menu-item > p {
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .order-summary {
     position: static;
     width: 100%;
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .order-summary > h2 {
+    margin: -16px -16px 14px;
+    padding: 14px 16px;
   }
 }
-
-/* =========================================================
-   RESPONSIVE SMALL MOBILE & PREFERENSI GERAK
-   ========================================================= */
 
 @media (max-width: 480px) {
   .menu-grid {
@@ -787,12 +759,12 @@
   }
 
   .filter-btn {
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 7px 12px;
+    font-size: 12.5px;
   }
 
   .menu-image {
-    height: 160px;
+    height: 150px;
   }
 
   .actions {

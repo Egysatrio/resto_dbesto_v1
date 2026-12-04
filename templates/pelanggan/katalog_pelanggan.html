@@ -2,21 +2,19 @@
 <!DOCTYPE html>
 <html lang="id">
     <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu D'Besto</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-    <!-- Bootstrap Icons (WAJIB agar bi-plus, bi-dash, bi-basket2 muncul) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-          rel="stylesheet">
-    <!-- CSS Pelanggan -->
-    <link rel="stylesheet"
-          href="{% static 'pelanggan/css/katalog_pelanggan.css' %}">
-    <!-- CSS Token Resto d'Besto -->
-    <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
-</head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Menu D'Besto - Meja {{ meja.nomor }}</title>
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+              rel="stylesheet">
+        <!-- Bootstrap Icons -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+              rel="stylesheet">
+        <!-- CSS Token & Pelanggan -->
+        <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+        <link rel="stylesheet" href="{% static 'pelanggan/css/katalog_pelanggan.css' %}">
+    </head>
     <body data-qr-token="{{ meja.qr_token }}"
           data-order-url="{% url 'buat_pesanan_pelanggan' %}">
         <div class="customer-page">
@@ -29,14 +27,15 @@
                     </div>
                     <div class="table-badge">
                         <i class="bi bi-shop"></i>
-                        Meja {{ meja.nomor }}
+                        <span>Meja {{ meja.nomor }}</span>
                     </div>
                 </div>
                 <div class="welcome-section">
                     <h1>Mau makan apa hari ini?</h1>
-                    <p>Pilih menu favoritmu dan pesan dengan mudah.</p>
+                    <p>Pilih menu favoritmu dan pesan langsung dari meja.</p>
                 </div>
             </header>
+
             <!-- KONTEN UTAMA -->
             <main class="customer-content">
                 <!-- INFORMASI PELANGGAN -->
@@ -48,6 +47,7 @@
                            maxlength="100"
                            autocomplete="name">
                 </section>
+
                 <!-- FILTER KATEGORI -->
                 <section class="category-section">
                     <div class="section-heading">
@@ -60,12 +60,14 @@
                         {% endfor %}
                     </div>
                 </section>
+
                 <!-- DAFTAR MENU -->
                 <section class="menu-section">
                     <div class="section-heading">
                         <h3>Daftar Menu</h3>
                         <span>Pilih menu favoritmu</span>
                     </div>
+
                     {% for kategori_item in kategori %}
                         <div class="menu-category"
                              id="kategori-{{ kategori_item.id }}"
@@ -87,11 +89,13 @@
                                                     </div>
                                                 {% endif %}
                                             </div>
+
                                             <!-- INFORMASI MENU -->
                                             <div class="menu-info">
                                                 <h5>{{ item.nama }}</h5>
                                                 <p class="menu-description">{{ item.deskripsi|default:"Menu pilihan D'Besto" }}</p>
-                                                <div class="menu-price">Rp {{ item.harga|floatformat:0 }}</div>
+                                                <div class="menu-price tabular-num">Rp {{ item.harga|floatformat:0 }}</div>
+
                                                 <!-- JUMLAH MENU -->
                                                 <div class="quantity-control">
                                                     <button type="button"
@@ -100,7 +104,7 @@
                                                             aria-label="Kurangi {{ item.nama }}">
                                                         <i class="bi bi-dash"></i>
                                                     </button>
-                                                    <span class="quantity-value">0</span>
+                                                    <span class="quantity-value tabular-num">0</span>
                                                     <button type="button"
                                                             class="btn-quantity btn-plus"
                                                             data-action="plus"
@@ -123,24 +127,26 @@
                     {% endfor %}
                 </section>
             </main>
+
             <!-- KERANJANG BAGIAN BAWAH -->
             <div class="cart-bottom">
                 <div class="cart-information">
                     <div class="cart-icon">
                         <i class="bi bi-basket2"></i>
-                        <span id="cart-count">0</span>
+                        <span id="cart-count" class="tabular-num">0</span>
                     </div>
                     <div>
                         <small>Total Pesanan</small>
-                        <h4 id="cart-total">Rp 0</h4>
+                        <h4 id="cart-total" class="tabular-num">Rp 0</h4>
                     </div>
                 </div>
                 <button type="button" class="btn-view-cart" id="btn-view-cart">
-                    Lihat Keranjang
+                    <span>Lihat Keranjang</span>
                     <i class="bi bi-arrow-right"></i>
                 </button>
             </div>
         </div>
+
         <!-- MODAL KERANJANG -->
         <div class="cart-overlay" id="cart-overlay">
             <div class="cart-modal">
@@ -157,6 +163,7 @@
                         <i class="bi bi-x-lg"></i>
                     </button>
                 </div>
+
                 <!-- DAFTAR ITEM KERANJANG -->
                 <div class="cart-modal-body" id="cart-items">
                     <div class="cart-empty">
@@ -164,23 +171,26 @@
                         <p>Keranjang masih kosong.</p>
                     </div>
                 </div>
+
                 <!-- FOOTER MODAL -->
                 <div class="cart-modal-footer">
                     <div class="cart-total-row">
                         <span>Total Pembayaran</span>
-                        <strong id="modal-cart-total">Rp 0</strong>
+                        <strong id="modal-cart-total" class="tabular-num">Rp 0</strong>
                     </div>
                     <button type="button" class="btn-submit-order" id="btn-submit-order" disabled>
-                        Kirim Pesanan
+                        <span>Kirim Pesanan</span>
                         <i class="bi bi-send"></i>
                     </button>
                 </div>
             </div>
         </div>
+
         <!-- TOKEN CSRF DJANGO -->
         <form id="csrf-form" hidden>
             {% csrf_token %}
         </form>
+
         <!-- JAVASCRIPT PELANGGAN -->
         <script src="{% static 'pelanggan/js/katalog_pelanggan.js' %}" defer></script>
         <!-- SweetAlert2 -->

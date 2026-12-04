@@ -25,7 +25,7 @@
                             <h3 class="stat-value">{{ pesanan_menunggu|length }}</h3>
                         </div>
                         <div class="stat-icon" aria-hidden="true">
-                            <i class="bi bi-clock-history"></i>
+                            <img src="{% static 'icon/clock.png' %}" alt="" class="stat-icon-img">
                         </div>
                     </div>
                 </div>
@@ -38,7 +38,7 @@
                             <h3 class="stat-value">{{ riwayat_pembayaran|length }}</h3>
                         </div>
                         <div class="stat-icon" aria-hidden="true">
-                            <i class="bi bi-check-circle"></i>
+                            <img src="{% static 'icon/check.png' %}" alt="" class="stat-icon-img">
                         </div>
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                         <div class="col-12 col-md-6">
                             <div class="input-group pembayaran-search-group">
                                 <span class="input-group-text">
-                                    <i class="bi bi-search"></i>
+                                    <img src="{% static 'icon/search.png' %}" alt="" class="input-icon-img">
                                 </span>
                                 <input type="text"
                                        class="form-control pembayaran-search-input"
@@ -73,13 +73,13 @@
                         </div>
                         <div class="col-12 col-md-auto d-flex gap-2">
                             <button type="submit" class="btn btn-dbesto-primary">
-                                <i class="bi bi-search me-1"></i>
-                                Cari
+                                <img src="{% static 'icon/search.png' %}" alt="" class="btn-icon-img">
+                                <span>Cari</span>
                             </button>
                             <a href="{% url 'daftar_pembayaran' %}"
                                class="btn btn-dbesto-reset">
-                                <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                Reset
+                                <img src="{% static 'icon/reset.png' %}" alt="" class="btn-icon-img">
+                                <span>Reset</span>
                             </a>
                         </div>
                     </div>
@@ -116,13 +116,13 @@
                                     <td>
                                         {% if item.jenis_layanan == "DINE_IN" %}
                                             <span class="badge layanan-badge layanan-dinein">
-                                                <i class="bi bi-shop me-1"></i>
-                                                Dine In
+                                                <img src="{% static 'icon/dinein.png' %}" alt="" class="badge-icon-img">
+                                                <span>Dine In</span>
                                             </span>
                                         {% else %}
                                             <span class="badge layanan-badge layanan-takeaway">
-                                                <i class="bi bi-bag me-1"></i>
-                                                Take Away
+                                                <img src="{% static 'icon/takeaway.png' %}" alt="" class="badge-icon-img">
+                                                <span>Take Away</span>
                                             </span>
                                         {% endif %}
                                     </td>
@@ -160,22 +160,22 @@
                                             <a href="{% url 'pembayaran_tunai' item.id %}"
                                                class="btn btn-sm btn-aksi-tunai"
                                                title="Bayar menggunakan tunai">
-                                                <i class="bi bi-cash-stack me-1"></i>
-                                                Tunai
+                                                <img src="{% static 'icon/tunai.png' %}" alt="" class="btn-icon-sm">
+                                                <span>Tunai</span>
                                             </a>
                                             <!-- PEMBAYARAN QRIS -->
                                             <a href="{% url 'pembayaran_qris' item.id %}"
                                                class="btn btn-sm btn-aksi-qris"
                                                title="Bayar menggunakan QRIS">
-                                                <i class="bi bi-qr-code me-1"></i>
-                                                QRIS
+                                                <img src="{% static 'icon/qris.png' %}" alt="" class="btn-icon-sm">
+                                                <span>QRIS</span>
                                             </a>
                                             <!-- DETAIL PESANAN -->
                                             <a href="{% url 'detail_pesanan' item.id %}"
                                                class="btn btn-sm btn-aksi-detail"
                                                title="Lihat detail pesanan">
-                                                <i class="bi bi-eye me-1"></i>
-                                                Detail
+                                                <img src="{% static 'icon/detail.png' %}" alt="" class="btn-icon-sm">
+                                                <span>Detail</span>
                                             </a>
                                         </div>
                                     </td>
@@ -183,7 +183,9 @@
                             {% empty %}
                                 <tr>
                                     <td colspan="8" class="empty-state">
-                                        <i class="bi bi-wallet2 empty-icon"></i>
+                                        <div class="empty-icon-wrap">
+                                            <img src="{% static 'icon/pembayaran.png' %}" alt="" class="empty-icon-img">
+                                        </div>
                                         <p class="empty-title fw-semibold mt-3 mb-1">Tidak Ada Pesanan Menunggu Pembayaran</p>
                                         <small class="empty-desc">Pesanan yang sudah dikonfirmasi akan muncul di sini.</small>
                                     </td>
@@ -234,13 +236,13 @@
                                     <td>
                                         {% if pembayaran.metode_pembayaran == "TUNAI" %}
                                             <span class="badge metode-badge metode-tunai">
-                                                <i class="bi bi-cash me-1"></i>
-                                                Tunai
+                                                <img src="{% static 'icon/tunai.png' %}" alt="" class="badge-icon-img">
+                                                <span>Tunai</span>
                                             </span>
                                         {% elif pembayaran.metode_pembayaran == "QRIS" %}
                                             <span class="badge metode-badge metode-qris">
-                                                <i class="bi bi-qr-code me-1"></i>
-                                                QRIS
+                                                <img src="{% static 'icon/qris.png' %}" alt="" class="badge-icon-img">
+                                                <span>QRIS</span>
                                             </span>
                                         {% else %}
                                             <span class="badge metode-badge metode-lainnya">
@@ -255,8 +257,8 @@
                                     <!-- STATUS PEMBAYARAN -->
                                     <td>
                                         <span class="badge status-badge status-selesai">
-                                            <i class="bi bi-check-circle me-1"></i>
-                                            Berhasil
+                                            <img src="{% static 'icon/check.png' %}" alt="" class="badge-icon-img">
+                                            <span>Berhasil</span>
                                         </span>
                                     </td>
                                     <!-- WAKTU PEMBAYARAN -->
@@ -272,7 +274,9 @@
                             {% empty %}
                                 <tr>
                                     <td colspan="6" class="empty-state">
-                                        <i class="bi bi-receipt empty-icon"></i>
+                                        <div class="empty-icon-wrap">
+                                            <img src="{% static 'icon/data_order.png' %}" alt="" class="empty-icon-img">
+                                        </div>
                                         <p class="empty-title fw-semibold mt-3 mb-1">Belum Ada Riwayat Pembayaran</p>
                                         <small class="empty-desc">Transaksi yang berhasil akan muncul di sini.</small>
                                     </td>

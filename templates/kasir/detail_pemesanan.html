@@ -9,55 +9,51 @@
 {% block content %}
     <div class="container-fluid detail-pemesanan-page">
         <!-- HEADER -->
-        <div class="detail-page-header">
+        <div class="detail-header d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
             <div>
-                <div class="detail-breadcrumb">
-                    <span>Kasir</span>
-                    <i class="bi bi-chevron-right"></i>
-                    <span>Data Pemesanan</span>
-                    <i class="bi bi-chevron-right"></i>
-                    <span class="active">Detail Pesanan</span>
-                </div>
-                <h2>Detail Pemesanan</h2>
-                <p>Informasi lengkap pesanan dan menu yang dipesan pelanggan.</p>
+                <h2 class="fw-bold mb-1">Detail Pemesanan</h2>
+                <p class="mb-0">Informasi lengkap pesanan dan rincian menu pelanggan.</p>
             </div>
-            <a href="{% url 'daftar_pesanan' %}" class="btn-back-detail">
-                <i class="bi bi-arrow-left"></i>
-                <span>Kembali</span>
-            </a>
+            <div class="d-flex align-items-center gap-2">
+                {% if pesanan.status_pesanan == "MENUNGGU_KONFIRMASI" %}
+                    <form method="post" action="{% url 'konfirmasi_pesanan' pesanan.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-konfirmasi-detail">
+                            <img src="{% static 'icon/check.png' %}" alt="" class="btn-icon-img">
+                            <span>Konfirmasi Pesanan</span>
+                        </button>
+                    </form>
+                {% endif %}
+                <a href="{% url 'daftar_pesanan' %}" class="btn btn-kembali-detail">
+                    <img src="{% static 'icon/reset.png' %}" alt="" class="btn-icon-img">
+                    <span>Kembali</span>
+                </a>
+            </div>
         </div>
-        <!-- INFORMASI UTAMA -->
-        <div class="detail-main-card">
-            <div class="detail-main-header">
-                <div>
-                    <span class="detail-section-caption">INFORMASI PESANAN</span>
-                    <h5>
-                        <i class="bi bi-receipt"></i>
-                        Ringkasan Pesanan
-                    </h5>
+
+        <!-- RINGKASAN PESANAN -->
+        <div class="card detail-card mb-4">
+            <div class="card-header detail-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="{% static 'icon/data_order.png' %}" alt="" class="header-icon-img">
+                    <h5 class="fw-bold mb-0">Ringkasan Pesanan</h5>
                 </div>
-                <div class="detail-order-code">{{ pesanan.kode_pesanan }}</div>
+                <span class="badge-kode-pesanan">{{ pesanan.kode_pesanan }}</span>
             </div>
-            <div class="detail-main-body">
-                <div class="detail-info-grid">
-                    <!-- NAMA PELANGGAN -->
-                    <div class="detail-info-item">
-                        <div class="detail-info-icon icon-customer">
-                            <i class="bi bi-person"></i>
-                        </div>
-                        <div class="detail-info-content">
-                            <span class="detail-label">Nama Pelanggan</span>
-                            <strong>{{ pesanan.nama_pelanggan }}</strong>
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- PELANGGAN -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="info-box">
+                            <span class="info-label">Pelanggan</span>
+                            <strong class="info-value">{{ pesanan.nama_pelanggan }}</strong>
                         </div>
                     </div>
-                    <!-- JENIS LAYANAN -->
-                    <div class="detail-info-item">
-                        <div class="detail-info-icon icon-service">
-                            <i class="bi bi-shop"></i>
-                        </div>
-                        <div class="detail-info-content">
-                            <span class="detail-label">Jenis Layanan</span>
-                            <strong>
+                    <!-- LAYANAN -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="info-box">
+                            <span class="info-label">Jenis Layanan</span>
+                            <strong class="info-value">
                                 {% if pesanan.jenis_layanan == "DINE_IN" %}
                                     Dine In
                                 {% elif pesanan.jenis_layanan == "TAKE_AWAY" %}
@@ -68,14 +64,11 @@
                             </strong>
                         </div>
                     </div>
-                    <!-- NOMOR MEJA -->
-                    <div class="detail-info-item">
-                        <div class="detail-info-icon icon-table">
-                            <i class="bi bi-grid"></i>
-                        </div>
-                        <div class="detail-info-content">
-                            <span class="detail-label">Nomor Meja</span>
-                            <strong>
+                    <!-- MEJA -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="info-box">
+                            <span class="info-label">Nomor Meja</span>
+                            <strong class="info-value">
                                 {% if pesanan.meja %}
                                     Meja {{ pesanan.meja.nomor }}
                                 {% else %}
@@ -84,61 +77,37 @@
                             </strong>
                         </div>
                     </div>
-                    <!-- WAKTU PESANAN -->
-                    <div class="detail-info-item">
-                        <div class="detail-info-icon icon-time">
-                            <i class="bi bi-clock"></i>
-                        </div>
-                        <div class="detail-info-content">
-                            <span class="detail-label">Waktu Pesanan</span>
-                            <strong>{{ pesanan.waktu_pesanan|date:"d/m/Y H:i" }}</strong>
+                    <!-- WAKTU -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="info-box">
+                            <span class="info-label">Waktu Pesanan</span>
+                            <strong class="info-value tabular-num">{{ pesanan.waktu_pesanan|date:"d/m/Y H:i" }}</strong>
                         </div>
                     </div>
-                    <!-- JUMLAH ITEM -->
-                    <div class="detail-info-item">
-                        <div class="detail-info-icon icon-items">
-                            <i class="bi bi-basket"></i>
-                        </div>
-                        <div class="detail-info-content">
-                            <span class="detail-label">Jumlah Jenis Menu</span>
-                            <strong>{{ detail|length }} Menu</strong>
+                    <!-- TOTAL JENIS MENU -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="info-box">
+                            <span class="info-label">Jumlah Menu</span>
+                            <strong class="info-value">{{ detail|length }} Jenis Menu</strong>
                         </div>
                     </div>
-                    <!-- STATUS PESANAN -->
-                    <div class="detail-info-item">
-                        <div class="detail-info-icon icon-status">
-                            <i class="bi bi-clipboard-check"></i>
-                        </div>
-                        <div class="detail-info-content">
-                            <span class="detail-label">Status Pesanan</span>
-                            <div class="detail-status">
+                    <!-- STATUS -->
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="info-box">
+                            <span class="info-label">Status Pesanan</span>
+                            <div>
                                 {% if pesanan.status_pesanan == "MENUNGGU_KONFIRMASI" %}
-                                    <span class="status-badge status-menunggu">
-                                        <i class="bi bi-clock-history"></i>
-                                        Menunggu Konfirmasi
-                                    </span>
+                                    <span class="badge status-badge status-menunggu">Menunggu Konfirmasi</span>
                                 {% elif pesanan.status_pesanan == "DIKONFIRMASI" %}
-                                    <span class="status-badge status-dikonfirmasi">
-                                        <i class="bi bi-check-circle"></i>
-                                        Dikonfirmasi
-                                    </span>
+                                    <span class="badge status-badge status-dikonfirmasi">Dikonfirmasi</span>
                                 {% elif pesanan.status_pesanan == "DIPROSES" %}
-                                    <span class="status-badge status-diproses">
-                                        <i class="bi bi-arrow-repeat"></i>
-                                        Diproses
-                                    </span>
+                                    <span class="badge status-badge status-diproses">Diproses</span>
                                 {% elif pesanan.status_pesanan == "SELESAI" %}
-                                    <span class="status-badge status-selesai">
-                                        <i class="bi bi-check-circle-fill"></i>
-                                        Selesai
-                                    </span>
+                                    <span class="badge status-badge status-selesai">Selesai</span>
                                 {% elif pesanan.status_pesanan == "DIBATALKAN" %}
-                                    <span class="status-badge status-dibatalkan">
-                                        <i class="bi bi-x-circle"></i>
-                                        Dibatalkan
-                                    </span>
+                                    <span class="badge status-badge status-dibatalkan">Dibatalkan</span>
                                 {% else %}
-                                    <span class="status-badge status-lainnya">{{ pesanan.get_status_pesanan_display }}</span>
+                                    <span class="badge status-badge status-lainnya">{{ pesanan.get_status_pesanan_display }}</span>
                                 {% endif %}
                             </div>
                         </div>
@@ -146,115 +115,68 @@
                 </div>
             </div>
         </div>
-        <!-- DAFTAR MENU -->
-        <div class="detail-menu-card">
-            <div class="detail-menu-header">
-                <div>
-                    <span class="detail-section-caption">RINCIAN TRANSAKSI</span>
-                    <h5>
-                        <i class="bi bi-bag-check"></i>
-                        Daftar Menu Pesanan
-                    </h5>
-                    <p>Rincian seluruh menu yang dipesan oleh pelanggan.</p>
-                </div>
-                <div class="menu-count">
-                    <i class="bi bi-list-ul"></i>
-                    {{ detail|length }} Item
-                </div>
+
+        <!-- DAFTAR MENU PESANAN -->
+        <div class="card detail-card">
+            <div class="card-header detail-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h5 class="fw-bold mb-0">Daftar Menu Pesanan</h5>
+                <span class="badge-item-count">{{ detail|length }} item</span>
             </div>
-            <!-- TABEL MENU -->
-            <div class="detail-table-wrapper">
-                <table class="detail-menu-table">
-                    <thead>
-                        <tr>
-                            <th class="column-number">No.</th>
-                            <th>Menu</th>
-                            <th class="column-quantity text-center">Jumlah</th>
-                            <th class="column-price text-end">Harga Satuan</th>
-                            <th class="column-subtotal text-end">Subtotal</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for item in detail %}
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 detail-table">
+                        <thead>
                             <tr>
-                                <!-- NOMOR -->
-                                <td class="column-number">{{ forloop.counter }}</td>
-                                <!-- INFORMASI MENU -->
-                                <td>
-                                    <div class="menu-detail">
-                                        {% if item.menu.foto %}
-                                            <img src="{{ item.menu.foto.url }}"
-                                                 alt="{{ item.menu.nama }}"
-                                                 class="menu-detail-image">
-                                        {% else %}
-                                            <div class="menu-image-placeholder">
-                                                <i class="bi bi-image"></i>
-                                            </div>
-                                        {% endif %}
-                                        <div class="menu-detail-info">
-                                            <strong>{{ item.menu.nama }}</strong>
-                                            <small>Menu pesanan</small>
+                                <th class="col-no">No.</th>
+                                <th>Menu</th>
+                                <th class="text-center">Jumlah</th>
+                                <th class="text-end">Harga Satuan</th>
+                                <th class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in detail %}
+                                <tr>
+                                    <td class="col-no tabular-num">{{ forloop.counter }}</td>
+                                    <td>
+                                        <div class="menu-item-cell">
+                                            {% if item.menu.foto %}
+                                                <img src="{{ item.menu.foto.url }}"
+                                                     alt="{{ item.menu.nama }}"
+                                                     class="menu-thumb">
+                                            {% else %}
+                                                <div class="menu-thumb-placeholder">
+                                                    <img src="{% static 'icon/dinein.png' %}" alt="">
+                                                </div>
+                                            {% endif %}
+                                            <span class="menu-name">{{ item.menu.nama }}</span>
                                         </div>
-                                    </div>
-                                </td>
-                                <!-- JUMLAH -->
-                                <td class="text-center">
-                                    <span class="quantity-badge">{{ item.jumlah }}</span>
-                                </td>
-                                <!-- HARGA SATUAN -->
-                                <td class="text-end price-column">Rp {{ item.harga_satuan|floatformat:0 }}</td>
-                                <!-- SUBTOTAL -->
-                                <td class="text-end">
-                                    <strong class="subtotal-price">Rp {{ item.subtotal|floatformat:0 }}</strong>
-                                </td>
-                            </tr>
-                        {% empty %}
-                            <tr>
-                                <td colspan="5">
-                                    <div class="detail-empty-state">
-                                        <i class="bi bi-inbox"></i>
-                                        <strong>Belum Ada Detail Menu</strong>
-                                        <span>Belum terdapat menu dalam pesanan ini.</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <!-- TOTAL PESANAN -->
-            <div class="detail-total-section">
-                <div class="detail-total-information">
-                    <span>Total Pesanan</span>
-                    <small>{{ detail|length }} jenis menu</small>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="qty-badge tabular-num">{{ item.jumlah }}</span>
+                                    </td>
+                                    <td class="text-end tabular-num">Rp {{ item.harga_satuan|floatformat:0 }}</td>
+                                    <td class="text-end">
+                                        <strong class="subtotal-text tabular-num">Rp {{ item.subtotal|floatformat:0 }}</strong>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        <p class="fw-semibold mb-1">Belum Ada Detail Menu</p>
+                                        <small>Belum terdapat menu dalam pesanan ini.</small>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
-                <div class="detail-total-price">Rp {{ pesanan.total_harga|floatformat:0 }}</div>
             </div>
-        </div>
-        <!-- FOOTER -->
-        <div class="detail-page-footer">
-            {% if pesanan.status_pesanan == "MENUNGGU_KONFIRMASI" %}
-                <!-- KONFIRMASI -->
-                <form method="post"
-                      action="{% url 'konfirmasi_pesanan' pesanan.id %}"
-                      class="form-konfirmasi-pesanan">
-                    {% csrf_token %}
-                    <button type="submit"
-                            class="btn btn-sm btn-success"
-                            title="Konfirmasi pesanan">
-                        <i class="bi bi-check-circle"></i>
-                        Konfirmasi
-                    </button>
-                </form>
-            {% endif %}
-            <span>
-                <i class="bi bi-info-circle"></i>
-                Informasi pesanan Resto D'Besto Atambua.
-            </span>
-            <a href="{% url 'daftar_pesanan' %}">
-                <i class="bi bi-arrow-left"></i>
-                Kembali ke Data Pemesanan
-            </a>
+            <!-- TOTAL PEMBAYARAN -->
+            <div class="card-footer detail-total-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="total-label">Total Pesanan</span>
+                <strong class="total-amount tabular-num">Rp {{ pesanan.total_harga|floatformat:0 }}</strong>
+            </div>
         </div>
     </div>
 {% endblock %}

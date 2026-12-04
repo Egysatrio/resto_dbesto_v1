@@ -26,7 +26,7 @@
                             <h3>{{ total_pesanan|default:0 }}</h3>
                         </div>
                         <div class="stat-icon">
-                            <i class="bi bi-receipt"></i>
+                            <img src="{% static 'icon/data_order.png' %}" alt="Total Pesanan" class="stat-icon-img">
                         </div>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
                             <h3>{{ pesanan_menunggu|default:0 }}</h3>
                         </div>
                         <div class="stat-icon">
-                            <i class="bi bi-clock-history"></i>
+                            <img src="{% static 'icon/clock.png' %}" alt="Menunggu Konfirmasi" class="stat-icon-img">
                         </div>
                     </div>
                 </div>
@@ -52,7 +52,7 @@
                             <h3>{{ pesanan_diproses|default:0 }}</h3>
                         </div>
                         <div class="stat-icon">
-                            <i class="bi bi-arrow-repeat"></i>
+                            <img src="{% static 'icon/shift.png' %}" alt="Sedang Diproses" class="stat-icon-img">
                         </div>
                     </div>
                 </div>
@@ -65,7 +65,7 @@
                             <h3>{{ pesanan_selesai|default:0 }}</h3>
                         </div>
                         <div class="stat-icon">
-                            <i class="bi bi-check-circle"></i>
+                            <img src="{% static 'icon/check.png' %}" alt="Pesanan Selesai" class="stat-icon-img">
                         </div>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
                             <label for="search-pesanan" class="form-label">Cari Pesanan</label>
                             <div class="input-group">
                                 <span class="input-group-text">
-                                    <i class="bi bi-search"></i>
+                                    <img src="{% static 'icon/search.png' %}" alt="" class="input-icon-img">
                                 </span>
                                 <input type="text"
                                        class="form-control"
@@ -124,14 +124,14 @@
                         <div class="col-12 col-lg-2">
                             <div class="filter-actions">
                                 <button type="submit" class="btn btn-dbesto-primary">
-                                    <i class="bi bi-funnel me-1"></i>
-                                    Filter
+                                    <img src="{% static 'icon/filter.png' %}" alt="" class="btn-icon-img">
+                                    <span>Filter</span>
                                 </button>
                                 <button type="button"
                                         class="btn btn-outline-secondary"
                                         id="reset-filter"
                                         title="Reset filter">
-                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                    <img src="{% static 'icon/reset.png' %}" alt="Reset" class="btn-icon-img">
                                 </button>
                             </div>
                         </div>
@@ -183,13 +183,13 @@
                                     <td>
                                         {% if item.jenis_layanan == "DINE_IN" %}
                                             <span class="badge layanan-dinein">
-                                                <i class="bi bi-shop me-1"></i>
-                                                Dine In
+                                                <img src="{% static 'icon/dinein.png' %}" alt="" class="badge-icon-img">
+                                                <span>Dine In</span>
                                             </span>
                                         {% else %}
                                             <span class="badge layanan-takeaway">
-                                                <i class="bi bi-bag me-1"></i>
-                                                Take Away
+                                                <img src="{% static 'icon/takeaway.png' %}" alt="" class="badge-icon-img">
+                                                <span>Take Away</span>
                                             </span>
                                         {% endif %}
                                     </td>
@@ -238,16 +238,16 @@
                                                     <button type="submit"
                                                             class="btn btn-sm btn-success"
                                                             title="Konfirmasi pesanan">
-                                                        <i class="bi bi-check-circle"></i>
-                                                        Konfirmasi
+                                                        <img src="{% static 'icon/check.png' %}" alt="" class="btn-icon-sm">
+                                                        <span>Konfirmasi</span>
                                                     </button>
                                                 </form>
                                                 <!-- EDIT -->
                                                 <a href="{% url 'edit_pesanan' item.id %}"
                                                    class="btn btn-sm btn-primary"
                                                    title="Edit pesanan">
-                                                    <i class="bi bi-pencil-square"></i>
-                                                    Edit
+                                                    <img src="{% static 'icon/edit.png' %}" alt="" class="btn-icon-sm">
+                                                    <span>Edit</span>
                                                 </a>
                                                 <!-- BATALKAN -->
                                                 <form method="post"
@@ -257,8 +257,8 @@
                                                     <button type="submit"
                                                             class="btn btn-sm btn-danger"
                                                             title="Batalkan pesanan">
-                                                        <i class="bi bi-x-circle"></i>
-                                                        Batalkan
+                                                        <img src="{% static 'icon/cancel.png' %}" alt="" class="btn-icon-sm">
+                                                        <span>Batalkan</span>
                                                     </button>
                                                 </form>
                                             {% endif %}
@@ -266,8 +266,8 @@
                                             <a href="{% url 'detail_pesanan' item.id %}"
                                                class="btn btn-sm btn-outline-secondary"
                                                title="Lihat detail pesanan">
-                                                <i class="bi bi-eye"></i>
-                                                Detail
+                                                <img src="{% static 'icon/detail.png' %}" alt="" class="btn-icon-sm">
+                                                <span>Detail</span>
                                             </a>
                                         </div>
                                     </td>
@@ -275,7 +275,9 @@
                             {% empty %}
                                 <tr>
                                     <td colspan="8" class="empty-state">
-                                        <i class="bi bi-receipt empty-icon"></i>
+                                        <div class="empty-icon-wrap">
+                                            <img src="{% static 'icon/data_order.png' %}" alt="" class="empty-icon-img">
+                                        </div>
                                         <p class="fw-semibold mt-3 mb-1">Belum Ada Data Pesanan</p>
                                         <small>Belum terdapat pesanan pada shift aktif.</small>
                                     </td>
@@ -284,7 +286,9 @@
                             <!-- HASIL FILTER KOSONG -->
                             <tr id="filter-empty-row" class="d-none">
                                 <td colspan="8" class="empty-state">
-                                    <i class="bi bi-search empty-icon"></i>
+                                    <div class="empty-icon-wrap">
+                                        <img src="{% static 'icon/search.png' %}" alt="" class="empty-icon-img">
+                                    </div>
                                     <p class="fw-semibold mt-3 mb-1">Data Tidak Ditemukan</p>
                                     <small>Coba ubah kata pencarian atau filter.</small>
                                 </td>

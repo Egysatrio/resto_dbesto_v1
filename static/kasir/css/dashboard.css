@@ -1,73 +1,49 @@
 /* ==========================================================================
-   DASHBOARD KASIR RESTORAN - D'BESTO POS
+   DASHBOARD KASIR - D'BESTO POS
    Berkas: static/kasir/css/dashboard.css
-   Struktur per komponen:
-1. Token & Variabel Tema
-2. Keyframe Animasi
-3. Banner Hero Restoran
-4. Panel Shift Aktif & Countdown
-5. Kartu Statistik Operasional
-6. Akses Cepat & Spotlight Layanan
-7. Komponen Tombol & Form
-8. Responsif & Preferensi Gerak
+   Tema: Default Merah Dine In (#d62828 -> #9d0208) + Ikon Putih Hangat + Tombol Emas (#f7b801)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-1. TOKEN & VARIABEL TEMA
-   -------------------------------------------------------------------------- */
 :root {
-  --dk-red: var(--primary, var(--kasir-red, #d62828));
-  --dk-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
-  --dk-gold: var(--secondary, var(--kasir-gold, #f7b801));
-  --dk-amber: #854d0e;
-  --dk-green: #15803d;
-  --dk-warm: #c2410c;
+  --db-red: var(--primary, var(--kasir-red, #d62828));
+  --db-red-dark: var(--primary-dark, var(--kasir-red-dark, #9d0208));
+  --db-gold: var(--secondary, var(--kasir-gold, #f7b801));
+  --db-gold-bright: #ffca28;
 
-  --dk-surface: #ffffff;
-  --dk-surface-tint: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
-  --dk-surface-pop: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
-  --dk-hero-grad: linear-gradient(
+  --db-icon-surface: #fffdf9;
+  --db-surface-bg: #f6f7f9;
+  --db-text-dark: #181a1f;
+  --db-text-light: #ffffff;
+  --db-text-soft: rgba(255, 255, 255, 0.86);
+
+  --db-grad-red: linear-gradient(
     160deg,
-    var(--dk-red) 0%,
-    var(--dk-red-dark) 100%
+    var(--db-red) 0%,
+    var(--db-red-dark) 100%
   );
-  --dk-btn-grad: linear-gradient(
-    135deg,
-    var(--dk-red) 0%,
-    var(--dk-red-dark) 100%
-  );
-  --dk-cream: #fffdf7;
-  --dk-text: #181a1f;
-  --dk-text-body: #374151;
-  --dk-text-secondary: #4b5563;
-  --dk-text-muted: #6b7280;
+  --db-grad-red-hover: linear-gradient(160deg, #e03131 0%, #a9040a 100%);
 
-  --dk-border: rgba(24, 26, 31, 0.1);
-  --dk-border-strong: rgba(24, 26, 31, 0.16);
-  --dk-border-pop: rgba(255, 255, 255, 0.98);
+  --db-radius-card: 18px;
+  --db-radius-tile: 13px;
+  --db-radius-icon: 16px;
+  --db-radius-control: 11px;
 
-  --dk-radius-card: 18px;
-  --dk-radius-box: 14px;
-  --dk-radius-icon: 14px;
-  --dk-radius-control: 11px;
+  --db-shadow-card:
+    0 12px 28px rgba(157, 2, 8, 0.2), 0 3px 8px rgba(24, 26, 31, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --db-shadow-hover:
+    0 18px 36px rgba(157, 2, 8, 0.3), 0 6px 14px rgba(247, 184, 1, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --db-shadow-icon: 0 6px 14px rgba(0, 0, 0, 0.18);
 
-  --dk-shadow-hero: 0 16px 32px rgba(157, 2, 8, 0.22);
-  --dk-shadow-card:
-    0 10px 28px rgba(24, 26, 31, 0.08), 0 2px 6px rgba(157, 2, 8, 0.05),
-    inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  --dk-shadow-hover: 0 16px 32px rgba(157, 2, 8, 0.22);
-  --dk-shadow-btn: 0 4px 12px rgba(214, 40, 40, 0.2);
-  --dk-shadow-btn-hover: 0 6px 16px rgba(157, 2, 8, 0.28);
-
-  --dk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dk-ease-in: cubic-bezier(0.32, 0, 0.67, 0);
-  --dk-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --db-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --db-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 }
 
 /* --------------------------------------------------------------------------
-2. KEYFRAME ANIMASI
+   1. ANIMASI MASUK & KILAU HOVER
    -------------------------------------------------------------------------- */
-@keyframes dkCardEnter {
+@keyframes dashFadeUp {
   0% {
     opacity: 0;
     transform: translateY(14px) scale(0.988);
@@ -78,9 +54,9 @@
   }
 }
 
-@keyframes dkSheen {
+@keyframes dashSheen {
   0% {
-    transform: translateX(-135%) skewX(-18deg);
+    transform: translateX(-140%) skewX(-18deg);
     opacity: 0;
   }
   25% {
@@ -93,324 +69,340 @@
 }
 
 /* --------------------------------------------------------------------------
-3. BANNER HERO RESTORAN
+   2. IKON GAMBAR INLINE & TOMBOL
+   -------------------------------------------------------------------------- */
+.dash-inline-icon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--db-icon-surface);
+  border: 1px solid var(--db-gold);
+}
+
+.dash-inline-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: block;
+}
+
+.dash-pill-icon {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.dash-meta-icon {
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 7px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background-color: var(--db-icon-surface);
+  border: 1px solid rgba(247, 184, 1, 0.7);
+}
+
+.dash-btn-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO BANNER (DEFAULT MERAH DINE IN + TOMBOL EMAS)
    -------------------------------------------------------------------------- */
 .dashboard-hero {
   position: relative;
   overflow: hidden;
-  border-radius: var(--dk-radius-card);
-  border: 1px solid rgba(247, 184, 1, 0.55);
-  background:
-    radial-gradient(
-      circle at 92% 18%,
-      rgba(247, 184, 1, 0.26) 0%,
-      transparent 42%
-    ),
-    linear-gradient(
-      125deg,
-      var(--dk-red-dark) 0%,
-      var(--dk-red) 58%,
-      #b91c1c 100%
-    );
-  box-shadow: var(--dk-shadow-hero);
-  color: #ffffff;
-  animation: dkCardEnter 0.45s var(--dk-ease-out) both;
+  padding: 26px 28px;
+  border-radius: var(--db-radius-card);
+  border: 1.5px solid rgba(247, 184, 1, 0.55);
+  color: var(--db-text-light);
+  background: var(--db-grad-red);
+  box-shadow: var(--db-shadow-card);
+  animation: dashFadeUp 0.42s var(--db-ease-out) both;
   transition:
-    transform 0.3s var(--dk-ease-out),
-    border-color 0.26s var(--dk-ease-out),
-    box-shadow 0.3s var(--dk-ease-out);
+    transform 0.28s var(--db-ease-out),
+    border-color 0.24s var(--db-ease-out),
+    box-shadow 0.28s var(--db-ease-out);
 }
 
 .dashboard-hero::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: -60%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.24) 50%,
-    transparent 100%
+  right: -60px;
+  top: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(247, 184, 1, 0.22) 0%,
+    transparent 70%
   );
   pointer-events: none;
-  opacity: 0;
 }
 
 .dashboard-hero:hover {
-  transform: translateY(-3px);
-  border-color: var(--dk-gold);
-  box-shadow: 0 20px 38px rgba(157, 2, 8, 0.28);
-}
-
-.dashboard-hero:hover::after {
-  animation: dkSheen 0.75s var(--dk-ease-out) forwards;
-}
-
-.dashboard-hero-inner {
-  position: relative;
-  z-index: 1;
-  padding: 24px 28px;
+  border-color: var(--db-gold);
+  box-shadow: var(--db-shadow-hover);
 }
 
 .dashboard-hero-kicker {
   display: inline-flex;
   align-items: center;
-  padding: 4px 11px;
+  gap: 8px;
+  padding: 5px 12px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.6px;
-  color: var(--dk-text);
-  background: var(--dk-gold);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  letter-spacing: 0.8px;
+  color: var(--db-gold);
+  background-color: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(247, 184, 1, 0.45);
 }
 
 .dashboard-hero-title {
-  color: #ffffff;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.3px;
+  color: var(--db-text-light);
 }
 
 .dashboard-hero-subtitle {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 14px;
-  max-width: 580px;
+  font-size: 13.5px;
+  color: var(--db-text-soft);
 }
 
-.dashboard-btn-gold {
+/* Tombol Emas Persis Tombol "Pilih Dine In" */
+.dashboard-btn-gold,
+.dashboard-kasir .btn-dbesto-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: var(--db-radius-control);
   border: none;
-  border-bottom: 3px solid rgba(157, 2, 8, 0.35);
-  border-radius: var(--dk-radius-control);
-  padding: 10px 18px;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.24);
+  font-size: 13.5px;
   font-weight: 800;
-  color: var(--dk-text);
-  background: var(--dk-gold);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  color: var(--db-text-dark);
+  background-color: var(--db-gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  text-decoration: none;
   transition:
-    transform 0.22s var(--dk-ease-out),
-    background 0.22s var(--dk-ease-out),
-    color 0.22s var(--dk-ease-out),
-    box-shadow 0.22s var(--dk-ease-out);
+    transform 0.22s var(--db-ease-out),
+    background-color 0.22s var(--db-ease-out),
+    box-shadow 0.22s var(--db-ease-out);
 }
 
-.dashboard-btn-gold:hover {
-  color: #ffffff;
-  background: var(--dk-btn-grad);
+.dashboard-btn-gold:hover,
+.dashboard-kasir .btn-dbesto-primary:hover {
   transform: translateY(-2px);
-  box-shadow: var(--dk-shadow-btn-hover);
+  color: var(--db-text-dark);
+  background-color: var(--db-gold-bright);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
-.dashboard-btn-gold:active {
-  transform: translateY(0) scale(0.985);
-  transition: transform 0.1s var(--dk-ease-in);
-}
-
-.dashboard-btn-glass {
+/* Tombol Sekunder Putih Hangat di atas Kartu Merah */
+.dashboard-btn-glass,
+.dashboard-kasir .btn-outline-danger,
+.dashboard-kasir .btn-dbesto-outline-red {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  border-radius: var(--dk-radius-control);
-  padding: 10px 18px;
-  font-weight: 700;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 20px;
+  border-radius: var(--db-radius-control);
+  border: 1.5px solid var(--db-gold);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.16);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--db-red-dark);
+  background-color: var(--db-icon-surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  text-decoration: none;
   transition:
-    transform 0.22s var(--dk-ease-out),
-    background-color 0.22s var(--dk-ease-out),
-    border-color 0.22s var(--dk-ease-out),
-    color 0.22s var(--dk-ease-out),
-    box-shadow 0.22s var(--dk-ease-out);
+    transform 0.22s var(--db-ease-out),
+    background-color 0.22s var(--db-ease-out),
+    color 0.22s var(--db-ease-out),
+    box-shadow 0.22s var(--db-ease-out);
 }
 
-.dashboard-btn-glass:hover {
+.dashboard-btn-glass:hover,
+.dashboard-kasir .btn-outline-danger:hover,
+.dashboard-kasir .btn-dbesto-outline-red:hover {
   transform: translateY(-2px);
-  color: var(--dk-text);
-  background: var(--dk-gold);
-  border-color: var(--dk-gold);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-}
-
-.dashboard-btn-glass:active {
-  transform: translateY(0) scale(0.985);
-  transition: transform 0.1s var(--dk-ease-in);
+  color: var(--db-text-dark);
+  background-color: #ffffff;
+  border-color: var(--db-gold-bright);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
 }
 
 /* --------------------------------------------------------------------------
-4. PANEL SHIFT AKTIF & COUNTDOWN
+   4. PANEL SHIFT KASIR & COUNTDOWN (DEFAULT MERAH DINE IN)
    -------------------------------------------------------------------------- */
 .dashboard-shift-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--dk-border) !important;
-  border-radius: var(--dk-radius-card);
-  outline: 1.5px solid var(--dk-border-pop);
-  outline-offset: -1.5px;
-  background: var(--dk-surface-pop);
-  box-shadow: var(--dk-shadow-card) !important;
-  animation: dkCardEnter 0.48s var(--dk-ease-out) both;
-  animation-delay: 0.06s;
+  border: 1.5px solid rgba(247, 184, 1, 0.45) !important;
+  border-radius: var(--db-radius-card);
+  color: var(--db-text-light);
+  background: var(--db-grad-red);
+  box-shadow: var(--db-shadow-card) !important;
+  animation: dashFadeUp 0.46s var(--db-ease-out) both;
   transition:
-    transform 0.3s var(--dk-ease-out),
-    border-color 0.26s var(--dk-ease-out),
-    box-shadow 0.3s var(--dk-ease-out);
+    border-color 0.24s var(--db-ease-out),
+    box-shadow 0.28s var(--db-ease-out);
 }
 
 .dashboard-shift-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.75) !important;
-  box-shadow:
-    0 14px 30px rgba(24, 26, 31, 0.1),
-    0 3px 10px rgba(157, 2, 8, 0.08) !important;
+  border-color: var(--db-gold) !important;
+  box-shadow: var(--db-shadow-hover) !important;
 }
 
-.dashboard-shift-active::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--dk-red) 0%,
-    var(--dk-gold) 65%,
-    var(--dk-red-dark) 100%
-  );
+.dashboard-shift-active {
+  border-top: 4px solid var(--db-gold) !important;
 }
 
 .dashboard-shift-pill {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.4px;
-  color: #ffffff;
-  background: var(--dk-btn-grad);
-  box-shadow: 0 3px 10px rgba(157, 2, 8, 0.18);
+  letter-spacing: 0.6px;
+  color: var(--db-text-dark);
+  background-color: var(--db-gold);
 }
 
 .dashboard-shift-title {
-  color: var(--dk-text);
+  color: var(--db-text-light);
+}
+
+.dashboard-shift-card .text-muted {
+  color: var(--db-text-soft) !important;
+}
+
+.dashboard-shift-info {
+  flex: 1;
+  min-width: 280px;
 }
 
 .dashboard-meta-tile {
+  height: 100%;
   padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--dk-surface);
-  border: 1px solid var(--dk-border);
+  border-radius: var(--db-radius-tile);
+  background-color: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(247, 184, 1, 0.35);
   transition:
-    transform 0.22s var(--dk-ease-out),
-    background-color 0.22s var(--dk-ease-out),
-    border-color 0.22s var(--dk-ease-out);
+    background-color 0.22s var(--db-ease-out),
+    border-color 0.22s var(--db-ease-out);
 }
 
 .dashboard-meta-tile:hover {
-  transform: translateY(-2px);
-  background-color: #fffdf9;
-  border-color: rgba(247, 184, 1, 0.65);
+  background-color: rgba(0, 0, 0, 0.26);
+  border-color: var(--db-gold);
 }
 
 .dashboard-meta-tile small {
   display: block;
+  margin-bottom: 5px;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--dk-text-muted);
-  margin-bottom: 2px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .dashboard-meta-tile strong {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--dk-text);
-}
-
-.dashboard-countdown-box {
-  padding: 12px 18px;
-  border-radius: var(--dk-radius-box);
-  background: var(--dk-cream);
-  border: 1.5px solid rgba(247, 184, 1, 0.55);
-  box-shadow: 0 4px 12px rgba(247, 184, 1, 0.14);
-  transition:
-    transform 0.24s var(--dk-ease-spring),
-    box-shadow 0.24s var(--dk-ease-out),
-    border-color 0.24s var(--dk-ease-out);
-}
-
-.dashboard-shift-card:hover .dashboard-countdown-box {
-  transform: scale(1.02);
-  border-color: var(--dk-gold);
-  box-shadow: 0 8px 18px rgba(247, 184, 1, 0.22);
-}
-
-.dashboard-countdown-box small {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--dk-amber);
-}
-
-.dashboard-countdown-value {
-  display: inline-block;
-  font-size: 1.65rem;
+  font-size: 13.5px;
   font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.6px;
-  color: var(--dk-red-dark);
+  color: var(--db-text-light);
 }
 
 .badge-green-soft {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
   font-size: 12px;
+  font-weight: 800;
+  color: var(--db-text-dark);
+  background-color: var(--db-icon-surface);
+  border: 1.5px solid var(--db-gold);
+}
+
+.dashboard-countdown-box {
+  padding: 12px 18px;
+  border-radius: var(--db-radius-tile);
+  color: var(--db-text-light);
+  background-color: rgba(0, 0, 0, 0.24);
+  border: 1.5px solid var(--db-gold);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-countdown-box small {
+  font-size: 11px;
   font-weight: 700;
-  color: var(--dk-green);
-  background: rgba(22, 163, 74, 0.12);
-  border: 1px solid rgba(22, 163, 74, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--db-gold);
+}
+
+.dashboard-countdown-value {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.8px;
+  color: var(--db-text-light);
 }
 
 .dashboard-shift-footer {
-  border-top: 1px solid var(--dk-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.dashboard-shift-note {
+  font-size: 12.5px;
+  color: var(--db-text-soft);
 }
 
 .dashboard-no-shift {
-  border-radius: var(--dk-radius-box);
-  border: 1px solid rgba(247, 184, 1, 0.5);
-  background: #fffbeb;
-  color: var(--dk-amber);
-  font-weight: 600;
+  border-radius: var(--db-radius-tile);
+  border: 1.5px solid var(--db-gold);
+  color: var(--db-text-dark);
+  background-color: var(--db-icon-surface);
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(24, 26, 31, 0.08);
 }
 
 /* --------------------------------------------------------------------------
-5. KARTU STATISTIK OPERASIONAL
+   5. KARTU RINGKASAN STATISTIK (DEFAULT SEPERTI KARTU DINE IN)
    -------------------------------------------------------------------------- */
 .dashboard-stat-card {
   position: relative;
-  height: 100%;
   overflow: hidden;
-  color: var(--dk-text);
-  border: 1px solid var(--dk-border) !important;
-  border-radius: var(--dk-radius-card);
-  outline: 1.5px solid var(--dk-border-pop);
-  outline-offset: -1.5px;
-  background: var(--dk-surface-pop);
-  box-shadow: var(--dk-shadow-card) !important;
-  animation: dkCardEnter 0.45s var(--dk-ease-out) both;
+  border: 1.5px solid rgba(247, 184, 1, 0.45) !important;
+  border-radius: var(--db-radius-card);
+  color: var(--db-text-light);
+  background: var(--db-grad-red);
+  box-shadow: var(--db-shadow-card) !important;
+  animation: dashFadeUp 0.5s var(--db-ease-out) both;
   transition:
-    transform 0.34s var(--dk-ease-out),
-    background 0.28s var(--dk-ease-out),
-    border-color 0.28s var(--dk-ease-out),
-    outline-color 0.24s var(--dk-ease-out),
-    color 0.24s var(--dk-ease-out),
-    box-shadow 0.34s var(--dk-ease-out);
+    transform 0.28s var(--db-ease-out),
+    background 0.24s var(--db-ease-out),
+    border-color 0.24s var(--db-ease-out),
+    box-shadow 0.28s var(--db-ease-out);
 }
 
 .dashboard-stat-card::after {
@@ -423,405 +415,169 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.22) 50%,
     transparent 100%
   );
   pointer-events: none;
   opacity: 0;
 }
 
-.dashboard-stat-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--dk-gold) !important;
-  outline-color: transparent;
-  color: #ffffff;
-  background: var(--dk-hero-grad);
-  box-shadow: var(--dk-shadow-hover) !important;
-  transition:
-    transform 0.26s var(--dk-ease-out),
-    background 0.24s var(--dk-ease-out),
-    border-color 0.24s var(--dk-ease-out),
-    outline-color 0.2s var(--dk-ease-out),
-    color 0.2s var(--dk-ease-out),
-    box-shadow 0.28s var(--dk-ease-out);
-}
-
-.dashboard-stat-card:hover::after {
-  animation: dkSheen 0.75s var(--dk-ease-out) forwards;
+.stat-accent-red,
+.stat-accent-gold,
+.stat-accent-green,
+.stat-accent-warm {
+  border-top: 4px solid var(--db-gold) !important;
 }
 
 .dashboard-card-content {
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
-.dashboard-stat-tag {
-  display: inline-block;
-  margin-bottom: 6px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  color: var(--dk-red-dark);
-  background: rgba(214, 40, 40, 0.1);
-  border: 1px solid rgba(214, 40, 40, 0.18);
-  transition:
-    background-color 0.22s var(--dk-ease-out),
-    border-color 0.22s var(--dk-ease-out),
-    color 0.22s var(--dk-ease-out);
-}
-
-.dashboard-stat-tag.tag-gold {
-  color: var(--dk-amber);
-  background: rgba(247, 184, 1, 0.24);
-  border-color: rgba(247, 184, 1, 0.42);
-}
-
-.dashboard-stat-tag.tag-green {
-  color: var(--dk-green);
-  background: rgba(22, 163, 74, 0.13);
-  border-color: rgba(22, 163, 74, 0.22);
-}
-
+/* Badge Tag Kuning Emas seperti tombol di gambar */
+.dashboard-stat-tag,
+.dashboard-stat-tag.tag-gold,
+.dashboard-stat-tag.tag-green,
 .dashboard-stat-tag.tag-warm {
-  color: var(--dk-warm);
-  background: rgba(194, 65, 12, 0.13);
-  border-color: rgba(194, 65, 12, 0.22);
-}
-
-.dashboard-stat-card:hover .dashboard-stat-tag {
-  color: var(--dk-text);
-  background: var(--dk-gold);
-  border-color: var(--dk-gold);
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--db-text-dark);
+  background-color: var(--db-gold);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
 }
 
 .dashboard-stat-card p {
   font-size: 13px;
   font-weight: 600;
-  color: var(--dk-text-secondary);
-  transition: color 0.22s var(--dk-ease-out);
-}
-
-.dashboard-stat-card:hover p {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--db-text-soft);
 }
 
 .dashboard-stat-card h3,
 .dashboard-stat-card h5 {
   font-variant-numeric: tabular-nums;
-  color: var(--dk-text);
-  transition:
-    transform 0.3s var(--dk-ease-out),
-    color 0.22s var(--dk-ease-out);
+  color: var(--db-text-light);
 }
 
-.dashboard-stat-card:hover h3,
-.dashboard-stat-card:hover h5 {
-  transform: translateY(-1px);
-  color: #ffffff;
-}
-
-.dashboard-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: var(--dk-radius-icon);
+/* Kotak Ikon Putih Hangat (#fffdf9) + Bingkai Emas (#f7b801) Persis Gambar */
+.dashboard-icon,
+.dashboard-icon-danger,
+.dashboard-icon-warning,
+.dashboard-icon-success,
+.dashboard-icon-primary {
+  width: 60px;
+  height: 60px;
+  padding: 11px;
+  border-radius: var(--db-radius-icon);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 1.4rem;
+  background-color: var(--db-icon-surface);
+  border: 2px solid var(--db-gold);
+  box-shadow: var(--db-shadow-icon);
   transition:
-    transform 0.36s var(--dk-ease-spring),
-    background-color 0.26s var(--dk-ease-out),
-    border-color 0.26s var(--dk-ease-out),
-    color 0.26s var(--dk-ease-out),
-    box-shadow 0.26s var(--dk-ease-out);
+    transform 0.34s var(--db-ease-spring),
+    background-color 0.24s var(--db-ease-out),
+    border-color 0.24s var(--db-ease-out),
+    box-shadow 0.24s var(--db-ease-out);
 }
 
-.dashboard-icon-danger {
-  color: var(--dk-red);
-  background: rgba(214, 40, 40, 0.12);
-  border: 1px solid rgba(214, 40, 40, 0.18);
+.dashboard-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.dashboard-icon-warning {
-  color: var(--dk-amber);
-  background: rgba(247, 184, 1, 0.25);
-  border: 1px solid rgba(247, 184, 1, 0.42);
+/* Hover Kartu Statistik: Tetap Merah Dine In + Kilau Halus + Bingkai Emas Menyala */
+.dashboard-stat-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--db-gold-bright) !important;
+  background: var(--db-grad-red-hover);
+  box-shadow: var(--db-shadow-hover) !important;
 }
 
-.dashboard-icon-success {
-  color: var(--dk-green);
-  background: rgba(22, 163, 74, 0.14);
-  border: 1px solid rgba(22, 163, 74, 0.22);
-}
-
-.dashboard-icon-primary {
-  color: var(--dk-red-dark);
-  background: linear-gradient(
-    135deg,
-    rgba(247, 184, 1, 0.3),
-    rgba(214, 40, 40, 0.14)
-  );
-  border: 1px solid rgba(214, 40, 40, 0.2);
+.dashboard-stat-card:hover::after {
+  animation: dashSheen 0.75s var(--db-ease-out) forwards;
 }
 
 .dashboard-stat-card:hover .dashboard-icon {
-  transform: translateY(-2px) scale(1.06) rotate(-2deg);
-  color: var(--dk-red-dark);
-  border-color: var(--dk-gold);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-}
-
-.dashboard-stat-card:active {
-  transform: translateY(-2px) scale(0.985);
-  transition:
-    transform 0.1s var(--dk-ease-in),
-    box-shadow 0.12s var(--dk-ease-in);
+  transform: translateY(-2px) scale(1.07) rotate(-2deg);
+  background-color: #ffffff;
+  border-color: var(--db-gold-bright);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.26);
 }
 
 /* --------------------------------------------------------------------------
-6. AKSES CEPAT & SPOTLIGHT LAYANAN
+   6. KARTU AKSES CEPAT (DEFAULT MERAH DINE IN)
    -------------------------------------------------------------------------- */
 .dashboard-quick-access {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--dk-border) !important;
-  border-radius: var(--dk-radius-card);
-  outline: 1.5px solid var(--dk-border-pop);
-  outline-offset: -1.5px;
-  background: var(--dk-surface-pop);
-  box-shadow: var(--dk-shadow-card) !important;
-  animation: dkCardEnter 0.5s var(--dk-ease-out) both;
-  animation-delay: 0.12s;
+  border: 1.5px solid rgba(247, 184, 1, 0.45) !important;
+  border-radius: var(--db-radius-card);
+  color: var(--db-text-light);
+  background: var(--db-grad-red);
+  box-shadow: var(--db-shadow-card) !important;
   transition:
-    transform 0.3s var(--dk-ease-out),
-    border-color 0.26s var(--dk-ease-out),
-    box-shadow 0.3s var(--dk-ease-out);
+    border-color 0.24s var(--db-ease-out),
+    box-shadow 0.28s var(--db-ease-out);
 }
 
 .dashboard-quick-access:hover {
-  transform: translateY(-3px);
-  border-color: rgba(247, 184, 1, 0.75) !important;
-  box-shadow:
-    0 14px 30px rgba(24, 26, 31, 0.1),
-    0 3px 10px rgba(157, 2, 8, 0.08) !important;
+  border-color: var(--db-gold) !important;
+  box-shadow: var(--db-shadow-hover) !important;
 }
 
-.dashboard-service-spotlight {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(247, 184, 1, 0.55) !important;
-  border-radius: var(--dk-radius-card);
-  outline: 1.5px solid var(--dk-border-pop);
-  outline-offset: -1.5px;
-  background: linear-gradient(155deg, #fffdf6 0%, #ffffff 100%);
-  box-shadow: var(--dk-shadow-card) !important;
-  animation: dkCardEnter 0.5s var(--dk-ease-out) both;
-  animation-delay: 0.16s;
-  transition:
-    transform 0.3s var(--dk-ease-out),
-    border-color 0.26s var(--dk-ease-out),
-    box-shadow 0.3s var(--dk-ease-out);
+.dashboard-quick-access h5 {
+  color: var(--db-text-light);
 }
 
-.dashboard-service-spotlight:hover {
-  transform: translateY(-4px);
-  border-color: var(--dk-gold) !important;
-  box-shadow: var(--dk-shadow-hover) !important;
-}
-
-.dashboard-spotlight-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--dk-amber);
-  background: rgba(247, 184, 1, 0.25);
-  border: 1px solid rgba(247, 184, 1, 0.45);
-}
-
-.dashboard-spotlight-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid rgba(247, 184, 1, 0.35);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--dk-red-dark);
-  text-decoration: none;
-  transition:
-    transform 0.22s var(--dk-ease-out),
-    color 0.2s var(--dk-ease-out);
-}
-
-.dashboard-spotlight-link:hover {
-  transform: translateX(3px);
-  color: var(--dk-red);
+.dashboard-quick-access .text-muted {
+  color: var(--db-text-soft) !important;
 }
 
 /* --------------------------------------------------------------------------
-7. KOMPONEN TOMBOL & FORM
-   -------------------------------------------------------------------------- */
-.form-control-dbesto {
-  width: 100%;
-  min-height: 42px;
-  padding: 10px 14px;
-  border-radius: var(--dk-radius-control);
-  border: 1px solid var(--dk-border-strong);
-  background: var(--dk-surface);
-  color: var(--dk-text);
-  font-size: 14px;
-  transition:
-    border-color 0.22s var(--dk-ease-out),
-    box-shadow 0.22s var(--dk-ease-out),
-    background-color 0.22s var(--dk-ease-out);
-}
-
-.form-control-dbesto:hover {
-  border-color: rgba(214, 40, 40, 0.45);
-  background-color: #fffdf9;
-}
-
-.form-control-dbesto:focus {
-  outline: none;
-  border-color: var(--dk-red);
-  background-color: var(--dk-surface);
-  box-shadow: 0 0 0 3px rgba(214, 40, 40, 0.14);
-}
-
-.btn-dbesto-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 42px;
-  border: none;
-  border-bottom: 3px solid var(--dk-gold);
-  border-radius: var(--dk-radius-control);
-  padding: 10px 18px;
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--dk-btn-grad);
-  box-shadow: var(--dk-shadow-btn);
-  transition:
-    transform 0.22s var(--dk-ease-out),
-    background 0.22s var(--dk-ease-out),
-    color 0.22s var(--dk-ease-out),
-    box-shadow 0.22s var(--dk-ease-out);
-}
-
-.btn-dbesto-primary:hover {
-  transform: translateY(-2px);
-  color: var(--dk-text);
-  background: var(--dk-gold);
-  box-shadow: var(--dk-shadow-btn-hover);
-}
-
-.btn-dbesto-primary:active {
-  transform: translateY(0) scale(0.985);
-  transition: transform 0.1s var(--dk-ease-in);
-}
-
-.btn-dbesto-outline-red {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1.5px solid rgba(214, 40, 40, 0.35);
-  border-radius: var(--dk-radius-control);
-  padding: 8px 16px;
-  font-weight: 700;
-  color: var(--dk-red-dark);
-  background: rgba(214, 40, 40, 0.05);
-  transition:
-    transform 0.22s var(--dk-ease-out),
-    background 0.22s var(--dk-ease-out),
-    background-color 0.22s var(--dk-ease-out),
-    border-color 0.22s var(--dk-ease-out),
-    color 0.22s var(--dk-ease-out),
-    box-shadow 0.22s var(--dk-ease-out);
-}
-
-.btn-dbesto-outline-red:hover {
-  transform: translateY(-2px);
-  color: #ffffff;
-  background: var(--dk-hero-grad);
-  border-color: var(--dk-red-dark);
-  box-shadow: var(--dk-shadow-btn);
-}
-
-.btn-dbesto-outline-red:active {
-  transform: translateY(0) scale(0.985);
-  transition: transform 0.1s var(--dk-ease-in);
-}
-
-/* --------------------------------------------------------------------------
-8. RESPONSIF & PREFERENSI GERAK
+   7. RESPONSIF & PREFERENSI GERAK
    -------------------------------------------------------------------------- */
 @media (max-width: 767.98px) {
-  .dashboard-hero-inner {
-    padding: 20px;
+  .dashboard-hero {
+    padding: 20px 18px;
   }
 
-  .dashboard-countdown-box {
+  .dashboard-hero-actions,
+  .dashboard-hero-actions .btn,
+  .dashboard-quick-access .btn {
     width: 100%;
-    text-align: left;
   }
 
   .dashboard-countdown-value {
-    font-size: 1.35rem;
+    font-size: 20px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dashboard-hero,
-  .dashboard-hero::after,
-  .dashboard-btn-gold,
-  .dashboard-btn-glass,
   .dashboard-shift-card,
-  .dashboard-meta-tile,
-  .dashboard-countdown-box,
   .dashboard-stat-card,
   .dashboard-stat-card::after,
-  .dashboard-stat-tag,
-  .dashboard-stat-card p,
-  .dashboard-stat-card h3,
-  .dashboard-stat-card h5,
   .dashboard-icon,
-  .dashboard-quick-access,
-  .dashboard-service-spotlight,
-  .dashboard-spotlight-link,
-  .form-control-dbesto,
-  .btn-dbesto-primary,
-  .btn-dbesto-outline-red {
+  .dashboard-btn-gold,
+  .dashboard-btn-glass,
+  .dashboard-kasir .btn {
     animation: none !important;
     transition: none !important;
   }
 
-  .dashboard-hero:hover,
-  .dashboard-btn-gold:hover,
-  .dashboard-btn-glass:hover,
-  .dashboard-shift-card:hover,
-  .dashboard-shift-card:hover .dashboard-countdown-box,
-  .dashboard-meta-tile:hover,
-  .dashboard-stat-card:hover,
-  .dashboard-stat-card:hover h3,
-  .dashboard-stat-card:hover h5,
-  .dashboard-stat-card:hover .dashboard-icon,
-  .dashboard-quick-access:hover,
-  .dashboard-service-spotlight:hover,
-  .dashboard-spotlight-link:hover,
-  .btn-dbesto-primary:hover,
-  .btn-dbesto-outline-red:hover {
+  .dashboard-stat-card:hover {
     transform: none;
   }
 }

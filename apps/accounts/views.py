@@ -451,10 +451,8 @@ def mulai_shift(request):
             shift="SHIFT_1",
         )
 
-    # Satu jadwal maksimal memiliki dua kasir.
-    jadwal_tersedia = [
-        jadwal for jadwal in semua_jadwal if jadwal.pelaksanaan.count() < 2
-    ]
+    # Semua jadwal yang tersedia (multiple kasir diizinkan pada satu jadwal shift).
+    jadwal_tersedia = list(semua_jadwal)
 
     if request.method == "POST":
         jadwal_id = request.POST.get("jadwal_shift")
@@ -488,18 +486,13 @@ def mulai_shift(request):
                 "Shift 1 sudah tidak dapat dipilih.",
             )
 
-        elif jadwal.pelaksanaan.count() >= 2:
-            messages.error(
-                request,
-                "Jadwal shift ini sudah memiliki dua kasir.",
-            )
-
         else:
             ShiftKasir.objects.create(
                 karyawan=karyawan,
                 shift=jadwal.shift,
                 jadwal_shift=jadwal,
                 waktu_mulai=timezone.now(),
+                is_active=True,
             )
 
             messages.success(
@@ -527,9 +520,7 @@ def mulai_shift(request):
                 shift="SHIFT_1",
             )
 
-        jadwal_tersedia = [
-            jadwal for jadwal in semua_jadwal if jadwal.pelaksanaan.count() < 2
-        ]
+        jadwal_tersedia = list(semua_jadwal)
 
     context = {
         "karyawan": karyawan,
@@ -572,17 +563,21 @@ def selesai_shift(request):
 
     if request.method == "POST":
         shift_aktif.waktu_selesai = timezone.now()
+        shift_aktif.is_active = False
 
         shift_aktif.save(
-            update_fields=["waktu_selesai"],
+            update_fields=[
+                "waktu_selesai",
+                "is_active",
+            ],
         )
 
         messages.success(
             request,
-            "Shift berhasil diselesaikan.",
+            "Shift berhasil diselesaikan. Silakan pilih shift baru.",
         )
 
-        return redirect("login")
+        return redirect("mulai_shift")
 
     context = {
         "shift": shift_aktif,
@@ -785,3 +780,42 @@ def ubah_status_user(request, id):
         )
 
     return redirect("daftar_user")
+
+
+def ganti_shift(request):
+    if not request.user.is_authenticated or request.user.role != "KASIR":
+        return redirect("login")
+
+    karyawan = Karyawan.objects.filter(user=request.user).first()
+    if karyawan is None:
+        return redirect("login")
+
+    shift_aktif = ShiftKasir.objects.filter(
+        karyawan=karyawan,
+        waktu_selesai__isnull=True,
+    ).first()
+
+    if request.method == "POST":
+        if shift_aktif is not None:
+            shift_aktif.waktu_selesai = timezone.now()
+            shift_aktif.is_active = False
+            shift_aktif.save(update_fields=["waktu_selesai", "is_active"])
+
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+            from django.http import JsonResponse
+            from django.urls import reverse
+
+            return JsonResponse(
+                {
+                    "status": "ok",
+                    "redirect_url": reverse("mulai_shift"),
+                }
+            )
+
+        messages.success(
+            request,
+            "Shift sebelumnya telah ditutup. Silakan pilih shift baru.",
+        )
+        return redirect("mulai_shift")
+
+    return redirect("mulai_shift")

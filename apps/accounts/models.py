@@ -158,5 +158,10 @@ class ShiftKasir(models.Model):
         blank=True,
     )
 
+    is_active = models.BooleanField(
+        default=True,
+        help_text="Status aktif shift kasir ini.",
+    )
+
     def __str__(self):
         return f"{self.karyawan.nama} - {self.shift}"

@@ -8,7 +8,7 @@ from decimal import Decimal, InvalidOperation
 from django.conf import settings
 from django.contrib import messages
 from django.db import IntegrityError, OperationalError, transaction
-from django.db.models import Q
+from django.db.models import Q, Sum
 from django.http import JsonResponse
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
@@ -17,7 +17,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST, require_GET
 
 from apps.accounts.decorators import role_required
-from apps.accounts.models import ShiftKasir
+from apps.accounts.models import JadwalShift, ShiftKasir
 from apps.orders.models import Pesanan
 from apps.payments.models import Pembayaran
 
@@ -62,7 +62,8 @@ def daftar_pembayaran(request):
 
         pesanan_menunggu = (
             Pesanan.objects.filter(
-                shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
+                Q(shift_kasir__jadwal_shift=shift_aktif.jadwal_shift)
+                | Q(jadwal_shift=shift_aktif.jadwal_shift),
                 status_pesanan__in=[
                     "DIKONFIRMASI",
                     "DIPROSES",
@@ -74,18 +75,21 @@ def daftar_pembayaran(request):
                 "meja",
                 "shift_kasir",
             )
+            .distinct()
             .order_by("-waktu_pesanan")
         )
 
         riwayat_pembayaran = (
             Pembayaran.objects.filter(
-                pesanan__shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
+                Q(pesanan__shift_kasir__jadwal_shift=shift_aktif.jadwal_shift)
+                | Q(pesanan__jadwal_shift=shift_aktif.jadwal_shift),
                 status_pembayaran="BERHASIL",
             )
             .select_related(
                 "pesanan",
                 "pesanan__meja",
             )
+            .distinct()
             .order_by("-waktu_pembayaran")
         )
 
@@ -113,6 +117,88 @@ def daftar_pembayaran(request):
     return render(
         request,
         "kasir/data_pembayaran.html",
+        context,
+    )
+
+
+# =====================================================
+# DATA PEMBAYARAN ADMIN
+# =====================================================
+
+
+@role_required("ADMIN")
+def data_pembayaran_admin(request):
+
+    tanggal = request.GET.get("tanggal", "").strip()
+    shift_filter = request.GET.get("shift", "").strip()
+    metode_pembayaran = request.GET.get("metode_pembayaran", "").strip()
+    status_pembayaran = request.GET.get("status_pembayaran", "").strip()
+    pencarian = request.GET.get("q", "").strip()
+
+    pembayaran_list = (
+        Pembayaran.objects.select_related("pesanan", "pesanan__meja")
+        .order_by("-waktu_pembayaran", "-id")
+    )
+
+    if tanggal:
+        pembayaran_list = pembayaran_list.filter(waktu_pembayaran__date=tanggal)
+
+    if shift_filter:
+        pembayaran_list = pembayaran_list.filter(
+            Q(pesanan__shift_kasir__jadwal_shift_id=shift_filter)
+            | Q(pesanan__jadwal_shift_id=shift_filter)
+        ).distinct()
+
+    if metode_pembayaran:
+        pembayaran_list = pembayaran_list.filter(metode_pembayaran=metode_pembayaran)
+
+    if status_pembayaran:
+        pembayaran_list = pembayaran_list.filter(status_pembayaran=status_pembayaran)
+
+    if pencarian:
+        pembayaran_list = pembayaran_list.filter(
+            Q(pesanan__kode_pesanan__icontains=pencarian)
+            | Q(referensi_transaksi__icontains=pencarian)
+            | Q(pesanan__nama_pelanggan__icontains=pencarian)
+        )
+
+    total_berhasil = (
+        Pembayaran.objects.filter(status_pembayaran="BERHASIL").aggregate(
+            total=Sum("jumlah_bayar")
+        )["total"]
+        or 0
+    )
+    total_tunai = (
+        Pembayaran.objects.filter(
+            status_pembayaran="BERHASIL",
+            metode_pembayaran="TUNAI",
+        ).aggregate(total=Sum("jumlah_bayar"))["total"]
+        or 0
+    )
+    total_non_tunai = (
+        Pembayaran.objects.filter(
+            status_pembayaran="BERHASIL",
+            metode_pembayaran__in=["QRIS", "SNAP"],
+        ).aggregate(total=Sum("jumlah_bayar"))["total"]
+        or 0
+    )
+
+    context = {
+        "pembayaran_list": pembayaran_list,
+        "total_berhasil": total_berhasil,
+        "total_tunai": total_tunai,
+        "total_non_tunai": total_non_tunai,
+        "tanggal": tanggal,
+        "daftar_shift": JadwalShift.objects.order_by("tanggal", "jam_mulai"),
+        "shift_filter": shift_filter,
+        "metode_pembayaran": metode_pembayaran,
+        "status_pembayaran": status_pembayaran,
+        "pencarian": pencarian,
+    }
+
+    return render(
+        request,
+        "admin/data_pembayaran_admin.html",
         context,
     )
 
@@ -680,9 +766,7 @@ def pembayaran_qris(request, pesanan_id):
 
             print("=======================================\n")
 
-            if (
-                "MidtransError" in type(error).__name__
-            ):
+            if "MidtransError" in type(error).__name__:
                 messages.error(
                     request,
                     f"Gagal terhubung ke Midtrans: {str(error)}. "
@@ -733,16 +817,27 @@ def cek_status_pembayaran(request, pesanan_id):
     shift_aktif = get_shift_kasir_aktif(request)
 
     if not shift_aktif:
+        # Mencari shift berdasarkan JadwalShift aktif (bisa kasir atau self-order)
+        jadwal_aktif = JadwalShift.objects.filter(
+            tanggal=timezone.localdate(),
+            status_aktif=True,
+        ).first()
+        if jadwal_aktif:
+            shift_aktif_jadwal = jadwal_aktif
+        else:
+            shift_aktif_jadwal = None
+    else:
+        shift_aktif_jadwal = shift_aktif.jadwal_shift
 
+    if not shift_aktif_jadwal:
         return JsonResponse(
-            {"message": "Tidak ada shift kasir aktif."},
+            {"message": "Tidak ada shift aktif."},
             status=403,
         )
 
     pembayaran = Pembayaran.objects.filter(
-        pesanan__id=pesanan_id,
-        pesanan__shift_kasir__jadwal_shift=shift_aktif.jadwal_shift,
-        metode_pembayaran="QRIS",
+        Q(pesanan__id=pesanan_id, pesanan__shift_kasir__jadwal_shift=shift_aktif_jadwal)
+        | Q(pesanan__id=pesanan_id, pesanan__jadwal_shift=shift_aktif_jadwal),
     ).first()
 
     if pembayaran is None:
@@ -752,10 +847,73 @@ def cek_status_pembayaran(request, pesanan_id):
             status=404,
         )
 
+    # Jika masih menunggu, verifikasi langsung ke Midtrans agar tidak menunggu
+    # webhook yang bisa terlambat atau tidak tiba (selama pengembangan/simulator).
+    # Mendukung QRIS (Core API) dan SNAP (Snap API).
+    if pembayaran.status_pembayaran == "MENUNGGU":
+
+        try:
+
+            if pembayaran.metode_pembayaran == "SNAP":
+
+                status_midtrans = get_midtrans_snap_client().transactions.status(
+                    pembayaran.pesanan.kode_pesanan
+                )
+
+            else:
+
+                status_midtrans = get_midtrans_client().transactions.status(
+                    pembayaran.pesanan.kode_pesanan
+                )
+
+            transaction_status = status_midtrans.get("transaction_status", "")
+            fraud_status = status_midtrans.get("fraud_status", "")
+
+            berhasil = False
+            if transaction_status == "settlement":
+
+                berhasil = (not fraud_status) or fraud_status == "accept"
+
+            elif transaction_status == "capture":
+
+                berhasil = fraud_status == "accept"
+
+            if berhasil:
+
+                Pembayaran.objects.filter(
+                    id=pembayaran.id,
+                    status_pembayaran="MENUNGGU",
+                ).update(
+                    status_pembayaran="BERHASIL",
+                    waktu_pembayaran=timezone.now(),
+                    catatan=f"Pembayaran {pembayaran.metode_pembayaran} berhasil diverifikasi Midtrans (cek status).",
+                )
+                pembayaran.refresh_from_db(fields=["status_pembayaran"])
+
+            elif transaction_status in ("deny", "expire", "cancel", "failure"):
+
+                Pembayaran.objects.filter(
+                    id=pembayaran.id,
+                    status_pembayaran="MENUNGGU",
+                ).update(
+                    status_pembayaran="GAGAL",
+                    catatan=f"Transaksi berakhir dengan status {transaction_status}.",
+                )
+                pembayaran.refresh_from_db(fields=["status_pembayaran"])
+
+        except Exception as error:
+
+            # Jika Midtrans tidak bisa dihubungi, tetap kembalikan status dari DB.
+            print("\n========== CEK STATUS PEMBAYARAN ERROR ==========")
+            print("ERROR TYPE:", type(error).__name__)
+            print("ERROR MESSAGE:", str(error))
+            print("=================================================\n")
+
     return JsonResponse(
         {
             "status": pembayaran.status_pembayaran,
             "kode_pesanan": pembayaran.pesanan.kode_pesanan,
+            "redirect_url": reverse("daftar_pembayaran"),
         }
     )
 
@@ -1090,9 +1248,23 @@ def midtrans_notification(request):
             ).update(**data_update)
 
         if jumlah_diperbarui != 1:
+            # Fallback: update langsung jika filter CAS tidak match
+            # (misalnya karena perbedaan presisi total_harga atau status pesanan)
+            updated_rows = Pembayaran.objects.filter(
+                id=pembayaran.id,
+                status_pembayaran="MENUNGGU",
+            ).update(
+                status_pembayaran=status_baru,
+                catatan=catatan_baru,
+                waktu_pembayaran=waktu_pembayaran,
+            )
+            if updated_rows == 1:
+                jumlah_diperbarui = 1
+
+        if jumlah_diperbarui != 1:
 
             return JsonResponse(
-                {"message": "Pembayaran sudah berubah."},
+                {"message": "Pembayaran sudah diproses sebelumnya."},
                 status=200,
             )
 
@@ -1374,9 +1546,7 @@ def pembayaran_snap_pelanggan(request, token):
         print("ERROR MESSAGE:", str(error))
         print("================================\n")
 
-        if (
-            "MidtransError" in type(error).__name__
-        ):
+        if "MidtransError" in type(error).__name__:
             messages.error(
                 request,
                 f"Gagal terhubung ke Midtrans: {str(error)}. "

@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from django.db import models
 
-from apps.accounts.models import ShiftKasir
+from apps.accounts.models import JadwalShift, ShiftKasir
 from apps.menus.models import Menu
 
 
@@ -90,6 +90,14 @@ class Pesanan(models.Model):
 
     shift_kasir = models.ForeignKey(
         ShiftKasir,
+        on_delete=models.PROTECT,
+        related_name="pesanan",
+        blank=True,
+        null=True,
+    )
+
+    jadwal_shift = models.ForeignKey(
+        JadwalShift,
         on_delete=models.PROTECT,
         related_name="pesanan",
         blank=True,
