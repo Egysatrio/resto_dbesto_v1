@@ -8,6 +8,7 @@ from .views import (
     cek_status_pembayaran,
     midtrans_notification,
     pembayaran_snap_pelanggan,
+    buat_ulang_pembayaran_snap,
 )
 
 urlpatterns = [
@@ -45,5 +46,10 @@ urlpatterns = [
         "pelanggan/snap/<uuid:token>/",
         pembayaran_snap_pelanggan,
         name="pembayaran_snap_pelanggan",
+    ),
+    path(
+        "pelanggan/snap/ulang/<uuid:token>/",
+        buat_ulang_pembayaran_snap,
+        name="buat_ulang_pembayaran_snap",
     ),
 ]

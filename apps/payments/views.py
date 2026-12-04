@@ -1483,7 +1483,7 @@ def pembayaran_snap_pelanggan(request, token):
             token=pesanan.token_pelanggan,
         )
 
-    # SNAP MENUNGGU tanpa URL tidak boleh membuat transaksi baru.
+    # SNAP MENUNGGU: redirect ke URL lama jika tersedia dan data cocok (tidak mengubah alur).
     if pembayaran and pembayaran.status_pembayaran == "MENUNGGU":
 
         if (
@@ -1662,4 +1662,179 @@ def pembayaran_snap_pelanggan(request, token):
             return _redirect_snap_terbaru(request, pesanan, redirect_url)
 
     # 5. Guard terakhir: redirect berdasarkan data terbaru.
+    return _redirect_snap_terbaru(request, pesanan, redirect_url)
+
+
+@require_GET
+def buat_ulang_pembayaran_snap(request, token):
+
+    pesanan = get_object_or_404(
+        Pesanan,
+        token_pelanggan=token,
+        sumber_pesanan="PELANGGAN",
+    )
+
+    if pesanan.status_pesanan not in STATUS_PESANAN_SNAP_DIIZINKAN:
+
+        messages.error(
+            request,
+            "Pesanan belum dikonfirmasi kasir. Silakan tunggu.",
+        )
+
+        return redirect(
+            "status_pesanan_pelanggan",
+            token=pesanan.token_pelanggan,
+        )
+
+    catatan = "Pembayaran mandiri melalui Midtrans Snap (Ulang)."
+
+    try:
+
+        response = create_snap_transaction(
+            order_id=pesanan.kode_pesanan,
+            amount=pesanan.total_harga,
+            customer_name=pesanan.nama_pelanggan,
+            finish_url=request.build_absolute_uri(
+                reverse(
+                    "status_pesanan_pelanggan",
+                    kwargs={"token": pesanan.token_pelanggan},
+                )
+            ),
+        )
+
+        redirect_url, snap_token = _validasi_respons_snap(response)
+
+    except Exception as error:
+
+        messages.error(
+            request,
+            "Gagal membuat pembayaran ulang melalui Midtrans. "
+            "Silakan coba kembali.",
+        )
+
+        return redirect(
+            "status_pesanan_pelanggan",
+            token=pesanan.token_pelanggan,
+        )
+
+    pembayaran_lama = Pembayaran.objects.filter(pesanan=pesanan).first()
+
+    # Jangan buat ulang jika sudah berhasil
+    if pembayaran_lama and pembayaran_lama.status_pembayaran == "BERHASIL":
+        messages.success(request, "Pesanan sudah dibayar.")
+        return redirect("status_pesanan_pelanggan", token=pesanan.token_pelanggan)
+
+    # Jangan buat ulang jika metode bukan SNAP
+    if pembayaran_lama and pembayaran_lama.metode_pembayaran != "SNAP":
+        messages.warning(
+            request,
+            "Pesanan sudah memiliki metode pembayaran lain. "
+            "Silakan selesaikan pembayaran melalui kasir.",
+        )
+        return redirect("status_pesanan_pelanggan", token=pesanan.token_pelanggan)
+
+    # Untuk status MENUNGGU, verifikasi dulu ke Midtrans: hanya boleh buat ulang jika sudah expired/final
+    if pembayaran_lama and pembayaran_lama.status_pembayaran == "MENUNGGU":
+        status_midtrans = _status_midtrans_terverifikasi(pembayaran_lama, pesanan)
+        if status_midtrans and str(status_midtrans).lower() not in {
+            s.lower() for s in STATUS_MIDTRANS_GAGAL_FINAL
+        }:
+            # Masih aktif/pending di Midtrans, jangan buat ulang
+            if pembayaran_lama.url_pembayaran:
+                return redirect(pembayaran_lama.url_pembayaran)
+            messages.error(
+                request,
+                "Transaksi SNAP masih aktif. Silakan lanjutkan pembayaran.",
+            )
+            return redirect("status_pesanan_pelanggan", token=pesanan.token_pelanggan)
+        # expired/final di Midtrans -> lanjut buat ulang (akan diupdate ke MENUNGGU baru)
+
+    # Untuk GAGAL/DIBATALKAN, gunakan guard yang sama seperti flow utama
+    if pembayaran_lama and pembayaran_lama.status_pembayaran in {"GAGAL", "DIBATALKAN"}:
+        if not _snap_boleh_membuat_transaksi_baru(pembayaran_lama, pesanan):
+            messages.error(
+                request,
+                "Status transaksi SNAP tidak dapat diverifikasi atau belum final. Silakan coba kembali nanti.",
+            )
+            return redirect("status_pesanan_pelanggan", token=pesanan.token_pelanggan)
+
+    if pembayaran_lama is None:
+
+        try:
+
+            with transaction.atomic():
+
+                Pembayaran.objects.create(
+                    pesanan=pesanan,
+                    metode_pembayaran="SNAP",
+                    jumlah_bayar=pesanan.total_harga,
+                    status_pembayaran="MENUNGGU",
+                    referensi_transaksi=snap_token,
+                    url_pembayaran=redirect_url,
+                    catatan=catatan,
+                )
+
+        except IntegrityError:
+
+            return _redirect_snap_terbaru(request, pesanan, redirect_url)
+
+        except OperationalError:
+
+            messages.error(
+                request,
+                "Database sedang sibuk. Pembayaran belum disimpan. "
+                "Silakan coba kembali.",
+            )
+
+            return redirect(
+                "status_pesanan_pelanggan",
+                token=pesanan.token_pelanggan,
+            )
+
+    else:
+
+        try:
+
+            jumlah_diperbarui = Pembayaran.objects.filter(
+                id=pembayaran_lama.id,
+                metode_pembayaran="SNAP",
+                status_pembayaran=pembayaran_lama.status_pembayaran,
+                pesanan_id=pembayaran_lama.pesanan_id,
+                pesanan__status_pesanan__in=STATUS_PESANAN_SNAP_DIIZINKAN,
+                pesanan__total_harga=pesanan.total_harga,
+                jumlah_bayar=pembayaran_lama.jumlah_bayar,
+                url_pembayaran=pembayaran_lama.url_pembayaran,
+                referensi_transaksi=pembayaran_lama.referensi_transaksi,
+            ).update(
+                metode_pembayaran="SNAP",
+                status_pembayaran="MENUNGGU",
+                jumlah_bayar=pesanan.total_harga,
+                referensi_transaksi=snap_token,
+                url_pembayaran=redirect_url,
+                waktu_pembayaran=None,
+                catatan=catatan,
+            )
+
+        except OperationalError:
+
+            messages.error(
+                request,
+                "Database sedang sibuk. Pembayaran belum disimpan. "
+                "Silakan coba kembali.",
+            )
+
+            return redirect(
+                "status_pesanan_pelanggan",
+                token=pesanan.token_pelanggan,
+            )
+
+        if jumlah_diperbarui != 1:
+
+            return _redirect_snap_terbaru(request, pesanan, redirect_url)
+
+    messages.success(
+        request,
+        "Pembayaran ulang berhasil dibuat. Silakan lanjutkan pembayaran.",
+    )
+
     return _redirect_snap_terbaru(request, pesanan, redirect_url)

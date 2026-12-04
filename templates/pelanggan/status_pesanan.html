@@ -4,7 +4,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Pantau status pesanan Anda di Resto D'Besto Atambua dan lanjutkan pembayaran jika diperlukan.">
+        <link rel="canonical" href="{{ request.build_absolute_uri }}">
         <title>Status Pesanan - Resto D'Besto</title>
+        <meta property="og:title" content="Status Pesanan - Resto D'Besto">
+        <meta property="og:description" content="Pantau status pesanan Anda di Resto D'Besto Atambua dan lanjutkan pembayaran jika diperlukan.">
+        <meta property="og:type" content="website">
+        <meta property="og:image" content="{{ request.build_absolute_uri }}{% static 'login_img/image.jpg' %}">
         <link rel="stylesheet"
               href="{% static 'pelanggan/css/status_pesanan.css' %}">
 
@@ -87,13 +93,14 @@
                     <p>Pembayaran Anda masih menunggu penyelesaian.</p>
                     {% if pesanan.pembayaran.metode_pembayaran == "SNAP" %}
                         {% if pesanan.pembayaran.url_pembayaran %}
-                            <a href="{{ pesanan.pembayaran.url_pembayaran }}" class="payment-button">Lanjutkan Pembayaran</a>
+                            <a href="{{ pesanan.pembayaran.url_pembayaran }}" class="payment-button mb-2">Lanjutkan Pembayaran</a>
+                            <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}" class="payment-button btn-secondary" style="background:#6c757d;">Buat Ulang Pembayaran</a>
                         {% else %}
-                            <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}" class="payment-button">Lanjutkan Pembayaran</a>
+                            <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}" class="payment-button mb-2">Lanjutkan Pembayaran</a>
+                            <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}" class="payment-button btn-secondary" style="background:#6c757d;">Buat Ulang Pembayaran</a>
                         {% endif %}
                         <p class="payment-note">
-                            Klik tombol di atas untuk melanjutkan pembayaran
-                            melalui Midtrans.
+                            Jika halaman pembayaran kadaluarsa atau tidak ditemukan, klik "Buat Ulang Pembayaran".
                         </p>
                     {% else %}
                         <div class="cashier-payment">
@@ -118,6 +125,10 @@
                             </p>
                             <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}"
                                class="payment-button">Bayar Sekarang</a>
+                            {% if pesanan.pembayaran_id and pesanan.pembayaran.metode_pembayaran == "SNAP" and pesanan.pembayaran.status_pembayaran in "GAGAL DIBATALKAN KADALUARSA" %}
+                                <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}"
+                                   class="payment-button" style="background:#6c757d;margin-top:8px;">Buat Ulang Pembayaran</a>
+                            {% endif %}
                         </div>
                         <!-- PEMBAYARAN KASIR -->
                         <div class="payment-option cashier-option">

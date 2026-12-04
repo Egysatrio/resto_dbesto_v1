@@ -24,9 +24,9 @@
             <!-- FILTER KATEGORI -->
             <div class="filter-kategori">
                 <button type="button" class="filter-btn active" data-filter="all">Semua</button>
-                <button type="button" class="filter-btn" data-filter="makanan"> Makanan</button>
-                <button type="button" class="filter-btn" data-filter="minuman"> Minuman</button>
-                <button type="button" class="filter-btn" data-filter="dessert"> Dessert</button>
+                {% for kategori in kategori_list %}
+                    <button type="button" class="filter-btn" data-filter="{{ kategori.nama|lower }}">{{ kategori.nama }}</button>
+                {% endfor %}
             </div>
             <!-- DAFTAR MENU -->
             <div class="menu-grid">

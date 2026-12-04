@@ -1,5 +1,6 @@
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.http import HttpResponse
 
 from django.conf import settings
 from django.conf.urls.static import static
@@ -9,8 +10,41 @@ from apps.orders.views import (
     status_pesanan_pelanggan,
 )
 
-
 from apps.reports.views import dashboard_admin
+
+
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Allow: /pelanggan/",
+        "Disallow: /admin-dashboard/",
+        "Disallow: /admin/",
+        "Disallow: /kasir/",
+        "Disallow: /inventory/",
+        "Disallow: /kitchen/",
+        "Disallow: /laporan/",
+        "Disallow: /pembayaran/",
+        "Disallow: /menu/",
+        "Disallow: /shift/",
+        "Disallow: /karyawan/",
+        "Disallow: /user/",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain")
+
+
+def sitemap_xml(request):
+    host = request.get_host()
+    base = f"https://{host}"
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">',
+        f"<url><loc>{base}/</loc></url>",
+        f"<url><loc>{base}/pelanggan/pesanan/buat/</loc></url>",
+        f"<url><loc>{base}/pelanggan/pesanan/take-away/buat/</loc></url>",
+        "</urlset>",
+    ]
+    return HttpResponse("\n".join(lines), content_type="application/xml")
+
 
 urlpatterns = [
     # ======================================
@@ -88,6 +122,12 @@ urlpatterns = [
     ),
 ]
 
+
+# ==========================================
+# ROUTE STATIS SEO (SEO & Sitemap)
+# ==========================================
+re_path(r"^robots\.txt$", robots_txt, name="robots_txt"),
+re_path(r"^sitemap\.xml$", sitemap_xml, name="sitemap_xml"),
 
 # ==========================================
 # MEDIA FILES (FOTO MENU DAN GAMBAR)

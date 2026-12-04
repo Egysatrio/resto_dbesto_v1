@@ -19,7 +19,7 @@ from apps.accounts.decorators import role_required
 from apps.kitchen.services import teruskan_pesanan_ke_dapur
 from apps.payments.models import Pembayaran
 from apps.payments.midtrans_service import get_midtrans_client
-from apps.menus.models import Menu
+from apps.menus.models import KategoriMenu, Menu
 
 from .models import Meja, Pesanan, DetailPesanan
 from .qr_utils import generate_qr_code
@@ -582,6 +582,8 @@ def dinein(request):
         )
     )
 
+    kategori_list = KategoriMenu.objects.filter(status_aktif=True).order_by("nama")
+
     if request.method == "POST":
 
         nama_pelanggan = request.POST.get("nama_pelanggan")
@@ -593,6 +595,7 @@ def dinein(request):
             context = {
                 "meja": meja,
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Nama pemesan wajib diisi.",
             }
 
@@ -607,6 +610,7 @@ def dinein(request):
             context = {
                 "meja": meja,
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Meja wajib dipilih.",
             }
 
@@ -627,6 +631,7 @@ def dinein(request):
             context = {
                 "meja": meja,
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Belum ada menu yang dipilih.",
             }
 
@@ -645,6 +650,7 @@ def dinein(request):
             context = {
                 "meja": meja,
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Data pesanan tidak valid.",
             }
 
@@ -659,6 +665,7 @@ def dinein(request):
             context = {
                 "meja": meja,
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Belum ada menu yang dipilih.",
             }
 
@@ -676,6 +683,7 @@ def dinein(request):
             context = {
                 "meja": meja,
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Anda belum memiliki shift aktif.",
             }
 
@@ -734,6 +742,7 @@ def dinein(request):
     context = {
         "meja": meja,
         "menu": menu,
+        "kategori_list": kategori_list,
     }
 
     return render(
@@ -760,6 +769,8 @@ def takeaway(request):
         )
     )
 
+    kategori_list = KategoriMenu.objects.filter(status_aktif=True).order_by("nama")
+
     if request.method == "POST":
 
         nama_pelanggan = request.POST.get("nama_pelanggan")
@@ -769,6 +780,7 @@ def takeaway(request):
 
             context = {
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Nama pemesan wajib diisi.",
             }
 
@@ -782,6 +794,7 @@ def takeaway(request):
 
             context = {
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Belum ada menu yang dipilih.",
             }
 
@@ -799,6 +812,7 @@ def takeaway(request):
 
             context = {
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Data pesanan tidak valid.",
             }
 
@@ -812,6 +826,7 @@ def takeaway(request):
 
             context = {
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Belum ada menu yang dipilih.",
             }
 
@@ -828,6 +843,7 @@ def takeaway(request):
 
             context = {
                 "menu": menu,
+                "kategori_list": kategori_list,
                 "error": "Anda belum memiliki shift aktif.",
             }
 
@@ -885,6 +901,7 @@ def takeaway(request):
 
     context = {
         "menu": menu,
+        "kategori_list": kategori_list,
     }
 
     return render(
