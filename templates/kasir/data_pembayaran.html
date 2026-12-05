@@ -256,9 +256,8 @@
                                     </td>
                                     <!-- STATUS PEMBAYARAN -->
                                     <td>
-                                        <span class="badge status-badge status-selesai">
-                                            <img src="{% static 'icon/check.png' %}" alt="" class="badge-icon-img">
-                                            <span>Berhasil</span>
+                                        <span class="badge status-badge">
+                                            {{ pembayaran.get_status_pembayaran_display }}
                                         </span>
                                     </td>
                                     <!-- WAKTU PEMBAYARAN -->

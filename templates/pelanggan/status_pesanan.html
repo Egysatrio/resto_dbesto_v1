@@ -125,9 +125,9 @@
                             </p>
                             <a href="{% url 'pembayaran_snap_pelanggan' pesanan.token_pelanggan %}"
                                class="payment-button">Bayar Sekarang</a>
-                            {% if pesanan.pembayaran and pesanan.pembayaran.metode_pembayaran == "SNAP" and pesanan.pembayaran.status_pembayaran in "GAGAL DIBATALKAN KADALUARSA" %}
+                            {% if pesanan.pembayaran and pesanan.pembayaran.metode_pembayaran == "SNAP" and pesanan.pembayaran.status_pembayaran in "GAGAL DIBATALKAN" %}
                                 <a href="{% url 'buat_ulang_pembayaran_snap' pesanan.token_pelanggan %}"
-                                   class="payment-button" style="background:#6c757d;margin-top:8px;">Buat Ulang Pembayaran</a>
+                                              class="payment-button payment-button-secondary">Buat Ulang Pembayaran</a>
                             {% endif %}
                         </div>
                         <!-- PEMBAYARAN KASIR -->
